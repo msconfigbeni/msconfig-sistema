@@ -1,0 +1,2295 @@
+// =========================================================
+        // CONSTANTES Y CONFIGURACIÓN INICIAL (INCLUYE BD DE USUARIOS)
+        // =========================================================
+        const STORAGE_KEY = 'msconfig_system_config_v3';
+        const PRODUCTS_STORAGE_KEY = 'msconfig_system_products_v3';
+        const SALES_STORAGE_KEY = 'msconfig_system_sales_v3';
+        const QUOTES_STORAGE_KEY = 'msconfig_system_quotes_v3';
+        const USERS_STORAGE_KEY = 'msconfig_system_users_v3';
+        const SESSION_STORAGE_KEY = 'msconfig_active_session_v3';
+        const SECURITY_STORAGE_KEY = 'msconfig_login_security_v3';
+        const SLIDES_STORAGE_KEY = 'msconfig_login_slides_v3';
+
+        const MAX_LOGIN_ATTEMPTS = 3;
+        const LOCKOUT_DURATION_MS = 10 * 60 * 1000; // 10 minutos
+
+        // Tabla de Usuarios por defecto en la Base de Datos del Proyecto
+        const defaultUsersDB = [
+            {
+                id: 'usr_superadmin',
+                username: 'admin',
+                password: 'Miequipo09',
+                fullName: 'Superadministrador MSCONFIG',
+                role: 'SUPERADMIN'
+            }
+        ];
+
+        let usersDB = [];
+        let loginSlideIndex = 0;
+        let loginLockoutInterval = null;
+        let resetTargetUsername = '';
+
+        let loginSlides = [
+            {
+                tag: 'MSCONFIG',
+                heading: 'Equipos y Servicios Tecnológicos',
+                desc: 'Gestiona cotizaciones en Media Carta, notas de venta, inventario sincronizado y respaldos JSON con acceso protegido en tu base de datos local.',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=80'
+            },
+            {
+                tag: 'CONECTIVIDAD & PERIFÉRICOS',
+                heading: 'Hubs Multipuerto, Cables USB y Periféricos Pro',
+                desc: 'Soluciones de expansión USB-C, teclados mecánicos, mouse ergonómicos y accesorios originales con stock en tiempo real.',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1100&q=80'
+            },
+            {
+                tag: 'ENERGÍA & MOVILIDAD',
+                heading: 'Protección Eléctrica UPS y Teléfonos Celulares',
+                desc: 'Respaldo energético para tus equipos críticos y dispositivos móviles de última generación.',
+                image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1100&q=80'
+            }
+        ];
+
+        function generarLogoMsConfigDataUrl() {
+            const svgMarkup = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+                    <defs>
+                        <linearGradient id="msBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0284c7"/>
+                            <stop offset="55%" stop-color="#0369a1"/>
+                            <stop offset="100%" stop-color="#0c4a6e"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="640" height="220" rx="16" fill="#ffffff"/>
+                    <g transform="translate(24, 34)">
+                        <rect x="0" y="0" width="152" height="152" rx="34" fill="url(#msBlueGrad)"/>
+                        <rect x="26" y="42" width="16" height="16" fill="#ffffff"/>
+                        <rect x="42" y="58" width="16" height="16" fill="#ffffff"/>
+                        <rect x="58" y="58" width="16" height="48" fill="#ffffff"/>
+                        <rect x="42" y="90" width="16" height="16" fill="#ffffff"/>
+                        <rect x="74" y="74" width="24" height="14" fill="#ffffff"/>
+                        <rect x="88" y="58" width="14" height="16" fill="#ffffff"/>
+                        <rect x="102" y="42" width="14" height="14" fill="#ffffff"/>
+                        <rect x="116" y="28" width="12" height="12" fill="#ffffff"/>
+                        <rect x="116" y="56" width="12" height="12" fill="#ffffff"/>
+                        <rect x="102" y="88" width="14" height="14" fill="#ffffff"/>
+                        <rect x="20" y="94" width="12" height="12" fill="#ffffff"/>
+                    </g>
+                    <text x="196" y="122" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2.5">
+                        <tspan fill="#0f172a">ms</tspan><tspan fill="#737373" font-weight="400">config</tspan>
+                    </text>
+                    <text x="200" y="160" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="400" fill="#737373">
+                        Equipos y Servicios Tecnológicos
+                    </text>
+                </svg>
+            `.trim();
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+        }
+
+        const DEFAULT_MSCONFIG_LOGO = generarLogoMsConfigDataUrl();
+
+        let businessConfig = {
+            name: 'MSCONFIG',
+            nit: '1020304050',
+            tagline: 'Equipos y Servicios Tecnológicos',
+            phone: '+591 70000000',
+            address: 'Av. Principal #123, Ciudad',
+            social1: 'fb.com/msconfig',
+            social2: '@msconfig',
+            currency: 'Bs.',
+            logo: DEFAULT_MSCONFIG_LOGO,
+            prefix: 'COT-',
+            nextSeq: 1,
+            salePrefix: 'NV-',
+            saleNextSeq: 1
+        };
+
+        const sampleProducts = [
+            {
+                id: 'prod_1',
+                detail: 'Mouse Gamer Óptico RGB 12000 DPI',
+                brand: 'Logitech',
+                model: 'G502 Hero',
+                color: 'Negro',
+                unit: 'Unidad',
+                price: 380.00,
+                stock: 6,
+                availability: 'En Stock',
+                deliveryStatus: ''
+            },
+            {
+                id: 'prod_2',
+                detail: 'Mouse Inalámbrico Ergonómico Recargable',
+                brand: 'Logitech',
+                model: 'MX Master 3S',
+                color: 'Gris Grafito',
+                unit: 'Unidad',
+                price: 750.00,
+                stock: 0,
+                availability: 'En Stock',
+                deliveryStatus: ''
+            },
+            {
+                id: 'prod_3',
+                detail: 'Mouse Ultraligero Inalámbrico Pro',
+                brand: 'Razer',
+                model: 'Viper V2 Pro',
+                color: 'Blanco',
+                unit: 'Unidad',
+                price: 890.00,
+                stock: 0,
+                availability: 'A Pedido',
+                deliveryStatus: 'NO ENTREGADO'
+            },
+            {
+                id: 'prod_4',
+                detail: 'Teclado Mecánico Inalámbrico Switch Red',
+                brand: 'Keychron',
+                model: 'K2 V2',
+                color: 'Negro / Gris',
+                unit: 'Unidad',
+                price: 690.00,
+                stock: 4,
+                availability: 'En Stock',
+                deliveryStatus: ''
+            },
+            {
+                id: 'prod_5',
+                detail: 'Monitor Curvo Gaming 27" 165Hz',
+                brand: 'Samsung',
+                model: 'Odyssey G5',
+                color: 'Negro',
+                unit: 'Unidad',
+                price: 2150.00,
+                stock: 2,
+                availability: 'A Pedido',
+                deliveryStatus: 'ENTREGADO'
+            }
+        ];
+
+        let productsDB = [];
+        let salesHistory = [];
+        let quotesHistory = [];
+        let currentInventoryFilter = 'ALL';
+        let quoteSearchFilter = 'ALL';
+        let saleSearchFilter = 'ALL';
+        let inlineAutocompleteFilter = 'ALL';
+        let activeInlineInput = null;
+        let activeInlineTarget = 'quote';
+        let tempLogoBase64 = '';
+        let historyVisible = true;
+        let quotesHistoryVisible = true;
+
+        // =========================================================
+        // INICIALIZACIÓN
+        // =========================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarUsuariosDB();
+            cargarConfiguracion();
+            inicializarPortalLoginDB();
+            cargarProductosDB();
+            cargarHistorialCotizaciones();
+            cargarHistorialVentas();
+            actualizarEstadoCampoEntrega();
+            establecerFechaHoy();
+            actualizarNumeroCotizacionUI();
+            actualizarNumeroVentaUI();
+            renderizarHistorialCotizaciones();
+            renderizarHistorialVentas();
+            renderizarUsuariosDB();
+
+            agregarFila('quote');
+            agregarFila('quote');
+            agregarFila('sale');
+
+            document.addEventListener('click', (e) => {
+                const qInput = document.getElementById('quickProductSearch');
+                const qDrop = document.getElementById('quickSearchDropdown');
+                if (qInput && qDrop && !qInput.contains(e.target) && !qDrop.contains(e.target)) {
+                    qDrop.classList.add('hidden');
+                }
+                const sInput = document.getElementById('saleProductSearch');
+                const sDrop = document.getElementById('saleSearchDropdown');
+                if (sInput && sDrop && !sInput.contains(e.target) && !sDrop.contains(e.target)) {
+                    sDrop.classList.add('hidden');
+                }
+                const inlineBox = document.getElementById('inlineRowAutocomplete');
+                if (inlineBox && !inlineBox.classList.contains('hidden')) {
+                    const isDetailInput = e.target && e.target.classList && e.target.classList.contains('item-detail');
+                    if (!inlineBox.contains(e.target) && !isDetailInput) {
+                        cerrarInlineAutocomplete();
+                    }
+                }
+            });
+
+            window.addEventListener('resize', posicionarInlineAutocomplete);
+            window.addEventListener('scroll', posicionarInlineAutocomplete, true);
+
+            lucide.createIcons();
+        });
+
+        // =========================================================
+        // BASE DE DATOS DE USUARIOS Y AUTENTICACIÓN LOCAL
+        // =========================================================
+        function cargarUsuariosDB() {
+            try {
+                const saved = localStorage.getItem(USERS_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    usersDB = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultUsersDB];
+                } else {
+                    usersDB = [...defaultUsersDB];
+                }
+            } catch (e) {
+                usersDB = [...defaultUsersDB];
+            }
+
+            // Garantizar que el superadministrador 'admin' / 'Miequipo09' siempre exista en la BD
+            const adminIdx = usersDB.findIndex(u => String(u.username).toLowerCase() === 'admin');
+            if (adminIdx === -1) {
+                usersDB.unshift({ ...defaultUsersDB[0] });
+            } else {
+                usersDB[adminIdx].username = 'admin';
+                usersDB[adminIdx].password = 'Miequipo09';
+                usersDB[adminIdx].role = 'SUPERADMIN';
+            }
+            guardarUsuariosDB();
+        }
+
+        function guardarUsuariosDB() {
+            try {
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersDB));
+            } catch (e) {}
+        }
+
+        function renderizarUsuariosDB() {
+            const tbody = document.getElementById('dbUsersTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = usersDB.map(u => {
+                const isAdmin = u.username.toLowerCase() === 'admin';
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(u.username)}</td>
+                        <td class="py-2.5 px-3 text-slate-700">${escapeHtml(u.fullName || u.username)}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isAdmin ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'}">
+                                ${escapeHtml(u.role || 'OPERADOR')}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                            ${isAdmin
+                                ? '<span class="text-[11px] text-slate-400 font-medium">Protegido</span>'
+                                : `<button type="button" onclick="eliminarUsuarioDB('${u.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function eliminarUsuarioDB(id) {
+            pedirConfirmacion('Eliminar Usuario', '¿Deseas eliminar este operador de la base de datos?', () => {
+                usersDB = usersDB.filter(u => u.id !== id);
+                guardarUsuariosDB();
+                renderizarUsuariosDB();
+                mostrarToast('Usuario eliminado de la base de datos', 'info');
+            });
+        }
+
+        function inicializarPortalLoginDB() {
+            try {
+                const savedSlides = localStorage.getItem(SLIDES_STORAGE_KEY);
+                if (savedSlides) {
+                    const parsed = JSON.parse(savedSlides);
+                    if (Array.isArray(parsed) && parsed.length > 0) loginSlides = parsed;
+                }
+            } catch (e) {}
+
+            renderizarSlideLogin();
+            verificarBloqueoSeguridadLogin();
+
+            const activeUser = localStorage.getItem(SESSION_STORAGE_KEY);
+            const overlay = document.getElementById('loginPortalOverlay');
+            const headerUser = document.getElementById('headerSessionUser');
+
+            if (activeUser && usersDB.some(u => u.username.toLowerCase() === activeUser.toLowerCase())) {
+                if (overlay) overlay.classList.add('hidden');
+                if (headerUser) headerUser.textContent = `Salir (${activeUser})`;
+            } else {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+                if (overlay) overlay.classList.remove('hidden');
+            }
+        }
+
+        function renderizarSlideLogin() {
+            const slide = loginSlides[loginSlideIndex] || loginSlides[0];
+            const imgEl = document.getElementById('loginSlideImg');
+            const tagEl = document.getElementById('loginSlideTag');
+            const headEl = document.getElementById('loginSlideHeading');
+            const descEl = document.getElementById('loginSlideDesc');
+            const dotsEl = document.getElementById('loginSlideDots');
+            const logoEl = document.getElementById('loginBrandLogo');
+
+            if (imgEl) imgEl.src = slide.image;
+            if (tagEl) tagEl.textContent = slide.tag;
+            if (headEl) headEl.textContent = slide.heading;
+            if (descEl) descEl.textContent = slide.desc;
+            if (logoEl) logoEl.src = businessConfig.logo || DEFAULT_MSCONFIG_LOGO;
+
+            if (dotsEl) {
+                dotsEl.innerHTML = loginSlides.map((_, idx) => `
+                    <button type="button" onclick="loginSlideIndex=${idx};renderizarSlideLogin();"
+                        class="h-2 rounded-full transition-all ${idx === loginSlideIndex ? 'w-6 bg-sky-400' : 'w-2 bg-white/40 hover:bg-white/70'}"></button>
+                `).join('');
+            }
+        }
+
+        function moverSlideLogin(dir) {
+            loginSlideIndex = (loginSlideIndex + dir + loginSlides.length) % loginSlides.length;
+            renderizarSlideLogin();
+        }
+
+        function cambiarImagenSlideLogin(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 1100;
+                    const scale = img.width > maxW ? maxW / img.width : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    loginSlides[loginSlideIndex].image = canvas.toDataURL('image/jpeg', 0.82);
+                    try {
+                        localStorage.setItem(SLIDES_STORAGE_KEY, JSON.stringify(loginSlides));
+                    } catch (err) {}
+                    renderizarSlideLogin();
+                    mostrarToast('Imagen del slide actualizada', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function cambiarVistaAuth(vista) {
+            const views = {
+                login: document.getElementById('authLoginView'),
+                signup: document.getElementById('authSignupView'),
+                reset: document.getElementById('authResetView'),
+                newpass: document.getElementById('authNewPassView')
+            };
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.toggle('hidden', k !== vista);
+            });
+            const errBox = document.getElementById('loginErrorMsg');
+            if (errBox) errBox.classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function toggleVisibilidadClave(inputId) {
+            const inp = document.getElementById(inputId);
+            if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function obtenerSeguridadLogin() {
+            try {
+                return JSON.parse(localStorage.getItem(SECURITY_STORAGE_KEY)) || { attempts: 0, lockedUntil: 0 };
+            } catch (e) {
+                return { attempts: 0, lockedUntil: 0 };
+            }
+        }
+
+        function guardarSeguridadLogin(data) {
+            localStorage.setItem(SECURITY_STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function verificarBloqueoSeguridadLogin() {
+            const sec = obtenerSeguridadLogin();
+            const now = Date.now();
+            const alertBox = document.getElementById('loginLockoutAlert');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const countdownEl = document.getElementById('loginLockoutCountdown');
+
+            if (loginLockoutInterval) clearInterval(loginLockoutInterval);
+
+            if (sec.lockedUntil && sec.lockedUntil > now) {
+                if (alertBox) alertBox.classList.remove('hidden');
+                if (submitBtn) submitBtn.disabled = true;
+
+                const tick = () => {
+                    const restante = sec.lockedUntil - Date.now();
+                    if (restante <= 0) {
+                        clearInterval(loginLockoutInterval);
+                        guardarSeguridadLogin({ attempts: 0, lockedUntil: 0 });
+                        if (alertBox) alertBox.classList.add('hidden');
+                        if (submitBtn) submitBtn.disabled = false;
+                        return;
+                    }
+                    const mins = Math.floor(restante / 60000);
+                    const secs = Math.floor((restante % 60000) / 1000);
+                    if (countdownEl) {
+                        countdownEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    }
+                };
+                tick();
+                loginLockoutInterval = setInterval(tick, 1000);
+                return true;
+            } else {
+                if (sec.lockedUntil) guardarSeguridadLogin({ attempts: 0, lockedUntil: 0 });
+                if (alertBox) alertBox.classList.add('hidden');
+                if (submitBtn) submitBtn.disabled = false;
+                return false;
+            }
+        }
+
+        function procesarLoginDB(event) {
+            event.preventDefault();
+            if (verificarBloqueoSeguridadLogin()) return;
+
+            const usernameInput = (document.getElementById('loginUsername').value || '').trim();
+            const passwordInput = document.getElementById('loginPassword').value || '';
+            const errBox = document.getElementById('loginErrorMsg');
+
+            // Buscar coincidencia exacta en usersDB (incluye admin / Miequipo09)
+            const matchedUser = usersDB.find(
+                u => u.username.toLowerCase() === usernameInput.toLowerCase() && u.password === passwordInput
+            );
+
+            if (matchedUser) {
+                guardarSeguridadLogin({ attempts: 0, lockedUntil: 0 });
+                localStorage.setItem(SESSION_STORAGE_KEY, matchedUser.username);
+                if (errBox) errBox.classList.add('hidden');
+                document.getElementById('loginPortalOverlay').classList.add('hidden');
+                const headerUser = document.getElementById('headerSessionUser');
+                if (headerUser) headerUser.textContent = `Salir (${matchedUser.username})`;
+                document.getElementById('loginPassword').value = '';
+                mostrarToast(`Bienvenido, ${matchedUser.fullName || matchedUser.username}`, 'success');
+                return;
+            }
+
+            const sec = obtenerSeguridadLogin();
+            sec.attempts = (sec.attempts || 0) + 1;
+
+            if (sec.attempts >= MAX_LOGIN_ATTEMPTS) {
+                sec.lockedUntil = Date.now() + LOCKOUT_DURATION_MS;
+                guardarSeguridadLogin(sec);
+                if (errBox) errBox.classList.add('hidden');
+                verificarBloqueoSeguridadLogin();
+            } else {
+                guardarSeguridadLogin(sec);
+                const restantes = MAX_LOGIN_ATTEMPTS - sec.attempts;
+                if (errBox) {
+                    errBox.textContent = `Usuario o contraseña incorrectos. Te quedan ${restantes} ${restantes === 1 ? 'intento' : 'intentos'} antes del bloqueo de 10 minutos.`;
+                    errBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        function procesarRegistroDB(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            if (usersDB.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                mostrarToast('Ese usuario ya existe en la base de datos', 'error');
+                return;
+            }
+
+            usersDB.push({
+                id: 'usr_' + Date.now(),
+                username,
+                password,
+                fullName,
+                role: 'OPERADOR'
+            });
+            guardarUsuariosDB();
+            renderizarUsuariosDB();
+            mostrarToast(`Usuario "${username}" guardado en la base de datos`, 'success');
+            cambiarVistaAuth('login');
+            document.getElementById('loginUsername').value = username;
+        }
+
+        function procesarResetDB(event) {
+            event.preventDefault();
+            const username = document.getElementById('resetUsername').value.trim();
+            const found = usersDB.find(u => u.username.toLowerCase() === username.toLowerCase());
+
+            if (!found) {
+                mostrarToast('Usuario no encontrado en la base de datos', 'error');
+                return;
+            }
+            if (found.username.toLowerCase() === 'admin') {
+                mostrarToast('La clave del Superadministrador admin está protegida.', 'info');
+                return;
+            }
+
+            resetTargetUsername = found.username;
+            document.getElementById('newPassTargetText').textContent = `Define una nueva contraseña para: ${found.username}`;
+            cambiarVistaAuth('newpass');
+        }
+
+        function procesarNuevaClaveDB(event) {
+            event.preventDefault();
+            const p1 = document.getElementById('newPass1').value;
+            const p2 = document.getElementById('newPass2').value;
+            if (p1 !== p2) {
+                mostrarToast('Las contraseñas no coinciden', 'error');
+                return;
+            }
+            const idx = usersDB.findIndex(u => u.username === resetTargetUsername);
+            if (idx !== -1) {
+                usersDB[idx].password = p1;
+                guardarUsuariosDB();
+                mostrarToast('Contraseña actualizada en la base de datos', 'success');
+                cambiarVistaAuth('login');
+            }
+        }
+
+        function cerrarSesionDB() {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+            document.getElementById('loginPortalOverlay').classList.remove('hidden');
+            cambiarVistaAuth('login');
+            renderizarSlideLogin();
+            verificarBloqueoSeguridadLogin();
+            mostrarToast('Sesión bloqueada correctamente', 'info');
+        }
+
+        // =========================================================
+        // NAVEGACIÓN Y MODALES
+        // =========================================================
+        function pedirConfirmacion(titulo, mensaje, onConfirm) {
+            const modal = document.getElementById('customConfirmModal');
+            document.getElementById('confirmModalTitle').textContent = titulo;
+            document.getElementById('confirmModalMessage').textContent = mensaje;
+
+            document.getElementById('confirmModalCancelBtn').onclick = () => modal.classList.add('hidden');
+            document.getElementById('confirmModalAcceptBtn').onclick = () => {
+                modal.classList.add('hidden');
+                onConfirm();
+            };
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function cambiarPestana(tab) {
+            cerrarInlineAutocomplete();
+            const views = {
+                quote: document.getElementById('viewQuote'),
+                sale: document.getElementById('viewSale'),
+                inventory: document.getElementById('viewInventory'),
+                business: document.getElementById('viewBusiness'),
+                files: document.getElementById('viewFiles')
+            };
+            const buttons = {
+                quote: document.getElementById('tabBtnQuote'),
+                sale: document.getElementById('tabBtnSale'),
+                inventory: document.getElementById('tabBtnInventory'),
+                business: document.getElementById('tabBtnBusiness'),
+                files: document.getElementById('tabBtnFiles')
+            };
+
+            const activeClasses = {
+                quote: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
+                sale: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow-sm',
+                inventory: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-600 text-white shadow-sm',
+                business: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
+                files: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-sm'
+            };
+
+            Object.keys(views).forEach(key => {
+                const isFiles = key === 'files';
+                const inactiveClass = isFiles
+                    ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-amber-300 hover:text-white'
+                    : 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white';
+
+                if (key === tab) {
+                    views[key].classList.remove('hidden');
+                    buttons[key].className = activeClasses[key];
+                } else {
+                    views[key].classList.add('hidden');
+                    buttons[key].className = inactiveClass;
+                }
+            });
+
+            if (tab === 'inventory') {
+                renderizarInventario();
+            } else if (tab === 'sale') {
+                validarDisponibilidadDocumento('sale');
+                renderizarHistorialVentas();
+            } else if (tab === 'quote') {
+                validarDisponibilidadDocumento('quote');
+                renderizarHistorialCotizaciones();
+            } else if (tab === 'business') {
+                cargarFormularioNegocio();
+                renderizarUsuariosDB();
+            }
+
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // BASE DE DATOS DE PRODUCTOS (CRUD + STOCK)
+        // =========================================================
+        function normalizarProducto(p) {
+            const isOnOrder = p.availability === 'A Pedido';
+            return {
+                ...p,
+                detail: String(p.detail || '').trim(),
+                brand: String(p.brand || '').trim(),
+                model: String(p.model || '').trim(),
+                color: String(p.color || '').trim(),
+                unit: String(p.unit || 'Unidad').trim(),
+                stock: Math.max(0, parseInt(p.stock) || 0),
+                price: parseFloat(p.price) || 0,
+                availability: isOnOrder ? 'A Pedido' : 'En Stock',
+                deliveryStatus: isOnOrder
+                    ? (p.deliveryStatus === 'ENTREGADO' ? 'ENTREGADO' : 'NO ENTREGADO')
+                    : ''
+            };
+        }
+
+        function cargarProductosDB() {
+            try {
+                const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    productsDB = Array.isArray(parsed) ? parsed.map(normalizarProducto) : [...sampleProducts];
+                } else {
+                    productsDB = [...sampleProducts];
+                    guardarProductosDB();
+                }
+            } catch (e) {
+                productsDB = [...sampleProducts];
+            }
+            actualizarEstadisticasInventario();
+        }
+
+        function guardarProductosDB() {
+            try {
+                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(productsDB));
+                actualizarEstadisticasInventario();
+            } catch (e) {
+                mostrarToast('Error al guardar en la base de datos local', 'error');
+            }
+        }
+
+        function actualizarEstadisticasInventario() {
+            const total = productsDB.length;
+            const totalUnits = productsDB.reduce((acc, p) => acc + (parseInt(p.stock) || 0), 0);
+            const totalValue = productsDB.reduce((acc, p) => acc + ((parseInt(p.stock) || 0) * (parseFloat(p.price) || 0)), 0);
+            const notDelivered = productsDB.filter(p => p.availability === 'A Pedido' && p.deliveryStatus === 'NO ENTREGADO').length;
+
+            document.getElementById('badgeProductCount').textContent = total;
+            document.getElementById('statTotalProducts').textContent = total;
+            document.getElementById('statTotalStockUnits').textContent = totalUnits;
+            document.getElementById('statInventoryValue').textContent = formatearMoneda(totalValue, true);
+            document.getElementById('statNotDelivered').textContent = notDelivered;
+        }
+
+        function sumarStockRapido(id, cantidad) {
+            const prod = productsDB.find(p => p.id === id);
+            if (!prod) return;
+            prod.stock = (parseInt(prod.stock) || 0) + cantidad;
+            guardarProductosDB();
+            renderizarInventario();
+            mostrarToast(`+${cantidad} unidad(es) sumadas a "${prod.detail}" (Stock actual: ${prod.stock})`, 'success');
+        }
+
+        function abrirModalSumarStock(id) {
+            const prod = productsDB.find(p => p.id === id);
+            if (!prod) return;
+            document.getElementById('addStockProdId').value = prod.id;
+            document.getElementById('addStockProdName').textContent = `${prod.detail} — ${prod.brand} ${prod.model}`;
+            document.getElementById('addStockCurrentInfo').textContent = `Stock actual: ${prod.stock} ${prod.unit}(s)`;
+            document.getElementById('addStockAmount').value = 5;
+            document.getElementById('addStockModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('addStockAmount').focus(), 50);
+        }
+
+        function cerrarModalSumarStock() {
+            document.getElementById('addStockModal').classList.add('hidden');
+        }
+
+        function confirmarSumaStock(event) {
+            event.preventDefault();
+            const id = document.getElementById('addStockProdId').value;
+            const qty = parseInt(document.getElementById('addStockAmount').value) || 0;
+            if (qty > 0) sumarStockRapido(id, qty);
+            cerrarModalSumarStock();
+        }
+
+        function actualizarEstadoCampoEntrega(valorPrevio = null) {
+            const avail = document.getElementById('prodAvailability').value;
+            const statusSelect = document.getElementById('prodDeliveryStatus');
+            const statusLabel = document.getElementById('lblDeliveryStatus');
+
+            if (avail === 'A Pedido') {
+                statusSelect.disabled = false;
+                statusSelect.className = 'w-full px-3 py-2 text-sm font-bold border border-slate-300 rounded-xl bg-white text-slate-900 focus:ring-2 focus:ring-blue-500 focus:outline-none';
+                statusLabel.className = 'block text-xs font-bold text-slate-700 mb-1';
+                statusLabel.textContent = 'Estado (ENTREGADO / NO ENTREGADO) *';
+
+                if (valorPrevio === 'ENTREGADO' || valorPrevio === 'NO ENTREGADO') {
+                    statusSelect.value = valorPrevio;
+                } else if (statusSelect.value !== 'ENTREGADO' && statusSelect.value !== 'NO ENTREGADO') {
+                    statusSelect.value = 'NO ENTREGADO';
+                }
+            } else {
+                statusSelect.disabled = true;
+                statusSelect.value = '';
+                statusSelect.className = 'w-full px-3 py-2 text-sm font-bold border border-slate-200 rounded-xl bg-slate-100 text-slate-400 cursor-not-allowed focus:outline-none';
+                statusLabel.className = 'block text-xs font-bold text-slate-400 mb-1';
+                statusLabel.textContent = 'Estado (Habilitado solo cuando es A Pedido)';
+            }
+        }
+
+        function guardarProducto(event) {
+            event.preventDefault();
+            const id = document.getElementById('prodId').value;
+            const availability = document.getElementById('prodAvailability').value;
+            const deliveryStatus = availability === 'A Pedido'
+                ? (document.getElementById('prodDeliveryStatus').value || 'NO ENTREGADO')
+                : '';
+
+            const productData = normalizarProducto({
+                id: id || 'prod_' + Date.now(),
+                detail: document.getElementById('prodDetail').value,
+                brand: document.getElementById('prodBrand').value,
+                model: document.getElementById('prodModel').value,
+                color: document.getElementById('prodColor').value,
+                unit: document.getElementById('prodUnit').value,
+                price: document.getElementById('prodPrice').value,
+                stock: document.getElementById('prodStock').value,
+                availability: availability,
+                deliveryStatus: deliveryStatus
+            });
+
+            if (id) {
+                const idx = productsDB.findIndex(p => p.id === id);
+                if (idx !== -1) productsDB[idx] = productData;
+                mostrarToast('Producto actualizado en la base de datos', 'success');
+            } else {
+                productsDB.unshift(productData);
+                mostrarToast('Producto agregado a la base de datos', 'success');
+            }
+
+            guardarProductosDB();
+            cancelarEdicionProducto();
+            renderizarInventario();
+        }
+
+        function editarProducto(id) {
+            const prod = productsDB.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById('prodId').value = prod.id;
+            document.getElementById('prodDetail').value = prod.detail;
+            document.getElementById('prodBrand').value = prod.brand;
+            document.getElementById('prodModel').value = prod.model;
+            document.getElementById('prodColor').value = prod.color;
+            document.getElementById('prodUnit').value = prod.unit;
+            document.getElementById('prodPrice').value = prod.price;
+            document.getElementById('prodStock').value = prod.stock;
+            document.getElementById('prodAvailability').value = prod.availability;
+            actualizarEstadoCampoEntrega(prod.deliveryStatus);
+
+            document.getElementById('productFormTitle').textContent = 'Editando Producto';
+            document.getElementById('btnSaveProduct').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>Actualizar Producto</span>';
+            document.getElementById('btnCancelEdit').classList.remove('hidden');
+            document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            lucide.createIcons();
+        }
+
+        function cancelarEdicionProducto() {
+            document.getElementById('productForm').reset();
+            document.getElementById('prodId').value = '';
+            document.getElementById('prodStock').value = '1';
+            document.getElementById('prodAvailability').value = 'En Stock';
+            actualizarEstadoCampoEntrega();
+            document.getElementById('productFormTitle').textContent = 'Registrar Producto en Base de Datos';
+            document.getElementById('btnSaveProduct').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Guardar en Base de Datos</span>';
+            document.getElementById('btnCancelEdit').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function eliminarProducto(id) {
+            pedirConfirmacion(
+                'Eliminar Producto',
+                '¿Estás seguro de eliminar este producto de la base de datos?',
+                () => {
+                    productsDB = productsDB.filter(p => p.id !== id);
+                    guardarProductosDB();
+                    renderizarInventario();
+                    mostrarToast('Producto eliminado', 'info');
+                }
+            );
+        }
+
+        function toggleEstadoEntrega(id) {
+            const prod = productsDB.find(p => p.id === id);
+            if (!prod || prod.availability !== 'A Pedido') return;
+            prod.deliveryStatus = prod.deliveryStatus === 'ENTREGADO' ? 'NO ENTREGADO' : 'ENTREGADO';
+            guardarProductosDB();
+            renderizarInventario();
+            mostrarToast(`Estado cambiado a: ${prod.deliveryStatus}`, 'success');
+        }
+
+        function setFiltroInventario(filter) {
+            currentInventoryFilter = filter;
+            document.querySelectorAll('.inv-filter-btn').forEach(btn => {
+                btn.className = btn.dataset.filter === filter
+                    ? 'inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+                    : 'inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            renderizarInventario();
+        }
+
+        function renderizarInventario() {
+            const tbody = document.getElementById('inventoryTableBody');
+            const query = (document.getElementById('inventorySearchInput').value || '').toLowerCase().trim();
+
+            const filtered = productsDB.filter(p => {
+                if (currentInventoryFilter === 'IN_STOCK' && p.availability !== 'En Stock') return false;
+                if (currentInventoryFilter === 'ON_ORDER' && p.availability !== 'A Pedido') return false;
+                if (currentInventoryFilter === 'NOT_DELIVERED' && (p.availability !== 'A Pedido' || p.deliveryStatus !== 'NO ENTREGADO')) return false;
+                if (currentInventoryFilter === 'DELIVERED' && (p.availability !== 'A Pedido' || p.deliveryStatus !== 'ENTREGADO')) return false;
+
+                if (query) {
+                    const text = `${p.detail} ${p.brand} ${p.model} ${p.color} ${p.unit}`.toLowerCase();
+                    return text.includes(query);
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">No se encontraron productos con los filtros seleccionados.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const isOnOrder = p.availability === 'A Pedido';
+                const availBadge = isOnOrder
+                    ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">A Pedido</span>`
+                    : `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">En Stock</span>`;
+
+                let statusBadge = '';
+                if (!isOnOrder) {
+                    statusBadge = `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-400 border border-slate-200 select-none">N/A (En Stock)</span>`;
+                } else if (p.deliveryStatus === 'ENTREGADO') {
+                    statusBadge = `<button type="button" onclick="toggleEstadoEntrega('${p.id}')" title="Clic para alternar estado" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">ENTREGADO</button>`;
+                } else {
+                    statusBadge = `<button type="button" onclick="toggleEstadoEntrega('${p.id}')" title="Clic para alternar estado" class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white hover:bg-rose-700 transition">NO ENTREGADO</button>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(p.detail)}</td>
+                        <td class="py-2.5 px-3 font-medium text-slate-700">${escapeHtml(p.brand)}</td>
+                        <td class="py-2.5 px-3 text-slate-600">${escapeHtml(p.model)}</td>
+                        <td class="py-2.5 px-3 text-slate-600">${escapeHtml(p.color || '-')}</td>
+                        <td class="py-2.5 px-3 text-center text-slate-600">${escapeHtml(p.unit)}</td>
+                        <td class="py-2.5 px-3 text-center">
+                            <div class="inline-flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200">
+                                <span class="font-extrabold min-w-[22px] ${p.stock > 0 ? 'text-slate-900' : 'text-rose-600'}">${p.stock}</span>
+                                <button type="button" onclick="sumarStockRapido('${p.id}', 1)" title="Sumar +1 unidad" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-1.5 py-0.5 rounded">+1</button>
+                                <button type="button" onclick="abrirModalSumarStock('${p.id}')" title="Sumar lote" class="bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold px-1.5 py-0.5 rounded">+Lote</button>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center">${availBadge}</td>
+                        <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                        <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatearMoneda(p.price, true)}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" onclick="agregarProductoADocumento('${p.id}', 'quote', true)" title="Cotizar" class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded-lg text-[11px] font-semibold">Cotizar</button>
+                                <button type="button" onclick="agregarProductoADocumento('${p.id}', 'sale', true)" title="Vender" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 rounded-lg text-[11px] font-semibold">Vender</button>
+                                <button type="button" onclick="editarProducto('${p.id}')" title="Editar" class="p-1 text-slate-500 hover:text-blue-600 rounded"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                <button type="button" onclick="eliminarProducto('${p.id}')" title="Eliminar" class="p-1 text-slate-500 hover:text-red-600 rounded"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================
+        // BÚSQUEDA Y AUTOCOMPLETADO EN TIEMPO REAL
+        // =========================================================
+        function filtrarProductosPorQueryYEstado(query, filterMode) {
+            const q = (query || '').toLowerCase().trim();
+            return productsDB.filter(p => {
+                if (filterMode === 'IN_STOCK' && (p.availability !== 'En Stock' || p.stock <= 0)) return false;
+                if (filterMode === 'ON_ORDER' && p.availability !== 'A Pedido') return false;
+                if (filterMode === 'NO_STOCK' && p.stock > 0) return false;
+
+                if (!q) return true;
+                const haystack = `${p.detail} ${p.brand} ${p.model} ${p.color} ${p.unit} ${p.availability} ${p.deliveryStatus}`.toLowerCase();
+                return haystack.includes(q);
+            });
+        }
+
+        function renderizarTarjetaOpcionBD(p, onClickCode, accentColor = 'blue') {
+            const isOnOrder = p.availability === 'A Pedido';
+            const hasStock = p.stock > 0;
+
+            let stockPill = '';
+            if (isOnOrder) {
+                stockPill = `<span class="px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800">A Pedido • ${escapeHtml(p.deliveryStatus)} (Stock: ${p.stock})</span>`;
+            } else if (hasStock) {
+                stockPill = `<span class="px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800">En Stock: ${p.stock} disp.</span>`;
+            } else {
+                stockPill = `<span class="px-2 py-0.5 rounded-full font-bold bg-rose-100 text-rose-700">SIN STOCK DISPONIBLE (0)</span>`;
+            }
+
+            return `
+                <button type="button" onclick="${onClickCode}" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 transition flex items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(p.detail)}</div>
+                        <div class="text-[11px] text-slate-600 flex flex-wrap gap-x-2">
+                            <span>Marca: <strong>${escapeHtml(p.brand || '-')}</strong></span>
+                            <span>• Modelo: <strong>${escapeHtml(p.model || '-')}</strong></span>
+                            <span>• Color: <strong>${escapeHtml(p.color || '-')}</strong></span>
+                            <span>• Unidad: <strong>${escapeHtml(p.unit)}</strong></span>
+                        </div>
+                        <div class="pt-0.5 text-[11px]">${stockPill}</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="block text-sm font-extrabold ${accentColor === 'emerald' ? 'text-emerald-600' : 'text-blue-600'}">${formatearMoneda(p.price, true)}</span>
+                        <span class="text-[10px] text-slate-400">Clic para rellenar</span>
+                    </div>
+                </button>
+            `;
+        }
+
+        function setFiltroBuscador(target, filterMode) {
+            if (target === 'quote') {
+                quoteSearchFilter = filterMode;
+                document.querySelectorAll('.quote-search-filter').forEach(btn => {
+                    btn.className = btn.dataset.qfilter === filterMode
+                        ? 'quote-search-filter px-2 py-0.5 rounded-md font-bold bg-blue-600 text-white'
+                        : 'quote-search-filter px-2 py-0.5 rounded-md font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+                });
+            } else {
+                saleSearchFilter = filterMode;
+                document.querySelectorAll('.sale-search-filter').forEach(btn => {
+                    btn.className = btn.dataset.sfilter === filterMode
+                        ? 'sale-search-filter px-2 py-0.5 rounded-md font-bold bg-emerald-600 text-white'
+                        : 'sale-search-filter px-2 py-0.5 rounded-md font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+                });
+            }
+            filtrarBuscadorSuperior(target);
+        }
+
+        function filtrarBuscadorSuperior(target) {
+            const isSale = target === 'sale';
+            const input = document.getElementById(isSale ? 'saleProductSearch' : 'quickProductSearch');
+            const dropdown = document.getElementById(isSale ? 'saleSearchDropdown' : 'quickSearchDropdown');
+            const filterMode = isSale ? saleSearchFilter : quoteSearchFilter;
+
+            const matches = filtrarProductosPorQueryYEstado(input.value, filterMode).slice(0, 15);
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 text-center">No hay ítems en la Base de Datos que coincidan con tu búsqueda o filtro.</div>`;
+            } else {
+                dropdown.innerHTML = matches.map(p =>
+                    renderizarTarjetaOpcionBD(p, `agregarProductoADocumento('${p.id}', '${target}', false)`, isSale ? 'emerald' : 'blue')
+                ).join('');
+            }
+            dropdown.classList.remove('hidden');
+        }
+
+        function abrirInlineAutocomplete(inputEl, target) {
+            activeInlineInput = inputEl;
+            activeInlineTarget = target;
+            renderizarListaInlineAutocomplete();
+            posicionarInlineAutocomplete();
+        }
+
+        function setFiltroInlineAutocomplete(filterMode) {
+            inlineAutocompleteFilter = filterMode;
+            document.querySelectorAll('.inline-ac-filter').forEach(btn => {
+                btn.className = btn.dataset.ifilter === filterMode
+                    ? 'inline-ac-filter px-2 py-0.5 rounded font-bold bg-sky-600 text-white'
+                    : 'inline-ac-filter px-2 py-0.5 rounded font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600';
+            });
+            renderizarListaInlineAutocomplete();
+        }
+
+        function renderizarListaInlineAutocomplete() {
+            if (!activeInlineInput) return;
+            const box = document.getElementById('inlineRowAutocomplete');
+            const list = document.getElementById('inlineRowAutocompleteList');
+            const query = activeInlineInput.value;
+
+            const matches = filtrarProductosPorQueryYEstado(query, inlineAutocompleteFilter).slice(0, 15);
+
+            if (matches.length === 0) {
+                list.innerHTML = `<div class="p-3.5 text-xs text-slate-500 text-center">No se encontró "<strong>${escapeHtml(query)}</strong>" en la Base de Datos (puedes escribirlo manualmente).</div>`;
+            } else {
+                list.innerHTML = matches.map(p =>
+                    renderizarTarjetaOpcionBD(p, `seleccionarProductoEnFilaActiva('${p.id}')`, activeInlineTarget === 'sale' ? 'emerald' : 'blue')
+                ).join('');
+            }
+
+            box.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function posicionarInlineAutocomplete() {
+            const box = document.getElementById('inlineRowAutocomplete');
+            if (!activeInlineInput || box.classList.contains('hidden')) return;
+
+            const rect = activeInlineInput.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const leftPos = Math.max(12, Math.min(rect.left, window.innerWidth - box.offsetWidth - 12));
+
+            box.style.left = `${leftPos}px`;
+            if (spaceBelow < 260 && rect.top > 260) {
+                box.style.top = 'auto';
+                box.style.bottom = `${window.innerHeight - rect.top + 6}px`;
+            } else {
+                box.style.bottom = 'auto';
+                box.style.top = `${rect.bottom + 6}px`;
+            }
+        }
+
+        function cerrarInlineAutocomplete() {
+            const box = document.getElementById('inlineRowAutocomplete');
+            if (box) box.classList.add('hidden');
+            activeInlineInput = null;
+        }
+
+        function seleccionarProductoEnFilaActiva(productId) {
+            if (!activeInlineInput) return;
+            const tr = activeInlineInput.closest('tr');
+            const target = activeInlineTarget;
+            cerrarInlineAutocomplete();
+            rellenarFilaConProducto(tr, productId, target);
+        }
+
+        function rellenarFilaConProducto(tr, productId, target) {
+            const prod = productsDB.find(p => p.id === productId);
+            if (!prod || !tr) return;
+
+            tr.dataset.productId = prod.id;
+            tr.querySelector('.item-detail').value = prod.detail;
+            tr.querySelector('.item-brand').value = prod.brand || '';
+            tr.querySelector('.item-model').value = prod.model || '';
+            tr.querySelector('.item-color').value = prod.color || '';
+            tr.querySelector('.item-unit').value = prod.unit || 'Unidad';
+            tr.querySelector('.item-qty').value = 1;
+            tr.querySelector('.item-price').value = prod.price.toFixed(2);
+
+            actualizarCeldaEstadoStockFila(tr, prod);
+            calcularFila(tr.querySelector('.item-qty'), target);
+
+            if (prod.availability === 'En Stock' && prod.stock <= 0) {
+                mostrarToast(`Aviso: "${prod.detail}" NO tiene unidades disponibles en stock (Stock: 0).`, 'error');
+            } else if (prod.availability === 'A Pedido') {
+                mostrarToast(`Ítem "${prod.detail}" cargado (A Pedido — ${prod.deliveryStatus}).`, 'info');
+            } else {
+                mostrarToast(`Autorellenado: ${prod.detail} (Stock: ${prod.stock})`, 'success');
+            }
+        }
+
+        function actualizarCeldaEstadoStockFila(tr, prod) {
+            const cell = tr.querySelector('.item-stock-status');
+            if (!cell) return;
+
+            if (!prod) {
+                cell.innerHTML = `<span class="text-[11px] text-slate-400">Manual</span>`;
+                return;
+            }
+
+            const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+            const isOnOrder = prod.availability === 'A Pedido';
+
+            if (isOnOrder) {
+                const stColor = prod.deliveryStatus === 'ENTREGADO' ? 'text-emerald-700' : 'text-rose-600';
+                cell.innerHTML = `
+                    <div class="inline-flex flex-col items-center leading-tight bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                        <span class="text-[10px] font-bold text-amber-800">A Pedido (Stock: ${prod.stock})</span>
+                        <span class="text-[10px] font-extrabold ${stColor}">${escapeHtml(prod.deliveryStatus)}</span>
+                    </div>
+                `;
+            } else if (prod.stock <= 0) {
+                cell.innerHTML = `
+                    <div class="inline-flex flex-col items-center leading-tight bg-rose-50 border border-rose-300 rounded-lg px-2 py-1">
+                        <span class="text-[10px] font-extrabold text-rose-700">SIN STOCK (0)</span>
+                        <span class="text-[9px] font-semibold text-rose-600">No disponible</span>
+                    </div>
+                `;
+            } else if (qty > prod.stock) {
+                cell.innerHTML = `
+                    <div class="inline-flex flex-col items-center leading-tight bg-amber-50 border border-amber-300 rounded-lg px-2 py-1">
+                        <span class="text-[10px] font-extrabold text-amber-800">Stock: ${prod.stock}</span>
+                        <span class="text-[9px] font-bold text-rose-600">Excede stock</span>
+                    </div>
+                `;
+            } else {
+                cell.innerHTML = `
+                    <div class="inline-flex flex-col items-center leading-tight bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">
+                        <span class="text-[10px] font-extrabold text-emerald-700">En Stock: ${prod.stock}</span>
+                        <span class="text-[9px] text-emerald-600">Disponible</span>
+                    </div>
+                `;
+            }
+        }
+
+        function agregarProductoADocumento(productId, target, switchTab = false) {
+            const prod = productsDB.find(p => p.id === productId);
+            if (!prod) return;
+
+            const isSale = target === 'sale';
+            const tbodyId = isSale ? 'saleItemsTableBody' : 'itemsTableBody';
+            const rows = Array.from(document.querySelectorAll(`#${tbodyId} tr`));
+
+            const existingRow = rows.find(tr => tr.dataset.productId === prod.id);
+            if (existingRow) {
+                const qtyInput = existingRow.querySelector('.item-qty');
+                qtyInput.value = (parseFloat(qtyInput.value) || 0) + 1;
+                calcularFila(qtyInput, target);
+            } else {
+                let emptyRow = rows.find(tr => {
+                    const d = tr.querySelector('.item-detail').value.trim();
+                    const pr = parseFloat(tr.querySelector('.item-price').value) || 0;
+                    return d === '' && pr === 0;
+                });
+                if (!emptyRow) emptyRow = agregarFila(target);
+                rellenarFilaConProducto(emptyRow, prod.id, target);
+            }
+
+            if (isSale) {
+                document.getElementById('saleSearchDropdown').classList.add('hidden');
+                document.getElementById('saleProductSearch').value = '';
+            } else {
+                document.getElementById('quickSearchDropdown').classList.add('hidden');
+                document.getElementById('quickProductSearch').value = '';
+            }
+
+            if (switchTab) cambiarPestana(target);
+        }
+
+        // =========================================================
+        // TABLA DINÁMICA UNIFICADA
+        // =========================================================
+        function agregarFila(target = 'quote') {
+            const isSale = target === 'sale';
+            const tbody = document.getElementById(isSale ? 'saleItemsTableBody' : 'itemsTableBody');
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-slate-50/80 transition';
+
+            tr.innerHTML = `
+                <td class="py-2 px-2 text-center font-bold text-slate-500 row-number">1</td>
+                <td class="py-1.5 px-1.5">
+                    <input type="text" placeholder="Escribe producto (ej. Mouse)..." onfocus="abrirInlineAutocomplete(this, '${target}')" oninput="onDetailInputChange(this, '${target}')" class="item-detail w-full px-2 py-1 font-medium text-slate-900 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="text" placeholder="Marca" class="item-brand w-full px-2 py-1 text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="text" placeholder="Modelo" class="item-model w-full px-2 py-1 text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="text" placeholder="Color" class="item-color w-full px-2 py-1 text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="text" value="Unidad" list="unidadesList" class="item-unit w-full text-center px-1.5 py-1 text-slate-700 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="number" value="1" min="0" step="any" oninput="calcularFila(this, '${target}')" class="item-qty w-full text-right px-1.5 py-1 font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="py-1.5 px-1.5">
+                    <input type="number" value="0.00" min="0" step="0.01" oninput="calcularFila(this, '${target}')" class="item-price w-full text-right px-1.5 py-1 font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white rounded focus:outline-none">
+                </td>
+                <td class="print-hide-col py-1.5 px-1.5 text-center item-stock-status">
+                    <span class="text-[11px] text-slate-400">Manual</span>
+                </td>
+                <td class="py-2 px-2.5 text-right font-extrabold text-slate-900 item-total">0.00</td>
+                <td class="no-print py-1.5 px-1 text-center">
+                    <button type="button" onclick="eliminarFila(this, '${target}')" title="Eliminar fila" class="text-slate-400 hover:text-red-600 p-1 rounded transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+            renumerarFilas(target);
+            lucide.createIcons();
+            return tr;
+        }
+
+        function onDetailInputChange(inputEl, target) {
+            const tr = inputEl.closest('tr');
+            if (tr && tr.dataset.productId) {
+                const prod = productsDB.find(p => p.id === tr.dataset.productId);
+                if (!prod || prod.detail.toLowerCase() !== inputEl.value.trim().toLowerCase()) {
+                    delete tr.dataset.productId;
+                    actualizarCeldaEstadoStockFila(tr, null);
+                    validarDisponibilidadDocumento(target);
+                }
+            }
+            abrirInlineAutocomplete(inputEl, target);
+        }
+
+        function eliminarFila(btn, target = 'quote') {
+            const tbodyId = target === 'sale' ? 'saleItemsTableBody' : 'itemsTableBody';
+            const tbody = document.getElementById(tbodyId);
+            if (tbody.children.length <= 1) {
+                mostrarToast('Debe existir al menos una fila en el formulario', 'info');
+                return;
+            }
+            btn.closest('tr').remove();
+            renumerarFilas(target);
+            calcularTotales(target);
+            validarDisponibilidadDocumento(target);
+        }
+
+        function renumerarFilas(target = 'quote') {
+            const tbodyId = target === 'sale' ? 'saleItemsTableBody' : 'itemsTableBody';
+            document.querySelectorAll(`#${tbodyId} tr`).forEach((row, idx) => {
+                row.querySelector('.row-number').textContent = idx + 1;
+            });
+        }
+
+        function calcularFila(input, target = 'quote') {
+            const tr = input.closest('tr');
+            const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+            const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+            tr.querySelector('.item-total').textContent = formatearMoneda(qty * price, false);
+
+            if (tr.dataset.productId) {
+                const prod = productsDB.find(p => p.id === tr.dataset.productId);
+                actualizarCeldaEstadoStockFila(tr, prod || null);
+            }
+
+            calcularTotales(target);
+            validarDisponibilidadDocumento(target);
+        }
+
+        function calcularTotales(target = 'quote') {
+            const isSale = target === 'sale';
+            const tbodyId = isSale ? 'saleItemsTableBody' : 'itemsTableBody';
+            let subtotal = 0;
+
+            document.querySelectorAll(`#${tbodyId} tr`).forEach(tr => {
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+                subtotal += qty * price;
+            });
+
+            const discount = parseFloat(document.getElementById(isSale ? 'saleDiscountInput' : 'discountInput').value) || 0;
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            document.getElementById(isSale ? 'saleDisplaySubtotal' : 'displaySubtotal').textContent = formatearMoneda(subtotal, true);
+            document.getElementById(isSale ? 'saleDisplayGrandTotal' : 'displayGrandTotal').textContent = formatearMoneda(grandTotal, true);
+        }
+
+        function validarDisponibilidadDocumento(target) {
+            const isSale = target === 'sale';
+            const tbodyId = isSale ? 'saleItemsTableBody' : 'itemsTableBody';
+            const warningBox = document.getElementById(isSale ? 'saleStockWarningBox' : 'quoteStockWarningBox');
+            const warningText = document.getElementById(isSale ? 'saleStockWarningText' : 'quoteStockWarningText');
+            const warnings = [];
+
+            document.querySelectorAll(`#${tbodyId} tr`).forEach(tr => {
+                const prodId = tr.dataset.productId;
+                if (!prodId) return;
+                const prod = productsDB.find(p => p.id === prodId);
+                if (!prod) return;
+
+                actualizarCeldaEstadoStockFila(tr, prod);
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+
+                if (prod.availability === 'En Stock' && prod.stock <= 0) {
+                    warnings.push(`• <strong>${escapeHtml(prod.detail)} (${escapeHtml(prod.brand)} ${escapeHtml(prod.model)})</strong>: NO hay el ítem disponible en stock (Stock actual: 0).`);
+                } else if (prod.availability === 'En Stock' && qty > prod.stock) {
+                    warnings.push(`• <strong>${escapeHtml(prod.detail)}</strong>: solicitaste <strong>${qty}</strong> unidad(es), pero solo hay <strong>${prod.stock}</strong> disponibles en stock.`);
+                }
+            });
+
+            if (warnings.length > 0) {
+                warningText.innerHTML = `<p class="font-bold">Aviso de Disponibilidad en Stock:</p>` + warnings.map(w => `<p>${w}</p>`).join('');
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+                warningText.innerHTML = '';
+            }
+        }
+
+        // =========================================================
+        // CONVERSIÓN COTIZACIÓN -> NOTA DE VENTA Y REGISTRO DE VENTA
+        // =========================================================
+        function convertirCotizacionAVenta() {
+            const quoteRows = Array.from(document.querySelectorAll('#itemsTableBody tr')).filter(tr => {
+                return tr.querySelector('.item-detail').value.trim() !== '' || (parseFloat(tr.querySelector('.item-price').value) || 0) > 0;
+            });
+
+            if (quoteRows.length === 0) {
+                mostrarToast('Agrega al menos un producto a la cotización antes de convertir', 'info');
+                return;
+            }
+
+            document.getElementById('saleClientName').value = document.getElementById('clientName').value;
+            document.getElementById('saleClientNit').value = document.getElementById('clientNit').value;
+            document.getElementById('saleClientNote').value = document.getElementById('clientPhone').value;
+            document.getElementById('saleDiscountInput').value = document.getElementById('discountInput').value || 0;
+
+            const saleTbody = document.getElementById('saleItemsTableBody');
+            saleTbody.innerHTML = '';
+
+            quoteRows.forEach(qRow => {
+                const sRow = agregarFila('sale');
+                const prodId = qRow.dataset.productId || '';
+                if (prodId) {
+                    sRow.dataset.productId = prodId;
+                    const prod = productsDB.find(p => p.id === prodId);
+                    actualizarCeldaEstadoStockFila(sRow, prod || null);
+                }
+                sRow.querySelector('.item-detail').value = qRow.querySelector('.item-detail').value;
+                sRow.querySelector('.item-brand').value = qRow.querySelector('.item-brand').value;
+                sRow.querySelector('.item-model').value = qRow.querySelector('.item-model').value;
+                sRow.querySelector('.item-color').value = qRow.querySelector('.item-color').value;
+                sRow.querySelector('.item-unit').value = qRow.querySelector('.item-unit').value;
+                sRow.querySelector('.item-qty').value = qRow.querySelector('.item-qty').value;
+                sRow.querySelector('.item-price').value = qRow.querySelector('.item-price').value;
+                calcularFila(sRow.querySelector('.item-qty'), 'sale');
+            });
+
+            cambiarPestana('sale');
+            mostrarToast('Cotización trasladada a Nota de Venta con todos sus campos.', 'success');
+        }
+
+        function confirmarVenta(conImpresion = false) {
+            const clientName = document.getElementById('saleClientName').value.trim();
+            const clientNit = document.getElementById('saleClientNit').value.trim();
+            const saleNum = document.getElementById('saleNumber').value.trim() || formatearCorrelativo(businessConfig.salePrefix, businessConfig.saleNextSeq);
+            const saleDate = document.getElementById('saleDate').value;
+            const paymentMethod = document.getElementById('salePaymentMethod').value;
+
+            const items = [];
+            let subtotal = 0;
+
+            document.querySelectorAll('#saleItemsTableBody tr').forEach(tr => {
+                const detail = tr.querySelector('.item-detail').value.trim();
+                const brand = tr.querySelector('.item-brand').value.trim();
+                const model = tr.querySelector('.item-model').value.trim();
+                const color = tr.querySelector('.item-color').value.trim();
+                const unit = tr.querySelector('.item-unit').value.trim() || 'Unidad';
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+                const prodId = tr.dataset.productId || '';
+
+                if (detail !== '' && qty > 0) {
+                    const lineTotal = qty * price;
+                    subtotal += lineTotal;
+                    items.push({ productId: prodId, detail, brand, model, color, unit, qty, price, total: lineTotal });
+                }
+            });
+
+            if (items.length === 0) {
+                mostrarToast('Agrega al menos un producto con cantidad mayor a 0 para registrar la venta', 'error');
+                return;
+            }
+
+            const discount = parseFloat(document.getElementById('saleDiscountInput').value) || 0;
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            const exceededItems = items.filter(it => {
+                if (!it.productId) return false;
+                const prod = productsDB.find(p => p.id === it.productId);
+                return prod && prod.availability === 'En Stock' && it.qty > prod.stock;
+            });
+
+            const ejecutarRegistro = () => {
+                let updatedCount = 0;
+                let deliveredCount = 0;
+
+                items.forEach(it => {
+                    if (!it.productId) return;
+                    const prod = productsDB.find(p => p.id === it.productId);
+                    if (!prod) return;
+
+                    if (prod.stock > 0) {
+                        prod.stock = Math.max(0, prod.stock - it.qty);
+                        updatedCount++;
+                    }
+                    if (prod.availability === 'A Pedido' && prod.deliveryStatus === 'NO ENTREGADO') {
+                        prod.deliveryStatus = 'ENTREGADO';
+                        deliveredCount++;
+                    }
+                });
+
+                guardarProductosDB();
+
+                salesHistory.unshift({
+                    id: 'sale_' + Date.now(),
+                    number: saleNum,
+                    date: saleDate,
+                    createdAt: new Date().toLocaleString('es-BO'),
+                    clientName: clientName || 'Cliente General',
+                    clientNit: clientNit || 'S/N',
+                    clientNote: document.getElementById('saleClientNote').value.trim(),
+                    notes: document.getElementById('saleNotes').value.trim(),
+                    paymentMethod,
+                    items,
+                    subtotal,
+                    discount,
+                    total: grandTotal,
+                    status: 'ACTIVA'
+                });
+
+                guardarHistorialVentas();
+                renderizarHistorialVentas();
+
+                if (conImpresion) {
+                    const originalTitle = document.title;
+                    document.title = `${saleNum}_${clientName || 'Cliente'}`;
+                    window.print();
+                    document.title = originalTitle;
+                }
+
+                businessConfig.saleNextSeq += 1;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+                nuevaNotaVenta(false);
+
+                let msg = `Venta ${saleNum} registrada.`;
+                if (updatedCount > 0) msg += ` Stock descontado en ${updatedCount} ítem(s).`;
+                if (deliveredCount > 0) msg += ` ${deliveredCount} pedido(s) marcados como ENTREGADO.`;
+                mostrarToast(msg, 'success');
+            };
+
+            if (exceededItems.length > 0) {
+                pedirConfirmacion(
+                    'Stock Insuficiente en Inventario',
+                    'Uno o más productos no tienen stock suficiente (quedarán en 0). ¿Deseas confirmar la venta de todas formas?',
+                    ejecutarRegistro
+                );
+            } else {
+                ejecutarRegistro();
+            }
+        }
+
+        function nuevaNotaVenta(notificar = false) {
+            actualizarNumeroVentaUI();
+            document.getElementById('saleClientName').value = '';
+            document.getElementById('saleClientNit').value = '';
+            document.getElementById('saleClientNote').value = '';
+            document.getElementById('saleDiscountInput').value = '0';
+            establecerFechaHoy();
+
+            const tbody = document.getElementById('saleItemsTableBody');
+            tbody.innerHTML = '';
+            agregarFila('sale');
+            calcularTotales('sale');
+            validarDisponibilidadDocumento('sale');
+
+            if (notificar) mostrarToast(`Lista para ${document.getElementById('saleNumber').value}`, 'info');
+        }
+
+        function cargarHistorialVentas() {
+            try {
+                const saved = localStorage.getItem(SALES_STORAGE_KEY);
+                if (saved) salesHistory = JSON.parse(saved) || [];
+            } catch (e) {
+                salesHistory = [];
+            }
+            actualizarBadgesVentas();
+        }
+
+        function guardarHistorialVentas() {
+            localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(salesHistory));
+            actualizarBadgesVentas();
+        }
+
+        function actualizarBadgesVentas() {
+            const activas = salesHistory.filter(s => s.status !== 'ANULADA');
+            const totalRevenue = activas.reduce((acc, s) => acc + (parseFloat(s.total) || 0), 0);
+            const hoyStr = new Date().toISOString().slice(0, 10);
+            const todayRevenue = activas
+                .filter(s => s.date === hoyStr)
+                .reduce((acc, s) => acc + (parseFloat(s.total) || 0), 0);
+            const totalUnitsSold = activas.reduce((acc, s) => {
+                return acc + (s.items || []).reduce((sum, it) => sum + (parseFloat(it.qty) || 0), 0);
+            }, 0);
+
+            document.getElementById('badgeSalesCount').textContent = activas.length;
+            document.getElementById('salesHistoryTotalBadge').textContent = salesHistory.length;
+
+            const elTotalRev = document.getElementById('statTotalRevenue');
+            const elTodayRev = document.getElementById('statTodayRevenue');
+            const elSalesCnt = document.getElementById('statActiveSalesCount');
+            const elUnitsSold = document.getElementById('statTotalUnitsSold');
+            if (elTotalRev) elTotalRev.textContent = formatearMoneda(totalRevenue, true);
+            if (elTodayRev) elTodayRev.textContent = formatearMoneda(todayRevenue, true);
+            if (elSalesCnt) elSalesCnt.textContent = activas.length;
+            if (elUnitsSold) elUnitsSold.textContent = totalUnitsSold;
+        }
+
+        function toggleHistorialVentas() {
+            const panel = document.getElementById('salesHistoryPanel');
+            const label = document.getElementById('toggleHistoryLabel');
+            historyVisible = !historyVisible;
+            panel.classList.toggle('hidden', !historyVisible);
+            label.textContent = historyVisible ? 'Ocultar' : 'Mostrar';
+        }
+
+        function renderizarHistorialVentas() {
+            const tbody = document.getElementById('salesHistoryTableBody');
+            if (!tbody) return;
+
+            const query = (document.getElementById('saleHistorySearch')?.value || '').toLowerCase().trim();
+            const filteredSales = salesHistory.filter(s => {
+                if (!query) return true;
+                const itemsTxt = (s.items || []).map(i => `${i.detail} ${i.brand} ${i.model}`).join(' ');
+                return `${s.number} ${s.date} ${s.clientName} ${s.clientNit} ${itemsTxt}`.toLowerCase().includes(query);
+            });
+
+            if (filteredSales.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No hay Notas de Venta registradas que coincidan con la búsqueda.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredSales.map(s => {
+                const isCancelled = s.status === 'ANULADA';
+                const summary = s.items.map(i => `${i.qty}x ${i.detail} (${i.brand || ''} ${i.model || ''})`).join(', ');
+                const statusBadge = isCancelled
+                    ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">ANULADA</span>`
+                    : `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">CONFIRMADA</span>`;
+
+                return `
+                    <tr class="${isCancelled ? 'bg-slate-50/60 opacity-70' : 'hover:bg-slate-50'}">
+                        <td class="py-2.5 px-3 font-extrabold text-slate-900">${escapeHtml(s.number)}</td>
+                        <td class="py-2.5 px-3 text-slate-600 text-xs">
+                            <span class="font-semibold block">${escapeHtml(s.date)}</span>
+                            ${s.createdAt ? `<span class="text-[10px] text-slate-400">${escapeHtml(s.createdAt)}</span>` : ''}
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="font-semibold text-slate-800 block">${escapeHtml(s.clientName)}</span>
+                            <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(s.clientNit)} • ${escapeHtml(s.paymentMethod || 'Efectivo')}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-xs truncate" title="${escapeHtml(summary)}">${escapeHtml(summary)}</td>
+                        <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${formatearMoneda(s.total, true)}</td>
+                        <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" onclick="reimprimirVenta('${s.id}')" title="Cargar para revisión / reimprimir" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="printer" class="w-4 h-4"></i></button>
+                                ${!isCancelled ? `<button type="button" onclick="anularVenta('${s.id}')" title="Anular y devolver stock" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i><span>Anular</span></button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function anularVenta(saleId) {
+            const sale = salesHistory.find(s => s.id === saleId);
+            if (!sale || sale.status === 'ANULADA') return;
+
+            pedirConfirmacion(
+                `Anular Nota de Venta ${sale.number}`,
+                'Al anular esta venta, todas las cantidades vendidas se devolverán automáticamente al stock de la Base de Datos. ¿Continuar?',
+                () => {
+                    sale.items.forEach(it => {
+                        if (!it.productId) return;
+                        const prod = productsDB.find(p => p.id === it.productId);
+                        if (prod) prod.stock = (parseInt(prod.stock) || 0) + (parseFloat(it.qty) || 0);
+                    });
+                    sale.status = 'ANULADA';
+                    guardarProductosDB();
+                    guardarHistorialVentas();
+                    renderizarHistorialVentas();
+                    validarDisponibilidadDocumento('sale');
+                    mostrarToast(`Venta ${sale.number} anulada y stock restaurado`, 'info');
+                }
+            );
+        }
+
+        function reimprimirVenta(saleId) {
+            const sale = salesHistory.find(s => s.id === saleId);
+            if (!sale) return;
+
+            document.getElementById('saleNumber').value = sale.number;
+            document.getElementById('saleDate').value = sale.date;
+            document.getElementById('salePaymentMethod').value = sale.paymentMethod || 'Efectivo';
+            document.getElementById('saleClientName').value = sale.clientName;
+            document.getElementById('saleClientNit').value = sale.clientNit;
+            document.getElementById('saleDiscountInput').value = sale.discount || 0;
+
+            const tbody = document.getElementById('saleItemsTableBody');
+            tbody.innerHTML = '';
+            sale.items.forEach(it => {
+                const tr = agregarFila('sale');
+                if (it.productId) {
+                    tr.dataset.productId = it.productId;
+                    const prod = productsDB.find(p => p.id === it.productId);
+                    actualizarCeldaEstadoStockFila(tr, prod || null);
+                }
+                tr.querySelector('.item-detail').value = it.detail || it.desc || '';
+                tr.querySelector('.item-brand').value = it.brand || '';
+                tr.querySelector('.item-model').value = it.model || '';
+                tr.querySelector('.item-color').value = it.color || '';
+                tr.querySelector('.item-unit').value = it.unit || 'Unidad';
+                tr.querySelector('.item-qty').value = it.qty;
+                tr.querySelector('.item-price').value = it.price.toFixed(2);
+                calcularFila(tr.querySelector('.item-qty'), 'sale');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            mostrarToast(`Datos de ${sale.number} cargados para reimpresión`, 'info');
+        }
+
+        // =========================================================
+        // CONFIGURACIÓN DE NEGOCIO, LOGO Y EXPORTACIONES
+        // =========================================================
+        function establecerFechaHoy() {
+            const hoy = new Date();
+            const fechaStr = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+            document.getElementById('quoteDate').value = fechaStr;
+            document.getElementById('saleDate').value = fechaStr;
+        }
+
+        function formatearCorrelativo(prefix, num) {
+            return `${prefix}${String(num).padStart(4, '0')}`;
+        }
+
+        function actualizarNumeroCotizacionUI() {
+            document.getElementById('quoteNumber').value = formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
+        }
+
+        function actualizarNumeroVentaUI() {
+            document.getElementById('saleNumber').value = formatearCorrelativo(businessConfig.salePrefix, businessConfig.saleNextSeq);
+        }
+
+        function cargarConfiguracion() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) businessConfig = { ...businessConfig, ...JSON.parse(saved) };
+            } catch (e) {}
+            aplicarConfiguracionUI();
+            cargarFormularioNegocio();
+        }
+
+        function cargarFormularioNegocio() {
+            document.getElementById('cfgName').value = businessConfig.name;
+            document.getElementById('cfgNit').value = businessConfig.nit || '';
+            document.getElementById('cfgTagline').value = businessConfig.tagline;
+            document.getElementById('cfgPhone').value = businessConfig.phone;
+            document.getElementById('cfgAddress').value = businessConfig.address;
+            document.getElementById('cfgSocial1').value = businessConfig.social1;
+            document.getElementById('cfgSocial2').value = businessConfig.social2;
+            document.getElementById('cfgCurrency').value = businessConfig.currency;
+            document.getElementById('cfgNextSeq').value = businessConfig.nextSeq;
+            document.getElementById('cfgPrefix').value = businessConfig.prefix;
+            document.getElementById('cfgSaleNextSeq').value = businessConfig.saleNextSeq || 1;
+            document.getElementById('cfgSalePrefix').value = businessConfig.salePrefix || 'NV-';
+
+            tempLogoBase64 = businessConfig.logo || '';
+            actualizarVistaPreviaLogoModal();
+        }
+
+        function aplicarConfiguracionUI() {
+            ['', 'sale'].forEach(prefix => {
+                const getEl = (id) => {
+                    const targetId = prefix
+                        ? `${prefix}${id.charAt(0).toUpperCase()}${id.slice(1)}`
+                        : `${id.charAt(0).toLowerCase()}${id.slice(1)}`;
+                    return document.getElementById(targetId);
+                };
+
+                const elName = getEl('DisplayBusinessName');
+                const elTagline = getEl('DisplayBusinessTagline');
+                const elNit = getEl('DisplayBusinessNit');
+                const elPhone = getEl('DisplayBusinessPhone');
+                const elAddress = getEl('DisplayBusinessAddress');
+
+                if (elName) elName.textContent = businessConfig.name || 'MSCONFIG';
+                if (elTagline) elTagline.textContent = businessConfig.tagline || '';
+                if (elNit) elNit.textContent = businessConfig.nit || '';
+                if (elPhone) elPhone.textContent = businessConfig.phone || '';
+                if (elAddress) elAddress.textContent = businessConfig.address || '';
+
+                const rowNit = getEl('RowNitBusiness');
+                const rowPhone = getEl('RowPhone');
+                const rowAddress = getEl('RowAddress');
+                if (rowNit) rowNit.style.display = businessConfig.nit ? 'flex' : 'none';
+                if (rowPhone) rowPhone.style.display = businessConfig.phone ? 'flex' : 'none';
+                if (rowAddress) rowAddress.style.display = businessConfig.address ? 'flex' : 'none';
+
+                const s1 = getEl('DisplaySocial1');
+                const s2 = getEl('DisplaySocial2');
+                if (s1) {
+                    if (businessConfig.social1) {
+                        s1.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-blue-500"></i> ${escapeHtml(businessConfig.social1)}`;
+                        s1.classList.remove('hidden');
+                    } else {
+                        s1.classList.add('hidden');
+                    }
+                }
+
+                if (s2) {
+                    if (businessConfig.social2) {
+                        s2.innerHTML = `<i data-lucide="at-sign" class="w-3.5 h-3.5 text-pink-500"></i> ${escapeHtml(businessConfig.social2)}`;
+                        s2.classList.remove('hidden');
+                    } else {
+                        s2.classList.add('hidden');
+                    }
+                }
+
+                const imgLogo = getEl('DisplayLogo');
+                const placeholder = getEl('LogoPlaceholder');
+                if (imgLogo && placeholder) {
+                    if (businessConfig.logo) {
+                        imgLogo.src = businessConfig.logo;
+                        imgLogo.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                    } else {
+                        imgLogo.src = '';
+                        imgLogo.classList.add('hidden');
+                        placeholder.classList.remove('hidden');
+                    }
+                }
+            });
+
+            const activeLogoSrc = businessConfig.logo || DEFAULT_MSCONFIG_LOGO;
+            const headerBrandLogo = document.getElementById('headerBrandLogo');
+            const loginBrandLogo = document.getElementById('loginBrandLogo');
+            const appFavicon = document.getElementById('appFavicon');
+            if (headerBrandLogo) headerBrandLogo.src = activeLogoSrc;
+            if (loginBrandLogo) loginBrandLogo.src = activeLogoSrc;
+            if (appFavicon) appFavicon.href = activeLogoSrc;
+
+            document.querySelectorAll('.currency-symbol').forEach(el => el.textContent = businessConfig.currency);
+            const footerQuote = document.getElementById('footerBusinessInfo');
+            const footerSale = document.getElementById('saleFooterBusinessInfo');
+            if (footerQuote) footerQuote.textContent = `${businessConfig.name} • ${businessConfig.phone} • Gracias por su preferencia`;
+            if (footerSale) footerSale.textContent = `${businessConfig.name} • ${businessConfig.phone} • Comprobante de Venta`;
+
+            calcularTotales('quote');
+            calcularTotales('sale');
+            actualizarEstadisticasInventario();
+            actualizarBadgesVentas();
+            lucide.createIcons();
+        }
+
+        function guardarCotizacionEnHistorial(silencioso = false) {
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientNit = document.getElementById('clientNit').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const quoteNum = document.getElementById('quoteNumber').value.trim() || formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
+            const quoteDate = document.getElementById('quoteDate').value;
+            const quoteValidity = document.getElementById('quoteValidity').value.trim() || '15 días';
+            const quoteNotes = document.getElementById('quoteNotes').value.trim();
+
+            const items = [];
+            let subtotal = 0;
+
+            document.querySelectorAll('#itemsTableBody tr').forEach(tr => {
+                const detail = tr.querySelector('.item-detail').value.trim();
+                const brand = tr.querySelector('.item-brand').value.trim();
+                const model = tr.querySelector('.item-model').value.trim();
+                const color = tr.querySelector('.item-color').value.trim();
+                const unit = tr.querySelector('.item-unit').value.trim() || 'Unidad';
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+                const prodId = tr.dataset.productId || '';
+
+                if (detail !== '' || price > 0) {
+                    const lineTotal = qty * price;
+                    subtotal += lineTotal;
+                    items.push({ productId: prodId, detail, brand, model, color, unit, qty, price, total: lineTotal });
+                }
+            });
+
+            if (items.length === 0) {
+                if (!silencioso) mostrarToast('Agrega al menos un producto antes de guardar la cotización', 'error');
+                return false;
+            }
+
+            const discount = parseFloat(document.getElementById('discountInput').value) || 0;
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            const record = {
+                id: 'quote_' + Date.now(),
+                number: quoteNum,
+                date: quoteDate,
+                validity: quoteValidity,
+                savedAt: new Date().toLocaleString('es-BO'),
+                clientName: clientName || 'Cliente General',
+                clientNit: clientNit || 'S/N',
+                clientPhone,
+                notes: quoteNotes,
+                items,
+                subtotal,
+                discount,
+                total: grandTotal,
+                status: 'EMITIDA'
+            };
+
+            const existingIdx = quotesHistory.findIndex(q => q.number === quoteNum);
+            if (existingIdx !== -1) {
+                record.id = quotesHistory[existingIdx].id;
+                quotesHistory[existingIdx] = record;
+            } else {
+                quotesHistory.unshift(record);
+            }
+
+            guardarHistorialCotizaciones();
+            renderizarHistorialCotizaciones();
+
+            if (!silencioso) {
+                mostrarToast(`Cotización ${quoteNum} guardada en el archivo histórico`, 'success');
+            }
+            return true;
+        }
+
+        function cargarHistorialCotizaciones() {
+            try {
+                const saved = localStorage.getItem(QUOTES_STORAGE_KEY);
+                if (saved) quotesHistory = JSON.parse(saved) || [];
+            } catch (e) {
+                quotesHistory = [];
+            }
+            actualizarBadgeCotizaciones();
+        }
+
+        function guardarHistorialCotizaciones() {
+            localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(quotesHistory));
+            actualizarBadgeCotizaciones();
+        }
+
+        function actualizarBadgeCotizaciones() {
+            const badge = document.getElementById('quotesHistoryTotalBadge');
+            if (badge) badge.textContent = quotesHistory.length;
+        }
+
+        function toggleHistorialCotizaciones() {
+            const panel = document.getElementById('quotesHistoryPanel');
+            const label = document.getElementById('toggleQuotesHistoryLabel');
+            quotesHistoryVisible = !quotesHistoryVisible;
+            panel.classList.toggle('hidden', !quotesHistoryVisible);
+            label.textContent = quotesHistoryVisible ? 'Ocultar' : 'Mostrar';
+        }
+
+        function renderizarHistorialCotizaciones() {
+            const tbody = document.getElementById('quotesHistoryTableBody');
+            if (!tbody) return;
+
+            const query = (document.getElementById('quoteHistorySearch')?.value || '').toLowerCase().trim();
+            const filtered = quotesHistory.filter(q => {
+                if (!query) return true;
+                const itemsTxt = (q.items || []).map(i => `${i.detail} ${i.brand} ${i.model}`).join(' ');
+                return `${q.number} ${q.date} ${q.clientName} ${q.clientNit} ${itemsTxt}`.toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Aún no hay cotizaciones guardadas en el archivo histórico.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(q => {
+                const summary = (q.items || []).map(i => `${i.qty}x ${i.detail} (${i.brand || ''} ${i.model || ''})`).join(', ');
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-2.5 px-3 font-extrabold text-blue-700">${escapeHtml(q.number)}</td>
+                        <td class="py-2.5 px-3 text-slate-600 text-xs">
+                            <span class="font-semibold block">${escapeHtml(q.date)}</span>
+                            <span class="text-[10px] text-slate-400">Validez: ${escapeHtml(q.validity || '15 días')}</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="font-semibold text-slate-800 block">${escapeHtml(q.clientName)}</span>
+                            <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(q.clientNit)}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-xs truncate" title="${escapeHtml(summary)}">${escapeHtml(summary)}</td>
+                        <td class="py-2.5 px-3 text-right font-extrabold text-slate-900">${formatearMoneda(q.total, true)}</td>
+                        <td class="py-2.5 px-3 text-center">
+                            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">${escapeHtml(q.status || 'EMITIDA')}</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" onclick="cargarCotizacionGuardada('${q.id}')" title="Abrir / Reimprimir cotización" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="convertirCotizacionGuardadaAVenta('${q.id}')" title="Convertir esta cotización en Nota de Venta" class="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg">Vender</button>
+                                <button type="button" onclick="eliminarCotizacionGuardada('${q.id}')" title="Eliminar del archivo" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function cargarCotizacionGuardada(quoteId) {
+            const q = quotesHistory.find(item => item.id === quoteId);
+            if (!q) return;
+
+            document.getElementById('quoteNumber').value = q.number;
+            document.getElementById('quoteDate').value = q.date;
+            document.getElementById('quoteValidity').value = q.validity || '15 días';
+            document.getElementById('clientName').value = q.clientName;
+            document.getElementById('clientNit').value = q.clientNit;
+            document.getElementById('clientPhone').value = q.clientPhone || '';
+            document.getElementById('quoteNotes').value = q.notes || '';
+            document.getElementById('discountInput').value = q.discount || 0;
+
+            const tbody = document.getElementById('itemsTableBody');
+            tbody.innerHTML = '';
+            (q.items || []).forEach(it => {
+                const tr = agregarFila('quote');
+                if (it.productId) {
+                    tr.dataset.productId = it.productId;
+                    const prod = productsDB.find(p => p.id === it.productId);
+                    actualizarCeldaEstadoStockFila(tr, prod || null);
+                }
+                tr.querySelector('.item-detail').value = it.detail || '';
+                tr.querySelector('.item-brand').value = it.brand || '';
+                tr.querySelector('.item-model').value = it.model || '';
+                tr.querySelector('.item-color').value = it.color || '';
+                tr.querySelector('.item-unit').value = it.unit || 'Unidad';
+                tr.querySelector('.item-qty').value = it.qty;
+                tr.querySelector('.item-price').value = (parseFloat(it.price) || 0).toFixed(2);
+                calcularFila(tr.querySelector('.item-qty'), 'quote');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            mostrarToast(`Cotización ${q.number} cargada para revisión o impresión`, 'info');
+        }
+
+        function convertirCotizacionGuardadaAVenta(quoteId) {
+            cargarCotizacionGuardada(quoteId);
+            convertirCotizacionAVenta();
+        }
+
+        function eliminarCotizacionGuardada(quoteId) {
+            pedirConfirmacion(
+                'Eliminar Cotización Guardada',
+                '¿Deseas eliminar este registro del archivo histórico de cotizaciones?',
+                () => {
+                    quotesHistory = quotesHistory.filter(q => q.id !== quoteId);
+                    guardarHistorialCotizaciones();
+                    renderizarHistorialCotizaciones();
+                    mostrarToast('Registro de cotización eliminado', 'info');
+                }
+            );
+        }
+
+        function imprimirCotizacion() {
+            guardarCotizacionEnHistorial(true);
+            const clientName = document.getElementById('clientName').value.trim();
+            const originalTitle = document.title;
+            const quoteNum = document.getElementById('quoteNumber').value || 'Cotizacion';
+            document.title = `${quoteNum}_${clientName || 'Cliente'}`;
+
+            window.print();
+            document.title = originalTitle;
+
+            businessConfig.nextSeq += 1;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            setTimeout(() => {
+                actualizarNumeroCotizacionUI();
+                mostrarToast(`Cotización ${quoteNum} respaldada. Siguiente: ${document.getElementById('quoteNumber').value}`, 'success');
+            }, 400);
+        }
+
+        // Exportación / Importación JSON (Incluye usersDB) y CSV
+        function exportarJSON() {
+            const backupData = {
+                version: 5,
+                system: 'MSCONFIG Local Web System',
+                exportedAt: new Date().toISOString(),
+                usersDB,
+                businessConfig,
+                productsDB,
+                quotesHistory,
+                salesHistory
+            };
+            descargarBlob(JSON.stringify(backupData, null, 2), `respaldo_msconfig_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+            mostrarToast('Respaldo JSON completo (con usuarios, inventario y ventas) descargado', 'success');
+        }
+
+        function exportarCotizacionesCSV() {
+            const headers = ['Nro Cotizacion', 'Fecha', 'Validez', 'Cliente', 'NIT/CI', 'Subtotal', 'Descuento', 'Total', 'Detalle'];
+            const rows = quotesHistory.map(q => [
+                `"${q.number}"`, `"${q.date}"`, `"${q.validity || '15 días'}"`, `"${q.clientName.replace(/"/g, '""')}"`, `"${q.clientNit}"`,
+                q.subtotal, q.discount, q.total,
+                `"${(q.items || []).map(i => `${i.qty}x ${i.detail} (${i.brand} ${i.model})`).join(' | ').replace(/"/g, '""')}"`
+            ]);
+            descargarBlob('\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n'), `cotizaciones_msconfig_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+            mostrarToast('Historial de cotizaciones CSV descargado', 'success');
+        }
+
+        function procesarLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxWidth = 640;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    tempLogoBase64 = canvas.toDataURL('image/png', 0.88);
+                    actualizarVistaPreviaLogoModal();
+                    mostrarToast('Logotipo optimizado y cargado', 'success');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function restaurarLogoMsConfig() {
+            tempLogoBase64 = DEFAULT_MSCONFIG_LOGO;
+            document.getElementById('logoFileInput').value = '';
+            actualizarVistaPreviaLogoModal();
+        }
+
+        function eliminarLogo() {
+            tempLogoBase64 = '';
+            document.getElementById('logoFileInput').value = '';
+            actualizarVistaPreviaLogoModal();
+        }
+
+        function actualizarVistaPreviaLogoModal() {
+            const preview = document.getElementById('previewModalLogo');
+            const icon = document.getElementById('previewModalIcon');
+            if (tempLogoBase64) {
+                preview.src = tempLogoBase64;
+                preview.classList.remove('hidden');
+                icon.classList.add('hidden');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                icon.classList.remove('hidden');
+            }
+        }
+
+        function guardarConfiguracion(event) {
+            event.preventDefault();
+            businessConfig.name = document.getElementById('cfgName').value.trim();
+            businessConfig.nit = document.getElementById('cfgNit').value.trim();
+            businessConfig.tagline = document.getElementById('cfgTagline').value.trim();
+            businessConfig.phone = document.getElementById('cfgPhone').value.trim();
+            businessConfig.address = document.getElementById('cfgAddress').value.trim();
+            businessConfig.social1 = document.getElementById('cfgSocial1').value.trim();
+            businessConfig.social2 = document.getElementById('cfgSocial2').value.trim();
+            businessConfig.currency = document.getElementById('cfgCurrency').value;
+            businessConfig.nextSeq = parseInt(document.getElementById('cfgNextSeq').value) || 1;
+            businessConfig.prefix = document.getElementById('cfgPrefix').value.trim() || 'COT-';
+            businessConfig.saleNextSeq = parseInt(document.getElementById('cfgSaleNextSeq').value) || 1;
+            businessConfig.salePrefix = document.getElementById('cfgSalePrefix').value.trim() || 'NV-';
+            businessConfig.logo = tempLogoBase64;
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            aplicarConfiguracionUI();
+            actualizarNumeroCotizacionUI();
+            actualizarNumeroVentaUI();
+            mostrarToast('Configuración de Mi Negocio guardada', 'success');
+        }
+
+        function nuevaCotizacion() {
+            businessConfig.nextSeq += 1;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            actualizarNumeroCotizacionUI();
+
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientNit').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.getElementById('discountInput').value = '0';
+            establecerFechaHoy();
+
+            const tbody = document.getElementById('itemsTableBody');
+            tbody.innerHTML = '';
+            agregarFila('quote');
+            agregarFila('quote');
+            calcularTotales('quote');
+            validarDisponibilidadDocumento('quote');
+            mostrarToast(`Cotización ${document.getElementById('quoteNumber').value} lista`, 'success');
+        }
+
+        function exportarCSV() {
+            const headers = ['Nombre / Detalle', 'Marca', 'Modelo', 'Color', 'Unidad', 'Precio Unitario', 'Stock', 'Disponibilidad', 'Estado'];
+            const rows = productsDB.map(p => [
+                `"${p.detail.replace(/"/g, '""')}"`,
+                `"${p.brand.replace(/"/g, '""')}"`,
+                `"${p.model.replace(/"/g, '""')}"`,
+                `"${p.color.replace(/"/g, '""')}"`,
+                `"${p.unit.replace(/"/g, '""')}"`,
+                p.price,
+                p.stock,
+                `"${p.availability}"`,
+                `"${p.availability === 'A Pedido' ? p.deliveryStatus : 'No aplica'}"`
+            ]);
+            descargarBlob('\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n'), `inventario_msconfig_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+            mostrarToast('Inventario CSV descargado', 'success');
+        }
+
+        function exportarVentasCSV() {
+            const headers = ['Nro Venta', 'Fecha', 'Cliente', 'NIT/CI', 'Pago', 'Subtotal', 'Descuento', 'Total', 'Estado', 'Detalle'];
+            const rows = salesHistory.map(s => [
+                `"${s.number}"`, `"${s.date}"`, `"${s.clientName.replace(/"/g, '""')}"`, `"${s.clientNit}"`,
+                `"${s.paymentMethod || 'Efectivo'}"`, s.subtotal, s.discount, s.total, `"${s.status}"`,
+                `"${s.items.map(i => `${i.qty}x ${i.detail} (${i.brand} ${i.model})`).join(' | ').replace(/"/g, '""')}"`
+            ]);
+            descargarBlob('\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n'), `ventas_msconfig_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+            mostrarToast('Ventas CSV descargado', 'success');
+        }
+
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        productsDB = imported.map(normalizarProducto);
+                        guardarProductosDB();
+                    } else if (imported && typeof imported === 'object') {
+                        if (Array.isArray(imported.usersDB)) {
+                            usersDB = imported.usersDB;
+                            cargarUsuariosDB(); // asegura que admin / Miequipo09 siga presente
+                            renderizarUsuariosDB();
+                        }
+                        if (Array.isArray(imported.productsDB)) {
+                            productsDB = imported.productsDB.map(normalizarProducto);
+                            guardarProductosDB();
+                        }
+                        if (Array.isArray(imported.quotesHistory)) {
+                            quotesHistory = imported.quotesHistory;
+                            guardarHistorialCotizaciones();
+                        }
+                        if (Array.isArray(imported.salesHistory)) {
+                            salesHistory = imported.salesHistory;
+                            guardarHistorialVentas();
+                        }
+                        if (imported.businessConfig) {
+                            businessConfig = { ...businessConfig, ...imported.businessConfig };
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+                            aplicarConfiguracionUI();
+                            actualizarNumeroCotizacionUI();
+                            actualizarNumeroVentaUI();
+                        }
+                    }
+                    renderizarInventario();
+                    renderizarHistorialCotizaciones();
+                    renderizarHistorialVentas();
+                    mostrarToast('Base de datos, usuarios, cotizaciones y ventas restauradas correctamente', 'success');
+                } catch (err) {
+                    mostrarToast('Error al leer el archivo JSON', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================
+        // GENERADOR Y DESCARGA DE ARCHIVOS WEB LOCALES
+        // =========================================================
+        function descargarBlob(contenido, nombreArchivo, tipoMime) {
+            const blob = new Blob([contenido], { type: tipoMime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombreArchivo;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 500);
+        }
+
+        function descargarArchivoIndividual(fileName) {
+            if (fileName === 'styles.css') {
+                const cssText = document.getElementById('appCustomStyles').textContent.trim();
+                descargarBlob(cssText, 'styles.css', 'text/css;charset=utf-8');
+                mostrarToast('Archivo styles.css descargado', 'success');
+                return;
+            }
+            if (fileName === 'app.js') {
+                const jsText = document.getElementById('appMainScript').textContent.trim();
+                descargarBlob(jsText, 'app.js', 'application/javascript;charset=utf-8');
+                mostrarToast('Archivo app.js descargado', 'success');
+                return;
+            }
+            if (fileName === 'database_seed.json') {
+                const seedObj = {
+                    system: 'MSCONFIG Local Web System',
+                    exportedAt: new Date().toISOString(),
+                    usersDB,
+                    businessConfig,
+                    productsDB,
+                    quotesHistory,
+                    salesHistory
+                };
+                descargarBlob(JSON.stringify(seedObj, null, 2), 'database_seed.json', 'application/json;charset=utf-8');
+                mostrarToast('Archivo database_seed.json (con usuario admin) descargado', 'success');
+                return;
+            }
+            if (fileName === 'index.html') {
+                const cloneDoc = document.documentElement.cloneNode(true);
+                const styleTag = cloneDoc.querySelector('#appCustomStyles');
+                const scriptTag = cloneDoc.querySelector('#appMainScript');
+                if (styleTag) {
+                    const linkCss = document.createElement('link');
+                    linkCss.rel = 'stylesheet';
+                    linkCss.href = 'styles.css';
+                    styleTag.replaceWith(linkCss);
+                }
+                if (scriptTag) {
+                    const extScript = document.createElement('script');
+                    extScript.src = 'app.js';
+                    scriptTag.replaceWith(extScript);
+                }
+                const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+                descargarBlob(fullHtml, 'index.html', 'text/html;charset=utf-8');
+                mostrarToast('Archivo index.html descargado', 'success');
+            }
+        }
+
+        function descargarTodosLosArchivosLocales() {
+            const files = ['index.html', 'styles.css', 'app.js', 'database_seed.json'];
+            files.forEach((f, idx) => {
+                setTimeout(() => descargarArchivoIndividual(f), idx * 350);
+            });
+            mostrarToast('Descargando los 4 archivos locales (index.html, styles.css, app.js, database_seed.json)...', 'success');
+        }
+
+        function formatearMoneda(valor, incluirSimbolo) {
+            const formateado = valor.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return incluirSimbolo ? `${businessConfig.currency} ${formateado}` : formateado;
+        }
+
+        function mostrarToast(mensaje, tipo = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colores = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `toast-enter ${colores[tipo]} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium max-w-sm`;
+            toast.textContent = mensaje;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = String(text ?? '');
+            return div.innerHTML;
+        }
