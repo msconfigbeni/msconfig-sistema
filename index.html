@@ -2396,6 +2396,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <!-- Contenedor de Notificaciones Toast -->
     <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyALnVvcS-PkRdPxi3XRt2Hu_UzNjslCVY8",
+    authDomain: "msconfig-db.firebaseapp.com",
+    projectId: "msconfig-db",
+    storageBucket: "msconfig-db.firebasestorage.app",
+    messagingSenderId: "293135223414",
+    appId: "1:293135223414:web:502772b6baedad7754ed57"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+
     <script src="app.js"></script>
 
 </body></html>
