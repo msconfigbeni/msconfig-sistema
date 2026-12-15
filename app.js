@@ -629,6 +629,7 @@
                 quote: document.getElementById('viewQuote'),
                 serviceQuote: document.getElementById('viewServiceQuote'),
                 sale: document.getElementById('viewSale'),
+                reports: document.getElementById('viewReports'),
                 inventory: document.getElementById('viewInventory'),
                 business: document.getElementById('viewBusiness'),
                 files: document.getElementById('viewFiles'),
@@ -638,6 +639,7 @@
                 quote: document.getElementById('tabBtnQuote'),
                 serviceQuote: document.getElementById('tabBtnServiceQuote'),
                 sale: document.getElementById('tabBtnSale'),
+                reports: document.getElementById('tabBtnReports'),
                 inventory: document.getElementById('tabBtnInventory'),
                 business: document.getElementById('tabBtnBusiness'),
                 files: document.getElementById('tabBtnFiles'),
@@ -648,6 +650,7 @@
                 quote: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
                 serviceQuote: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm',
                 sale: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow-sm',
+                reports: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-teal-600 text-white shadow-sm',
                 inventory: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-600 text-white shadow-sm',
                 business: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
                 files: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-sm',
@@ -657,11 +660,14 @@
             Object.keys(views).forEach(key => {
                 const isFiles = key === 'files';
                 const isCloud = key === 'cloud';
+                const isReports = key === 'reports';
                 const inactiveClass = isFiles
                     ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-amber-300 hover:text-white'
                     : isCloud
                         ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-sky-300 hover:text-white'
-                        : 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white';
+                        : isReports
+                            ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-emerald-300 hover:text-white'
+                            : 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white';
 
                 if (key === tab) {
                     views[key].classList.remove('hidden');
@@ -677,6 +683,8 @@
             } else if (tab === 'sale') {
                 validarDisponibilidadDocumento('sale');
                 renderizarHistorialVentas();
+            } else if (tab === 'reports') {
+                renderizarReporteCaja();
             } else if (tab === 'quote') {
                 validarDisponibilidadDocumento('quote');
                 renderizarHistorialCotizaciones();
@@ -691,6 +699,531 @@
             }
 
             lucide.createIcons();
+        }
+
+        // =========================================================
+        // MÓDULO DE REPORTE DE CAJA Y ARQUEO DETALLADO DE VENTAS
+        // =========================================================
+        let reportPeriodMode = 'ALL';
+        let lastCashExpectedAmount = 0;
+        let currentKpiDetailMode = 'MONEY';
+
+        function seleccionarDetalleKPICaja(mode) {
+            currentKpiDetailMode = mode;
+
+            const cardMoney = document.getElementById('kpiCardMoney');
+            const cardSales = document.getElementById('kpiCardSales');
+            const cardUnits = document.getElementById('kpiCardUnits');
+
+            if (cardMoney) {
+                cardMoney.className = mode === 'MONEY'
+                    ? 'text-left bg-white p-5 rounded-2xl border-2 border-emerald-500 shadow-md transition hover:shadow-lg focus:outline-none'
+                    : 'text-left bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition hover:border-emerald-400 hover:shadow-md focus:outline-none';
+            }
+            if (cardSales) {
+                cardSales.className = mode === 'SALES'
+                    ? 'text-left bg-white p-5 rounded-2xl border-2 border-blue-500 shadow-md transition hover:shadow-lg focus:outline-none'
+                    : 'text-left bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition hover:border-blue-400 hover:shadow-md focus:outline-none';
+            }
+            if (cardUnits) {
+                cardUnits.className = mode === 'UNITS'
+                    ? 'text-left bg-white p-5 rounded-2xl border-2 border-amber-500 shadow-md transition hover:shadow-lg focus:outline-none'
+                    : 'text-left bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition hover:border-amber-400 hover:shadow-md focus:outline-none';
+            }
+
+            renderizarReporteCaja();
+        }
+
+        function setPeriodoReporteCaja(period) {
+            reportPeriodMode = period;
+            document.querySelectorAll('.rep-period-btn').forEach(btn => {
+                btn.className = btn.dataset.rperiod === period
+                    ? 'rep-period-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+                    : 'rep-period-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+            });
+
+            const today = new Date();
+            const toLocalISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const fromEl = document.getElementById('reportDateFrom');
+            const toEl = document.getElementById('reportDateTo');
+
+            if (period === 'ALL') {
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+            } else if (period === 'TODAY') {
+                const s = toLocalISO(today);
+                if (fromEl) fromEl.value = s;
+                if (toEl) toEl.value = s;
+            } else if (period === 'WEEK') {
+                const past = new Date(today);
+                past.setDate(today.getDate() - 6);
+                if (fromEl) fromEl.value = toLocalISO(past);
+                if (toEl) toEl.value = toLocalISO(today);
+            } else if (period === 'MONTH') {
+                const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+                if (fromEl) fromEl.value = toLocalISO(firstDay);
+                if (toEl) toEl.value = toLocalISO(today);
+            }
+
+            renderizarReporteCaja();
+        }
+
+        function onCambioFechaManualReporte() {
+            reportPeriodMode = 'CUSTOM';
+            document.querySelectorAll('.rep-period-btn').forEach(btn => {
+                btn.className = 'rep-period-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+            });
+            renderizarReporteCaja();
+        }
+
+        function obtenerVentasFiltradasParaReporte() {
+            const fromDate = document.getElementById('reportDateFrom')?.value || '';
+            const toDate = document.getElementById('reportDateTo')?.value || '';
+            const payFilter = document.getElementById('reportPaymentFilter')?.value || 'ALL';
+
+            return salesHistory.filter(s => {
+                if (fromDate && s.date && s.date < fromDate) return false;
+                if (toDate && s.date && s.date > toDate) return false;
+                if (payFilter !== 'ALL' && (s.paymentMethod || 'Efectivo') !== payFilter) return false;
+                return true;
+            });
+        }
+
+        function renderizarReporteCaja() {
+            const filteredAll = obtenerVentasFiltradasParaReporte();
+            const activeSales = filteredAll.filter(s => s.status !== 'ANULADA');
+            const cancelledSales = filteredAll.filter(s => s.status === 'ANULADA');
+
+            let totalNetMoney = 0;
+            let totalGrossSubtotal = 0;
+            let totalDiscounts = 0;
+            let totalUnitsSold = 0;
+
+            const paymentGroups = {
+                'Efectivo': { count: 0, total: 0, badge: 'bg-emerald-100 text-emerald-800', icon: 'banknote', hint: 'Dinero físico en gaveta / caja' },
+                'QR': { count: 0, total: 0, badge: 'bg-sky-100 text-sky-800', icon: 'qr-code', hint: 'Pagos recibidos por código QR' },
+                'Transferencia Bancaria': { count: 0, total: 0, badge: 'bg-cyan-100 text-cyan-800', icon: 'landmark', hint: 'Depósitos y transferencias a cuenta' },
+                'Tarjeta': { count: 0, total: 0, badge: 'bg-indigo-100 text-indigo-800', icon: 'credit-card', hint: 'Comprobantes POS / Débito-Crédito' },
+                'Crédito': { count: 0, total: 0, badge: 'bg-amber-100 text-amber-800', icon: 'clock', hint: 'Cuentas por cobrar a clientes' }
+            };
+
+            const productMap = new Map();
+            const soldUnitsRows = [];
+
+            activeSales.forEach(s => {
+                const net = parseFloat(s.total) || 0;
+                const sub = parseFloat(s.subtotal) || net;
+                const disc = parseFloat(s.discount) || 0;
+                let method = s.paymentMethod || 'Efectivo';
+                if (method === 'QR / Transferencia') method = 'QR';
+
+                totalNetMoney += net;
+                totalGrossSubtotal += sub;
+                totalDiscounts += disc;
+
+                if (!paymentGroups[method]) {
+                    paymentGroups[method] = { count: 0, total: 0, badge: 'bg-slate-100 text-slate-800', icon: 'wallet', hint: 'Otros ingresos' };
+                }
+                paymentGroups[method].count += 1;
+                paymentGroups[method].total += net;
+
+                (s.items || []).forEach(it => {
+                    const qty = parseFloat(it.qty) || 0;
+                    const unitPrice = parseFloat(it.price) || 0;
+                    const lineTotal = parseFloat(it.total) || (qty * unitPrice);
+                    totalUnitsSold += qty;
+
+                    soldUnitsRows.push({
+                        saleNumber: s.number,
+                        date: s.date || '-',
+                        clientName: s.clientName || 'Cliente General',
+                        clientNit: s.clientNit || 'S/N',
+                        paymentMethod: method,
+                        detail: it.detail || 'Producto',
+                        brand: it.brand || '',
+                        model: it.model || '',
+                        unit: it.unit || 'Unidad',
+                        qty,
+                        unitPrice,
+                        lineTotal
+                    });
+
+                    const key = `${(it.detail || '').toLowerCase()}|${(it.brand || '').toLowerCase()}|${(it.model || '').toLowerCase()}`;
+                    if (!productMap.has(key)) {
+                        productMap.set(key, {
+                            detail: it.detail || 'Producto',
+                            brand: it.brand || '-',
+                            model: it.model || '-',
+                            ops: 0,
+                            qty: 0,
+                            revenue: 0
+                        });
+                    }
+                    const entry = productMap.get(key);
+                    entry.ops += 1;
+                    entry.qty += qty;
+                    entry.revenue += lineTotal;
+                });
+            });
+
+            lastCashExpectedAmount = paymentGroups['Efectivo'] ? paymentGroups['Efectivo'].total : 0;
+
+            // Actualizar KPIs principales
+            const elMoney = document.getElementById('repTotalMoney');
+            const elCount = document.getElementById('repSalesCount');
+            const elCancelSub = document.getElementById('repSalesCancelledSub');
+            const elUnits = document.getElementById('repUnitsSold');
+            const elAvgSub = document.getElementById('repAvgTicketSub');
+            const elDisc = document.getElementById('repTotalDiscounts');
+            const elGrossSub = document.getElementById('repGrossSubtotalSub');
+
+            if (elMoney) elMoney.textContent = formatearMoneda(totalNetMoney, true);
+            if (elCount) elCount.textContent = String(activeSales.length);
+            if (elCancelSub) elCancelSub.textContent = `${activeSales.length} confirmada(s) • ${cancelledSales.length} anulada(s)`;
+            if (elUnits) elUnits.textContent = String(totalUnitsSold);
+            const avgTicket = activeSales.length > 0 ? (totalNetMoney / activeSales.length) : 0;
+            if (elAvgSub) elAvgSub.textContent = `${totalUnitsSold} unid. • Ticket prom: ${formatearMoneda(avgTicket, true)}`;
+            if (elDisc) elDisc.textContent = formatearMoneda(totalDiscounts, true);
+            if (elGrossSub) elGrossSub.textContent = `Subtotal bruto: ${formatearMoneda(totalGrossSubtotal, true)}`;
+
+            // Renderizar tabla dinámica de la tarjeta KPI seleccionada (MONEY / SALES / UNITS)
+            renderizarTablaDetalleKPICaja(activeSales, soldUnitsRows, totalNetMoney, totalUnitsSold);
+
+            // Encabezado de impresión
+            const printBiz = document.getElementById('printReportBusinessName');
+            const printPer = document.getElementById('printReportPeriodLabel');
+            const printGen = document.getElementById('printReportGeneratedAt');
+            const fromDate = document.getElementById('reportDateFrom')?.value || '';
+            const toDate = document.getElementById('reportDateTo')?.value || '';
+            if (printBiz) printBiz.textContent = businessConfig.name || 'MSCONFIG';
+            if (printPer) {
+                printPer.textContent = (fromDate || toDate)
+                    ? `Periodo: ${fromDate || 'Inicio'} al ${toDate || 'Hoy'}`
+                    : 'Periodo: Todo el Historial';
+            }
+            if (printGen) printGen.textContent = `Generado: ${new Date().toLocaleString('es-BO')}`;
+
+            // Renderizar tarjetas por Método de Pago
+            const payGrid = document.getElementById('repPaymentBreakdownGrid');
+            if (payGrid) {
+                payGrid.innerHTML = Object.entries(paymentGroups).map(([methodName, info]) => {
+                    const pct = totalNetMoney > 0 ? Math.round((info.total / totalNetMoney) * 100) : 0;
+                    const isCash = methodName === 'Efectivo';
+                    return `
+                        <div class="p-4 rounded-xl border ${isCash ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${info.badge}">${escapeHtml(methodName)}</span>
+                                <span class="text-xs font-bold text-slate-500">${info.count} venta(s) • ${pct}%</span>
+                            </div>
+                            <p class="text-xl font-black ${isCash ? 'text-emerald-700' : 'text-slate-900'}">${formatearMoneda(info.total, true)}</p>
+                            <p class="text-[11px] text-slate-500">${escapeHtml(info.hint)}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            calcularDiferenciaCajaFisica();
+
+            // Renderizar Consolidado por Producto Vendido
+            const prodBody = document.getElementById('repProductsSummaryBody');
+            const prodBadge = document.getElementById('repDistinctProductsBadge');
+            const sortedProds = Array.from(productMap.values()).sort((a, b) => b.revenue - a.revenue);
+            if (prodBadge) prodBadge.textContent = `${sortedProds.length} producto(s)`;
+
+            if (prodBody) {
+                if (sortedProds.length === 0) {
+                    prodBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No hay productos vendidos en el rango de fechas seleccionado.</td></tr>`;
+                } else {
+                    prodBody.innerHTML = sortedProds.map(p => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(p.detail)}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(p.brand)} ${p.model !== '-' ? '• ' + escapeHtml(p.model) : ''}</td>
+                            <td class="py-2.5 px-3 text-center text-slate-600">${p.ops}</td>
+                            <td class="py-2.5 px-3 text-right font-bold text-slate-800">${p.qty}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${formatearMoneda(p.revenue, true)}</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            // Renderizar Tabla Detallada Línea por Línea
+            const detBody = document.getElementById('repDetailedSalesBody');
+            const detBadge = document.getElementById('repDetailedRowsBadge');
+            if (detBadge) detBadge.textContent = `${filteredAll.length} registro(s)`;
+
+            if (detBody) {
+                if (filteredAll.length === 0) {
+                    detBody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No se encontraron ventas registradas para los filtros seleccionados.</td></tr>`;
+                } else {
+                    detBody.innerHTML = filteredAll.map(s => {
+                        const isCancelled = s.status === 'ANULADA';
+                        const methodLabel = (s.paymentMethod === 'QR / Transferencia') ? 'QR' : (s.paymentMethod || 'Efectivo');
+                        const itemsDetailHtml = (s.items || []).map(it => {
+                            const lineTot = parseFloat(it.total) || ((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0));
+                            return `<div class="leading-snug">• <strong>${it.qty}x</strong> ${escapeHtml(it.detail)} <span class="text-slate-400">(${formatearMoneda(parseFloat(it.price) || 0, false)} c/u = ${formatearMoneda(lineTot, false)})</span></div>`;
+                        }).join('');
+
+                        const statusBadge = isCancelled
+                            ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">ANULADA</span>`
+                            : `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">CONFIRMADA</span>`;
+
+                        return `
+                            <tr class="${isCancelled ? 'bg-rose-50/30 opacity-65' : 'hover:bg-slate-50'}">
+                                <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">${escapeHtml(s.number)}</td>
+                                <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">
+                                    <span class="font-semibold block">${escapeHtml(s.date || '-')}</span>
+                                    ${s.createdAt ? `<span class="text-[10px] text-slate-400">${escapeHtml(s.createdAt)}</span>` : ''}
+                                </td>
+                                <td class="py-2.5 px-3">
+                                    <span class="font-semibold text-slate-800 block">${escapeHtml(s.clientName || 'Cliente General')}</span>
+                                    <span class="text-[11px] text-slate-500">NIT: ${escapeHtml(s.clientNit || 'S/N')}</span>
+                                </td>
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${escapeHtml(methodLabel)}</span>
+                                </td>
+                                <td class="py-2.5 px-3 text-xs text-slate-700 space-y-0.5 min-w-[220px]">${itemsDetailHtml}</td>
+                                <td class="py-2.5 px-3 text-right text-slate-600 whitespace-nowrap">${formatearMoneda(parseFloat(s.subtotal) || 0, false)}</td>
+                                <td class="py-2.5 px-3 text-right text-slate-600 whitespace-nowrap">${formatearMoneda(parseFloat(s.discount) || 0, false)}</td>
+                                <td class="py-2.5 px-3 text-right font-extrabold ${isCancelled ? 'line-through text-rose-600' : 'text-emerald-700'} whitespace-nowrap">${formatearMoneda(parseFloat(s.total) || 0, true)}</td>
+                                <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            lucide.createIcons();
+        }
+
+        function renderizarTablaDetalleKPICaja(activeSales, soldUnitsRows, totalNetMoney, totalUnitsSold) {
+            const headerBar = document.getElementById('repKpiDetailHeader');
+            const titleEl = document.getElementById('repKpiDetailTitle');
+            const subEl = document.getElementById('repKpiDetailSubtitle');
+            const thead = document.getElementById('repKpiDetailThead');
+            const tbody = document.getElementById('repKpiDetailTbody');
+            const tfoot = document.getElementById('repKpiDetailTfoot');
+            if (!thead || !tbody || !tfoot) return;
+
+            document.querySelectorAll('.kpi-detail-tab').forEach(btn => {
+                const isActive = btn.dataset.kpitab === currentKpiDetailMode;
+                btn.className = isActive
+                    ? 'kpi-detail-tab px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm'
+                    : 'kpi-detail-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/15 text-white hover:bg-white/25';
+            });
+
+            if (currentKpiDetailMode === 'MONEY') {
+                if (headerBar) headerBar.className = 'bg-emerald-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2';
+                if (titleEl) titleEl.textContent = 'Detalle de Total Dinero a Tener — De Qué, Cuántas Cantidades, A Quién y Monto';
+                if (subEl) subEl.textContent = 'Desglose exacto del dinero que debes tener en caja/cuentas según cada venta confirmada';
+
+                thead.innerHTML = `
+                    <tr class="bg-emerald-50 text-emerald-950 text-xs uppercase tracking-wider border-b border-emerald-200">
+                        <th class="py-2.5 px-3">N° Venta / Fecha</th>
+                        <th class="py-2.5 px-3">De Qué (Productos / Servicios)</th>
+                        <th class="py-2.5 px-3 text-center">Cantidades</th>
+                        <th class="py-2.5 px-3">A Quién se Vendió</th>
+                        <th class="py-2.5 px-3">Método Pago</th>
+                        <th class="py-2.5 px-3 text-right">Monto de Dinero</th>
+                    </tr>
+                `;
+
+                if (activeSales.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay ventas confirmadas en este periodo.</td></tr>`;
+                    tfoot.innerHTML = '';
+                } else {
+                    let sumQty = 0;
+                    tbody.innerHTML = activeSales.map(s => {
+                        const qtyInSale = (s.items || []).reduce((acc, i) => acc + (parseFloat(i.qty) || 0), 0);
+                        sumQty += qtyInSale;
+                        const descList = (s.items || []).map(i => `${i.qty}x ${i.detail}`).join(', ');
+                        const methodLabel = (s.paymentMethod === 'QR / Transferencia') ? 'QR' : (s.paymentMethod || 'Efectivo');
+                        return `
+                            <tr class="hover:bg-emerald-50/40">
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <span class="font-extrabold text-slate-900 block">${escapeHtml(s.number)}</span>
+                                    <span class="text-[11px] text-slate-500">${escapeHtml(s.date || '-')}</span>
+                                </td>
+                                <td class="py-2.5 px-3 text-slate-800 font-medium">${escapeHtml(descList)}</td>
+                                <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${qtyInSale}</td>
+                                <td class="py-2.5 px-3">
+                                    <span class="font-semibold text-slate-900 block">${escapeHtml(s.clientName || 'Cliente General')}</span>
+                                    <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(s.clientNit || 'S/N')}</span>
+                                </td>
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">${escapeHtml(methodLabel)}</span>
+                                </td>
+                                <td class="py-2.5 px-3 text-right font-black text-emerald-700 whitespace-nowrap">${formatearMoneda(parseFloat(s.total) || 0, true)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    tfoot.innerHTML = `
+                        <tr class="bg-emerald-50/80 border-t-2 border-emerald-300 font-extrabold text-slate-900">
+                            <td colspan="2" class="py-2.5 px-3 text-right uppercase text-xs">Totales Consolidados:</td>
+                            <td class="py-2.5 px-3 text-center">${sumQty} unid.</td>
+                            <td colspan="2" class="py-2.5 px-3 text-xs text-slate-600">${activeSales.length} venta(s) confirmada(s)</td>
+                            <td class="py-2.5 px-3 text-right text-base font-black text-emerald-700">${formatearMoneda(totalNetMoney, true)}</td>
+                        </tr>
+                    `;
+                }
+            } else if (currentKpiDetailMode === 'SALES') {
+                if (headerBar) headerBar.className = 'bg-blue-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2';
+                if (titleEl) titleEl.textContent = 'Detalle de Ventas Realizadas — Fecha, A Quién se Vendió, Cantidad y Precio Total';
+                if (subEl) subEl.textContent = 'Listado completo de todas las operaciones de venta confirmadas en el periodo';
+
+                thead.innerHTML = `
+                    <tr class="bg-blue-50 text-blue-950 text-xs uppercase tracking-wider border-b border-blue-200">
+                        <th class="py-2.5 px-3">N° Nota Venta</th>
+                        <th class="py-2.5 px-3">Fecha de Venta</th>
+                        <th class="py-2.5 px-3">A Quién se Vendió (Cliente / NIT)</th>
+                        <th class="py-2.5 px-3">Detalle Vendido</th>
+                        <th class="py-2.5 px-3 text-center">Cantidad Total</th>
+                        <th class="py-2.5 px-3 text-right">Precio Total</th>
+                    </tr>
+                `;
+
+                if (activeSales.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay ventas realizadas en este periodo.</td></tr>`;
+                    tfoot.innerHTML = '';
+                } else {
+                    tbody.innerHTML = activeSales.map(s => {
+                        const qtyInSale = (s.items || []).reduce((acc, i) => acc + (parseFloat(i.qty) || 0), 0);
+                        const descList = (s.items || []).map(i => `${i.qty}x ${i.detail}`).join(', ');
+                        return `
+                            <tr class="hover:bg-blue-50/40">
+                                <td class="py-2.5 px-3 font-extrabold text-blue-700 whitespace-nowrap">${escapeHtml(s.number)}</td>
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <span class="font-bold text-slate-800 block">${escapeHtml(s.date || '-')}</span>
+                                    ${s.createdAt ? `<span class="text-[10px] text-slate-400">${escapeHtml(s.createdAt)}</span>` : ''}
+                                </td>
+                                <td class="py-2.5 px-3">
+                                    <span class="font-bold text-slate-900 block">${escapeHtml(s.clientName || 'Cliente General')}</span>
+                                    <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(s.clientNit || 'S/N')}</span>
+                                </td>
+                                <td class="py-2.5 px-3 text-slate-600 text-xs">${escapeHtml(descList)}</td>
+                                <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${qtyInSale}</td>
+                                <td class="py-2.5 px-3 text-right font-black text-blue-700 whitespace-nowrap">${formatearMoneda(parseFloat(s.total) || 0, true)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    tfoot.innerHTML = `
+                        <tr class="bg-blue-50/80 border-t-2 border-blue-300 font-extrabold text-slate-900">
+                            <td colspan="4" class="py-2.5 px-3 text-right uppercase text-xs">Total de ${activeSales.length} Venta(s) Realizada(s):</td>
+                            <td class="py-2.5 px-3 text-center">${totalUnitsSold}</td>
+                            <td class="py-2.5 px-3 text-right text-base font-black text-blue-700">${formatearMoneda(totalNetMoney, true)}</td>
+                        </tr>
+                    `;
+                }
+            } else {
+                if (headerBar) headerBar.className = 'bg-amber-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2';
+                if (titleEl) titleEl.textContent = 'Detalle de Unidades Vendidas — Qué Unidad, A Quién, Cantidad y Precio';
+                if (subEl) subEl.textContent = 'Desglose artículo por artículo indicando comprador, cantidad entregada, precio unitario y total';
+
+                thead.innerHTML = `
+                    <tr class="bg-amber-50 text-amber-950 text-xs uppercase tracking-wider border-b border-amber-200">
+                        <th class="py-2.5 px-3">Fecha / Venta</th>
+                        <th class="py-2.5 px-3">Qué Unidad / Producto se Vendió</th>
+                        <th class="py-2.5 px-3">A Quién se Vendió</th>
+                        <th class="py-2.5 px-3 text-center">Cantidad</th>
+                        <th class="py-2.5 px-3 text-right">Precio Unit.</th>
+                        <th class="py-2.5 px-3 text-right">Precio Total</th>
+                    </tr>
+                `;
+
+                if (soldUnitsRows.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay unidades vendidas en este periodo.</td></tr>`;
+                    tfoot.innerHTML = '';
+                } else {
+                    let sumLinePrices = 0;
+                    tbody.innerHTML = soldUnitsRows.map(row => {
+                        sumLinePrices += row.lineTotal;
+                        const extraSpec = [row.brand, row.model].filter(Boolean).join(' • ');
+                        return `
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="py-2.5 px-3 whitespace-nowrap">
+                                    <span class="font-bold text-slate-800 block">${escapeHtml(row.date)}</span>
+                                    <span class="text-[11px] font-semibold text-amber-700">${escapeHtml(row.saleNumber)}</span>
+                                </td>
+                                <td class="py-2.5 px-3">
+                                    <span class="font-bold text-slate-900 block">${escapeHtml(row.detail)}</span>
+                                    <span class="text-[11px] text-slate-500">${extraSpec ? escapeHtml(extraSpec) + ' • ' : ''}Unidad: ${escapeHtml(row.unit)}</span>
+                                </td>
+                                <td class="py-2.5 px-3">
+                                    <span class="font-semibold text-slate-900 block">${escapeHtml(row.clientName)}</span>
+                                    <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(row.clientNit)}</span>
+                                </td>
+                                <td class="py-2.5 px-3 text-center font-extrabold text-amber-800">${row.qty}</td>
+                                <td class="py-2.5 px-3 text-right text-slate-700 whitespace-nowrap">${formatearMoneda(row.unitPrice, false)}</td>
+                                <td class="py-2.5 px-3 text-right font-black text-slate-900 whitespace-nowrap">${formatearMoneda(row.lineTotal, true)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    tfoot.innerHTML = `
+                        <tr class="bg-amber-50/80 border-t-2 border-amber-300 font-extrabold text-slate-900">
+                            <td colspan="3" class="py-2.5 px-3 text-right uppercase text-xs">Total Unidades Vendidas:</td>
+                            <td class="py-2.5 px-3 text-center text-amber-800">${totalUnitsSold}</td>
+                            <td class="py-2.5 px-3 text-right text-xs text-slate-500">Suma ítems:</td>
+                            <td class="py-2.5 px-3 text-right text-base font-black text-amber-800">${formatearMoneda(sumLinePrices, true)}</td>
+                        </tr>
+                    `;
+                }
+            }
+        }
+
+        function calcularDiferenciaCajaFisica() {
+            const input = document.getElementById('cashCountInput');
+            const badge = document.getElementById('cashDiffBadge');
+            if (!input || !badge) return;
+
+            if (input.value === '') {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600';
+                badge.textContent = `Efectivo esperado en caja: ${formatearMoneda(lastCashExpectedAmount, true)}`;
+                return;
+            }
+
+            const counted = parseFloat(input.value) || 0;
+            const diff = counted - lastCashExpectedAmount;
+
+            if (Math.abs(diff) < 0.01) {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-xs font-extrabold text-emerald-800';
+                badge.textContent = `✅ CAJA CUADRADA EXACTA (${formatearMoneda(counted, true)})`;
+            } else if (diff > 0) {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-sky-100 border border-sky-300 text-xs font-extrabold text-sky-800';
+                badge.textContent = `➕ SOBRANTE EN CAJA: +${formatearMoneda(diff, true)}`;
+            } else {
+                badge.className = 'px-3.5 py-2 rounded-xl bg-rose-100 border border-rose-300 text-xs font-extrabold text-rose-800';
+                badge.textContent = `⚠️ FALTANTE EN CAJA: ${formatearMoneda(diff, true)}`;
+            }
+        }
+
+        function exportarReporteCajaCSV() {
+            const filtered = obtenerVentasFiltradasParaReporte();
+            const headers = ['Nro Venta', 'Fecha', 'Registro', 'Cliente', 'NIT/CI', 'Metodo Pago', 'Articulos', 'Subtotal', 'Descuento', 'Total Neto', 'Estado'];
+            const rows = filtered.map(s => [
+                `"${s.number}"`,
+                `"${s.date}"`,
+                `"${s.createdAt || ''}"`,
+                `"${(s.clientName || '').replace(/"/g, '""')}"`,
+                `"${s.clientNit || ''}"`,
+                `"${s.paymentMethod || 'Efectivo'}"`,
+                `"${(s.items || []).map(i => `${i.qty}x ${i.detail} (${i.price})`).join(' | ').replace(/"/g, '""')}"`,
+                s.subtotal || 0,
+                s.discount || 0,
+                s.total || 0,
+                `"${s.status || 'ACTIVA'}"`
+            ]);
+            descargarBlob('\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n'), `arqueo_caja_msconfig_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+            mostrarToast('Reporte de Arqueo de Caja CSV descargado', 'success');
+        }
+
+        function imprimirReporteCaja() {
+            aplicarFormatoImpresionMediaCarta('vertical');
+            const originalTitle = document.title;
+            document.title = `Reporte_Caja_Ventas_${new Date().toISOString().slice(0, 10)}`;
+            window.print();
+            document.title = originalTitle;
         }
 
         // =========================================================
@@ -1511,6 +2044,7 @@
 
                 guardarHistorialVentas();
                 renderizarHistorialVentas();
+                renderizarReporteCaja();
 
                 if (conImpresion) {
                     aplicarFormatoImpresionMediaCarta('vertical');
@@ -1674,6 +2208,7 @@
                     guardarProductosDB();
                     guardarHistorialVentas();
                     renderizarHistorialVentas();
+                    renderizarReporteCaja();
                     validarDisponibilidadDocumento('sale');
                     mostrarToast(`Venta ${sale.number} anulada y stock restaurado`, 'info');
                 }
@@ -2544,6 +3079,7 @@
                     renderizarHistorialCotizaciones();
                     renderizarHistorialCotizacionesServicios();
                     renderizarHistorialVentas();
+                    renderizarReporteCaja();
                     mostrarToast('Base de datos, usuarios, cotizaciones y ventas restauradas correctamente', 'success');
                 } catch (err) {
                     mostrarToast('Error al leer el archivo JSON', 'error');
@@ -3203,6 +3739,7 @@
                                 localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(salesHistory));
                                 actualizarBadgesVentas();
                                 renderizarHistorialVentas();
+                                renderizarReporteCaja();
                             }
                             if (remote.businessConfig && typeof remote.businessConfig === 'object') {
                                 businessConfig = { ...businessConfig, ...remote.businessConfig };
