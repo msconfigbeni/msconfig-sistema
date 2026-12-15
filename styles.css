@@ -18,62 +18,58 @@ body {
         .toast-enter {
             animation: toastSlideIn 0.25s ease-out forwards;
         }
-        /* Reglas de Impresión en tamaño Media Carta anclada en Superior Izquierda */
+        /* Reglas de Impresión en Orientación Vertical Centrada y Letras Más Grandes */
         @media print {
             @page {
-                size: 8.5in 5.5in;
-                margin: 2mm 4mm;
+                size: portrait !important;
+                margin: 0mm !important;
             }
             html, body {
                 background-color: #ffffff !important;
-                margin: 0 !important;
-                padding: 0 !important;
+                margin: 0 auto !important;
+                padding: 8mm 10mm !important;
                 width: 100% !important;
-                font-size: 9px !important;
+                font-size: 11px !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            /* Anclaje estricto en esquina superior izquierda para Media Carta Vertical (5.5in x 8.5in) */
-            body.print-half-letter-vertical {
-                display: block !important;
-                text-align: left !important;
-            }
-            body.print-half-letter-vertical main {
-                display: block !important;
-                margin: 0 !important;
+            main {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                margin: 0 auto !important;
                 padding: 0 !important;
                 width: 100% !important;
             }
-            body.print-half-letter-vertical .print-container {
-                margin: 0 !important;
-                padding: 0 !important;
-                max-width: 5.3in !important;
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 auto !important;
+                padding: 4mm 6mm !important;
+                max-width: 7.6in !important;
                 width: 100% !important;
-                font-size: 8.5px !important;
-                position: relative !important;
-                left: 0 !important;
-                top: 0 !important;
+                font-size: 11px !important;
             }
-            body.print-half-letter-vertical .print-container > div:first-child {
-                padding-bottom: 6px !important;
-                gap: 6px !important;
+            .print-container h2 {
+                font-size: 18px !important;
+                line-height: 1.2 !important;
             }
-            body.print-half-letter-vertical .print-container .my-5 {
-                margin-top: 6px !important;
-                margin-bottom: 6px !important;
+            .print-container p,
+            .print-container span,
+            .print-container label,
+            .print-container input,
+            .print-container textarea,
+            .print-container select {
+                font-size: 11px !important;
             }
-            body.print-half-letter-vertical .print-container table th,
-            body.print-half-letter-vertical .print-container table td {
-                padding: 2px 4px !important;
-                font-size: 8px !important;
+            .print-container table th {
+                padding: 5px 6px !important;
+                font-size: 10px !important;
             }
-            body.print-half-letter-vertical .print-container h2 {
-                font-size: 13px !important;
-                line-height: 1.1 !important;
-            }
-            body.print-half-letter-vertical .print-container .mt-8 {
-                margin-top: 8px !important;
-                padding-top: 4px !important;
+            .print-container table td {
+                padding: 5px 6px !important;
+                font-size: 10.5px !important;
             }
             /* Modo Vista Previa PDF desde Historial */
             body.printing-history-pdf header,
@@ -91,48 +87,33 @@ body {
                 inset: auto !important;
                 background: #ffffff !important;
                 padding: 0 !important;
-                margin: 0 !important;
-                display: block !important;
+                margin: 0 auto !important;
+                display: flex !important;
+                justify-content: center !important;
                 overflow: visible !important;
             }
             body.printing-history-pdf #pdfPreviewModalCard {
                 box-shadow: none !important;
                 border: none !important;
                 border-radius: 0 !important;
-                max-width: 100% !important;
+                max-width: 7.6in !important;
                 width: 100% !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
                 padding: 0 !important;
             }
             body.printing-history-pdf #pdfPreviewContent {
                 padding: 0 !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
+                background: #ffffff !important;
                 overflow: visible !important;
             }
-            body.printing-history-pdf.print-half-letter-vertical #pdfPreviewContent .print-container {
-                max-width: 5.3in !important;
+            body.printing-history-pdf #pdfPreviewContent .print-container {
+                max-width: 7.6in !important;
                 width: 100% !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
             }
-            .no-print, .print-hide-col {
+            .no-print, .print-hide-col, .print-hide-footer {
                 display: none !important;
-            }
-            main {
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .print-container {
-                box-shadow: none !important;
-                border: none !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                max-width: 100% !important;
-                width: 100% !important;
-            }
-            .print-container table th,
-            .print-container table td {
-                padding: 2.5px 4px !important;
-                font-size: 8.5px !important;
             }
             input, textarea, select {
                 border: none !important;

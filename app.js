@@ -10,11 +10,9 @@
         const SESSION_STORAGE_KEY = 'msconfig_active_session_v3';
         const SECURITY_STORAGE_KEY = 'msconfig_login_security_v3';
         const SLIDES_STORAGE_KEY = 'msconfig_login_slides_v3';
-
+        const FIREBASE_CFG_STORAGE_KEY = 'msconfig_firebase_config_v1';
         const MAX_LOGIN_ATTEMPTS = 3;
         const LOCKOUT_DURATION_MS = 10 * 60 * 1000;
-
-        // Íconos SVG nítidos y permanentes (no dependen de librerías externas al imprimir)
         const FACEBOOK_ICON_SVG = `<svg class="w-3.5 h-3.5 text-[#1877F2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`;
         const INSTAGRAM_ICON_SVG = `<svg class="w-3.5 h-3.5 text-[#E4405F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`;
 
@@ -37,7 +35,7 @@
             {
                 tag: 'MSCONFIG • TRINIDAD - BENI',
                 heading: 'Equipos y Servicios Tecnológicos',
-                desc: 'Gestiona cotizaciones en Media Carta, notas de venta, inventario sincronizado y respaldos JSON con acceso protegido en tu base de datos local.',
+                desc: 'Gestiona cotizaciones verticales, notas de venta, inventario sincronizado y respaldos en la nube con acceso protegido.',
                 image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=80'
             },
             {
@@ -186,7 +184,7 @@
         let historyVisible = true;
         let quotesHistoryVisible = true;
         let serviceQuotesHistoryVisible = true;
-        let currentPdfPreviewOrientation = 'horizontal';
+        let currentPdfPreviewOrientation = 'vertical';
         let currentPdfPreviewDocTitle = 'Documento_MSCONFIG';
 
         // =========================================================
@@ -208,6 +206,7 @@
             renderizarHistorialCotizacionesServicios();
             renderizarHistorialVentas();
             renderizarUsuariosDB();
+            inicializarConexionFirebaseNube();
 
             agregarFila('quote');
             agregarFila('quote');
@@ -276,6 +275,7 @@
         function guardarUsuariosDB() {
             try {
                 localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersDB));
+                sincronizarColeccionNube('usersDB', usersDB);
             } catch (e) {}
         }
 
@@ -600,7 +600,8 @@
                 sale: document.getElementById('viewSale'),
                 inventory: document.getElementById('viewInventory'),
                 business: document.getElementById('viewBusiness'),
-                files: document.getElementById('viewFiles')
+                files: document.getElementById('viewFiles'),
+                cloud: document.getElementById('viewCloud')
             };
             const buttons = {
                 quote: document.getElementById('tabBtnQuote'),
@@ -608,7 +609,8 @@
                 sale: document.getElementById('tabBtnSale'),
                 inventory: document.getElementById('tabBtnInventory'),
                 business: document.getElementById('tabBtnBusiness'),
-                files: document.getElementById('tabBtnFiles')
+                files: document.getElementById('tabBtnFiles'),
+                cloud: document.getElementById('tabBtnCloud')
             };
 
             const activeClasses = {
@@ -617,14 +619,18 @@
                 sale: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow-sm',
                 inventory: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-600 text-white shadow-sm',
                 business: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
-                files: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-sm'
+                files: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-sm',
+                cloud: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-sky-500 text-slate-950 shadow-sm'
             };
 
             Object.keys(views).forEach(key => {
                 const isFiles = key === 'files';
+                const isCloud = key === 'cloud';
                 const inactiveClass = isFiles
                     ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-amber-300 hover:text-white'
-                    : 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white';
+                    : isCloud
+                        ? 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-sky-300 hover:text-white'
+                        : 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white';
 
                 if (key === tab) {
                     views[key].classList.remove('hidden');
@@ -648,6 +654,8 @@
             } else if (tab === 'business') {
                 cargarFormularioNegocio();
                 renderizarUsuariosDB();
+            } else if (tab === 'cloud') {
+                cargarFormularioFirebaseUI();
             }
 
             lucide.createIcons();
@@ -694,6 +702,7 @@
             try {
                 localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(productsDB));
                 actualizarEstadisticasInventario();
+                sincronizarColeccionNube('productsDB', productsDB);
             } catch (e) {
                 mostrarToast('Error al guardar en la base de datos local', 'error');
             }
@@ -1472,7 +1481,7 @@
                 renderizarHistorialVentas();
 
                 if (conImpresion) {
-                    aplicarFormatoImpresionMediaCarta('horizontal');
+                    aplicarFormatoImpresionMediaCarta('vertical');
                     const originalTitle = document.title;
                     document.title = `${saleNum}_${clientName || 'Cliente'}`;
                     window.print();
@@ -1530,6 +1539,7 @@
         function guardarHistorialVentas() {
             localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(salesHistory));
             actualizarBadgesVentas();
+            sincronizarColeccionNube('salesHistory', salesHistory);
         }
 
         function actualizarBadgesVentas() {
@@ -1828,6 +1838,7 @@
             const quoteNum = document.getElementById('quoteNumber').value.trim() || formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
             const quoteDate = document.getElementById('quoteDate').value;
             const quoteValidity = document.getElementById('quoteValidity').value.trim() || '15 días';
+            const quoteDeliveryTime = document.getElementById('quoteDeliveryTime')?.value.trim() || '3 días';
             const quoteNotes = document.getElementById('quoteNotes').value.trim();
 
             const items = [];
@@ -1863,6 +1874,7 @@
                 number: quoteNum,
                 date: quoteDate,
                 validity: quoteValidity,
+                deliveryTime: quoteDeliveryTime,
                 savedAt: new Date().toLocaleString('es-BO'),
                 clientName: clientName || 'Cliente General',
                 clientNit: clientNit || 'S/N',
@@ -1905,6 +1917,7 @@
         function guardarHistorialCotizaciones() {
             localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(quotesHistory));
             actualizarBadgeCotizaciones();
+            sincronizarColeccionNube('quotesHistory', quotesHistory);
         }
 
         function actualizarBadgeCotizaciones() {
@@ -1943,7 +1956,8 @@
                         <td class="py-2.5 px-3 font-extrabold text-blue-700">${escapeHtml(q.number)}</td>
                         <td class="py-2.5 px-3 text-slate-600 text-xs">
                             <span class="font-semibold block">${escapeHtml(q.date)}</span>
-                            <span class="text-[10px] text-slate-400">Validez: ${escapeHtml(q.validity || '15 días')}</span>
+                            <span class="text-[10px] text-slate-400 block">Validez: ${escapeHtml(q.validity || '15 días')}</span>
+                            <span class="text-[10px] text-slate-400 block">Entrega: ${escapeHtml(q.deliveryTime || '3 días')}</span>
                         </td>
                         <td class="py-2.5 px-3">
                             <span class="font-semibold text-slate-800 block">${escapeHtml(q.clientName)}</span>
@@ -1977,6 +1991,8 @@
             document.getElementById('quoteNumber').value = q.number;
             document.getElementById('quoteDate').value = q.date;
             document.getElementById('quoteValidity').value = q.validity || '15 días';
+            const delEl = document.getElementById('quoteDeliveryTime');
+            if (delEl) delEl.value = q.deliveryTime || '3 días';
             document.getElementById('clientName').value = q.clientName;
             document.getElementById('clientNit').value = q.clientNit;
             document.getElementById('clientPhone').value = q.clientPhone || '';
@@ -2025,7 +2041,7 @@
         }
 
         function imprimirCotizacion() {
-            aplicarFormatoImpresionMediaCarta('horizontal');
+            aplicarFormatoImpresionMediaCarta('vertical');
             guardarCotizacionEnHistorial(true);
             const clientName = document.getElementById('clientName').value.trim();
             const originalTitle = document.title;
@@ -2043,25 +2059,18 @@
             }, 400);
         }
 
-        function aplicarFormatoImpresionMediaCarta(orientacion = 'horizontal') {
+        function aplicarFormatoImpresionMediaCarta(orientacion = 'vertical') {
             const dynStyle = document.getElementById('dynamicPrintPageStyle');
-            if (orientacion === 'vertical') {
-                document.body.classList.add('print-half-letter-vertical');
-                if (dynStyle) {
-                    dynStyle.textContent = `@media print { @page { size: 5.5in 8.5in; margin: 2mm 3mm; } }`;
-                }
-            } else {
-                document.body.classList.remove('print-half-letter-vertical');
-                if (dynStyle) {
-                    dynStyle.textContent = `@media print { @page { size: 8.5in 5.5in; margin: 2mm 4mm; } }`;
-                }
+            document.body.classList.remove('print-half-letter-vertical');
+            if (dynStyle) {
+                dynStyle.textContent = `@media print { @page { size: portrait !important; margin: 0mm !important; } }`;
             }
         }
 
         // =========================================================
-        // VISOR PDF DIRECTO PARA HISTORIALES (SIN REEMITIR)
+        // VISOR PDF DIRECTO PARA HISTORIALES (VERTICAL CENTRADO)
         // =========================================================
-        function construirHTMLMembretePDF(badgeText, badgeBgClass, boxBgClass, boxBorderClass, docNumber, docDate, extraLabel, extraValue) {
+        function construirHTMLMembretePDF(badgeText, badgeBgClass, boxBgClass, boxBorderClass, docNumber, docDate, extraLabel, extraValue, extraLabel2 = '', extraValue2 = '') {
             const logoHtml = businessConfig.logo
                 ? `<div class="w-32 h-20 rounded-xl border border-slate-200 bg-white flex items-center justify-center overflow-hidden shrink-0 p-1"><img src="${businessConfig.logo}" alt="Logo" class="w-full h-full object-contain"></div>`
                 : '';
@@ -2073,6 +2082,13 @@
                 ? `<span class="inline-flex items-center gap-1.5">${INSTAGRAM_ICON_SVG} <span>${escapeHtml(businessConfig.social2)}</span></span>`
                 : '';
 
+            const extraRow2Html = extraLabel2
+                ? `<div class="flex items-center md:justify-end gap-1.5">
+                       <span class="font-medium text-slate-500">${escapeHtml(extraLabel2)}:</span>
+                       <span class="font-bold text-slate-900">${escapeHtml(extraValue2)}</span>
+                   </div>`
+                : '';
+
             return `
                 <div class="flex flex-col md:flex-row justify-between items-start gap-4 border-b-2 border-slate-800 pb-4">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full md:w-2/3">
@@ -2080,7 +2096,7 @@
                         <div class="space-y-1">
                             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight uppercase">${escapeHtml(businessConfig.name || 'MSCONFIG')}</h2>
                             <p class="text-xs sm:text-sm font-semibold text-sky-600">${escapeHtml(businessConfig.tagline || '')}</p>
-                            <div class="pt-1 space-y-0.5 text-xs text-slate-600">
+                            <div class="pt-1 space-y-0.5 text-xs sm:text-sm text-slate-600">
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-semibold text-slate-700">
                                     ${businessConfig.nit ? `<span>NIT: ${escapeHtml(businessConfig.nit)}</span>` : ''}
                                     ${businessConfig.email ? `<span class="font-medium text-slate-600">${escapeHtml(businessConfig.email)}</span>` : ''}
@@ -2093,21 +2109,22 @@
                     </div>
 
                     <div class="w-full md:w-auto ${boxBgClass} border ${boxBorderClass} rounded-xl p-3.5 text-left md:text-right shrink-0">
-                        <span class="inline-block ${badgeBgClass} text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-1">
+                        <span class="inline-block ${badgeBgClass} text-white text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-1">
                             ${escapeHtml(badgeText)}
                         </span>
                         <div class="text-lg sm:text-xl font-extrabold text-slate-900">
                             N° ${escapeHtml(docNumber)}
                         </div>
-                        <div class="mt-2 space-y-0.5 text-xs text-slate-700">
-                            <div class="flex items-center md:justify-end gap-1">
+                        <div class="mt-2 space-y-0.5 text-xs sm:text-sm text-slate-700">
+                            <div class="flex items-center md:justify-end gap-1.5">
                                 <span class="font-medium text-slate-500">Fecha:</span>
                                 <span class="font-bold text-slate-900">${escapeHtml(docDate)}</span>
                             </div>
-                            <div class="flex items-center md:justify-end gap-1">
+                            <div class="flex items-center md:justify-end gap-1.5">
                                 <span class="font-medium text-slate-500">${escapeHtml(extraLabel)}:</span>
                                 <span class="font-bold text-slate-900">${escapeHtml(extraValue)}</span>
                             </div>
+                            ${extraRow2Html}
                         </div>
                     </div>
                 </div>
@@ -2130,7 +2147,7 @@
             const isService = tipo === 'serviceQuote';
             const isSale = tipo === 'sale';
 
-            currentPdfPreviewOrientation = isService ? 'vertical' : 'horizontal';
+            currentPdfPreviewOrientation = 'vertical';
             currentPdfPreviewDocTitle = `${doc.number}_${doc.clientName || 'Cliente'}`;
 
             titleEl.textContent = isService
@@ -2139,15 +2156,13 @@
                     ? `Nota de Venta ${doc.number} — Vista PDF`
                     : `Cotización de Productos ${doc.number} — Vista PDF`;
 
-            subtitleEl.textContent = isService
-                ? 'Formato Media Carta Vertical (5.5 × 8.5 in) anclado arriba a la izquierda'
-                : 'Formato Media Carta Horizontal (8.5 × 5.5 in) • Respaldo histórico';
+            subtitleEl.textContent = 'Formato Vertical Centrado • Respaldo histórico (no altera numeración ni inventario)';
 
             const headerHtml = isService
                 ? construirHTMLMembretePDF('Cotización de Servicios', 'bg-indigo-600', 'bg-indigo-50/70', 'border-indigo-200', doc.number, doc.date, 'Validez', doc.validity || '15 días')
                 : isSale
                     ? construirHTMLMembretePDF('Nota de Venta', 'bg-emerald-600', 'bg-emerald-50/70', 'border-emerald-200', doc.number, doc.date, 'Pago', doc.paymentMethod || 'Efectivo')
-                    : construirHTMLMembretePDF('Cotización', 'bg-blue-600', 'bg-slate-50', 'border-slate-200', doc.number, doc.date, 'Validez', doc.validity || '15 días');
+                    : construirHTMLMembretePDF('Cotización', 'bg-blue-600', 'bg-slate-50', 'border-slate-200', doc.number, doc.date, 'Validez', doc.validity || '15 días', 'Tiempo de entrega', doc.deliveryTime || '3 días');
 
             const cancelledBanner = (isSale && doc.status === 'ANULADA')
                 ? `<div class="my-3 px-4 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold uppercase text-center">DOCUMENTO ANULADO EN EL SISTEMA</div>`
@@ -2168,7 +2183,7 @@
                 tableHtml = `
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-indigo-950 text-white text-[11px] uppercase tracking-wider">
+                            <tr class="bg-indigo-950 text-white text-xs uppercase tracking-wider">
                                 <th class="py-2 px-3 text-center w-12">Nro.</th>
                                 <th class="py-2 px-3">Nombre / Detalle del Producto</th>
                                 <th class="py-2 px-3 text-right w-20">Cant.</th>
@@ -2176,7 +2191,7 @@
                                 <th class="py-2 px-3 text-right w-28">Subtotal</th>
                             </tr>
                         </thead>
-                        <tbody class="text-xs">${rows}</tbody>
+                        <tbody class="text-sm">${rows}</tbody>
                     </table>
                 `;
             } else {
@@ -2198,7 +2213,7 @@
                 tableHtml = `
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="${theadBg} text-white text-[11px] uppercase tracking-wider">
+                            <tr class="${theadBg} text-white text-xs uppercase tracking-wider">
                                 <th class="py-2 px-2 text-center w-10">Nro.</th>
                                 <th class="py-2 px-2.5">Nombre / Detalle del Producto</th>
                                 <th class="py-2 px-2">Marca</th>
@@ -2210,7 +2225,7 @@
                                 <th class="py-2 px-2.5 text-right">Subtotal</th>
                             </tr>
                         </thead>
-                        <tbody class="text-xs">${rows}</tbody>
+                        <tbody class="text-sm">${rows}</tbody>
                     </table>
                 `;
             }
@@ -2225,12 +2240,12 @@
                     : 'Precios expresados en moneda local. Productos con disponibilidad "A Pedido" sujetos a confirmación de entrega. Gracias por su preferencia.';
 
             contentEl.innerHTML = `
-                <div class="print-container bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 mx-auto ${isService ? 'max-w-2xl' : 'max-w-5xl'}">
+                <div class="print-container bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 mx-auto max-w-3xl">
                     ${headerHtml}
                     ${cancelledBanner}
 
                     <div class="my-4 bg-slate-50/80 border border-slate-200 rounded-xl p-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs sm:text-sm">
                             <div class="sm:col-span-6">
                                 <span class="text-slate-500 block font-medium">Cliente / Razón Social:</span>
                                 <span class="font-bold text-slate-900 text-sm">${escapeHtml(doc.clientName || 'Cliente General')}</span>
@@ -2252,11 +2267,11 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 border-t border-slate-200">
                         <div class="md:col-span-7 space-y-1">
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Observaciones y Condiciones</span>
-                            <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">${escapeHtml(doc.notes || defaultNotes)}</p>
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Observaciones y Condiciones</span>
+                            <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">${escapeHtml(doc.notes || defaultNotes)}</p>
                         </div>
                         <div class="md:col-span-5">
-                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-sm">
                                 <div class="flex justify-between items-center text-slate-600">
                                     <span>Subtotal:</span>
                                     <span class="font-semibold text-slate-800">${formatearMoneda(parseFloat(doc.subtotal) || 0, true)}</span>
@@ -2266,14 +2281,14 @@
                                     <span class="font-semibold text-slate-800">${formatearMoneda(parseFloat(doc.discount) || 0, true)}</span>
                                 </div>
                                 <div class="pt-1.5 border-t border-slate-300 flex justify-between items-center">
-                                    <span class="text-sm font-extrabold text-slate-900">${totalLabel}</span>
-                                    <span class="text-lg font-extrabold ${totalColor}">${formatearMoneda(parseFloat(doc.total) || 0, true)}</span>
+                                    <span class="text-base font-extrabold text-slate-900">${totalLabel}</span>
+                                    <span class="text-xl font-extrabold ${totalColor}">${formatearMoneda(parseFloat(doc.total) || 0, true)}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-6 pt-2.5 border-t border-slate-200 text-center text-[11px] text-slate-400">
+                    <div class="print-hide-footer mt-6 pt-2.5 border-t border-slate-200 text-center text-xs text-slate-400">
                         <p>${escapeHtml(businessConfig.name)} • ${escapeHtml(businessConfig.phone)} • ${escapeHtml(businessConfig.email || '')} • Trinidad - Beni</p>
                     </div>
                 </div>
@@ -2290,7 +2305,7 @@
         }
 
         function descargarOImprimirDesdeVisorPDF() {
-            aplicarFormatoImpresionMediaCarta(currentPdfPreviewOrientation);
+            aplicarFormatoImpresionMediaCarta('vertical');
             document.body.classList.add('printing-history-pdf');
             const originalTitle = document.title;
             document.title = currentPdfPreviewDocTitle;
@@ -2299,7 +2314,6 @@
 
             document.title = originalTitle;
             document.body.classList.remove('printing-history-pdf');
-            aplicarFormatoImpresionMediaCarta('horizontal');
         }
 
         // Exportación / Importación JSON (Incluye usersDB) y CSV
@@ -2320,9 +2334,9 @@
         }
 
         function exportarCotizacionesCSV() {
-            const headers = ['Nro Cotizacion', 'Fecha', 'Validez', 'Cliente', 'NIT/CI', 'Subtotal', 'Descuento', 'Total', 'Detalle'];
+            const headers = ['Nro Cotizacion', 'Fecha', 'Validez', 'Tiempo Entrega', 'Cliente', 'NIT/CI', 'Subtotal', 'Descuento', 'Total', 'Detalle'];
             const rows = quotesHistory.map(q => [
-                `"${q.number}"`, `"${q.date}"`, `"${q.validity || '15 días'}"`, `"${q.clientName.replace(/"/g, '""')}"`, `"${q.clientNit}"`,
+                `"${q.number}"`, `"${q.date}"`, `"${q.validity || '15 días'}"`, `"${q.deliveryTime || '3 días'}"`, `"${q.clientName.replace(/"/g, '""')}"`, `"${q.clientNit}"`,
                 q.subtotal, q.discount, q.total,
                 `"${(q.items || []).map(i => `${i.qty}x ${i.detail} (${i.brand} ${i.model})`).join(' | ').replace(/"/g, '""')}"`
             ]);
@@ -2397,6 +2411,7 @@
             businessConfig.logo = tempLogoBase64;
 
             localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            sincronizarColeccionNube('businessConfig', businessConfig);
             aplicarConfiguracionUI();
             actualizarNumeroCotizacionUI();
             actualizarNumeroVentaUI();
@@ -2411,6 +2426,8 @@
             document.getElementById('clientName').value = '';
             document.getElementById('clientNit').value = '';
             document.getElementById('clientPhone').value = '';
+            const delEl = document.getElementById('quoteDeliveryTime');
+            if (delEl) delEl.value = '3 días';
             document.getElementById('discountInput').value = '0';
             establecerFechaHoy();
 
@@ -2551,6 +2568,11 @@
                 const cloneDoc = document.documentElement.cloneNode(true);
                 const styleTag = cloneDoc.querySelector('#appCustomStyles');
                 const scriptTag = cloneDoc.querySelector('#appMainScript');
+                const fbDefaultTag = cloneDoc.querySelector('#firebaseDefaultConfigScript');
+                const savedFb = obtenerConfigFirebaseGuardada();
+                if (fbDefaultTag && savedFb) {
+                    fbDefaultTag.textContent = `window.DEFAULT_FIREBASE_CONFIG = ${JSON.stringify(savedFb)};`;
+                }
                 if (styleTag) {
                     const linkCss = document.createElement('link');
                     linkCss.rel = 'stylesheet';
@@ -2811,6 +2833,7 @@
         function guardarHistorialCotizacionesServicios() {
             localStorage.setItem(SERVICE_QUOTES_STORAGE_KEY, JSON.stringify(serviceQuotesHistory));
             actualizarBadgeCotizacionesServicios();
+            sincronizarColeccionNube('serviceQuotesHistory', serviceQuotesHistory);
         }
 
         function actualizarBadgeCotizacionesServicios() {
@@ -2859,7 +2882,7 @@
                         <td class="py-2.5 px-3 text-right font-extrabold text-slate-900">${formatearMoneda(q.total, true)}</td>
                         <td class="py-2.5 px-3">
                             <div class="flex items-center justify-center gap-1">
-                                <button type="button" onclick="verDocumentoPDFHistorial('serviceQuote', '${q.id}')" title="Ver / Descargar en PDF Media Carta Vertical sin volver a imprimir" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+                                <button type="button" onclick="verDocumentoPDFHistorial('serviceQuote', '${q.id}')" title="Ver / Descargar en PDF vertical centrado sin volver a imprimir" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>
                                 <button type="button" onclick="cargarCotizacionServicioGuardada('${q.id}')" title="Editar en formulario" class="p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                 <button type="button" onclick="eliminarCotizacionServicioGuardada('${q.id}')" title="Eliminar del historial" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
@@ -2959,7 +2982,6 @@
 
             window.print();
             document.title = originalTitle;
-            aplicarFormatoImpresionMediaCarta('horizontal');
 
             businessConfig.nextSeq += 1;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
@@ -2973,4 +2995,253 @@
             const div = document.createElement('div');
             div.textContent = String(text ?? '');
             return div.innerHTML;
+        }
+
+        // =========================================================
+        // MOTOR DE SINCRONIZACIÓN AUTOMÁTICA CON FIREBASE FIRESTORE
+        // =========================================================
+        let cloudSyncState = {
+            connected: false,
+            db: null,
+            fs: null,
+            unsubscribe: null,
+            isApplyingRemote: false
+        };
+
+        function obtenerConfigFirebaseGuardada() {
+            try {
+                const raw = localStorage.getItem(FIREBASE_CFG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+            if (window.DEFAULT_FIREBASE_CONFIG && window.DEFAULT_FIREBASE_CONFIG.apiKey) {
+                return window.DEFAULT_FIREBASE_CONFIG;
+            }
+            return null;
+        }
+
+        function parsearBloqueFirebaseConfig(texto) {
+            const clean = String(texto || '').trim();
+            if (!clean) return null;
+
+            const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+            const result = {};
+            keys.forEach(k => {
+                const regex = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+                const match = clean.match(regex);
+                if (match && match[1]) result[k] = match[1].trim();
+            });
+
+            if (result.apiKey && result.projectId) return result;
+
+            try {
+                const parsed = JSON.parse(clean);
+                if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+            } catch (e) {}
+
+            return null;
+        }
+
+        function cargarFormularioFirebaseUI() {
+            const cfg = obtenerConfigFirebaseGuardada();
+            const textarea = document.getElementById('firebaseConfigInput');
+            if (textarea && cfg) {
+                textarea.value = JSON.stringify(cfg, null, 2);
+            }
+            actualizarEstadoVisualNube(
+                cloudSyncState.connected ? 'connected' : (cfg ? 'connecting' : 'disconnected'),
+                cfg ? `Conectado a ${cfg.projectId}` : 'Sin configurar'
+            );
+        }
+
+        function actualizarEstadoVisualNube(status, texto) {
+            const dot = document.getElementById('cloudStatusDot');
+            const badge = document.getElementById('cloudConnectionBadge');
+            if (dot) {
+                dot.className = status === 'connected'
+                    ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
+                    : status === 'error'
+                        ? 'w-2 h-2 rounded-full bg-rose-500'
+                        : 'w-2 h-2 rounded-full bg-slate-500';
+            }
+            if (badge) {
+                badge.textContent = `Estado: ${texto}`;
+                badge.className = status === 'connected'
+                    ? 'px-4 py-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-300 shrink-0 text-center'
+                    : status === 'error'
+                        ? 'px-4 py-2.5 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-xs font-bold text-rose-300 shrink-0 text-center'
+                        : 'px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 shrink-0 text-center';
+            }
+        }
+
+        function guardarYConectarFirebase() {
+            const rawText = document.getElementById('firebaseConfigInput')?.value || '';
+            const cfg = parsearBloqueFirebaseConfig(rawText);
+            if (!cfg) {
+                mostrarToast('No se detectó un firebaseConfig válido (asegúrate de incluir apiKey y projectId)', 'error');
+                return;
+            }
+            localStorage.setItem(FIREBASE_CFG_STORAGE_KEY, JSON.stringify(cfg));
+            inicializarConexionFirebaseNube(true);
+        }
+
+        function desconectarFirebaseNube() {
+            if (cloudSyncState.unsubscribe) {
+                cloudSyncState.unsubscribe();
+                cloudSyncState.unsubscribe = null;
+            }
+            localStorage.removeItem(FIREBASE_CFG_STORAGE_KEY);
+            window.DEFAULT_FIREBASE_CONFIG = null;
+            cloudSyncState.connected = false;
+            cloudSyncState.db = null;
+            const textarea = document.getElementById('firebaseConfigInput');
+            if (textarea) textarea.value = '';
+            actualizarEstadoVisualNube('disconnected', 'Desconectado');
+            mostrarToast('Configuración de Firebase eliminada de este navegador', 'info');
+        }
+
+        async function inicializarConexionFirebaseNube(notificar = false) {
+            const cfg = obtenerConfigFirebaseGuardada();
+            if (!cfg) {
+                actualizarEstadoVisualNube('disconnected', 'Sin configurar');
+                return;
+            }
+
+            actualizarEstadoVisualNube('connecting', `Conectando a ${cfg.projectId}...`);
+
+            try {
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const appName = 'msconfig_cloud_' + cfg.projectId;
+                const existingApp = appMod.getApps().find(a => a.name === appName);
+                const fbApp = existingApp || appMod.initializeApp(cfg, appName);
+                const db = fsMod.getFirestore(fbApp);
+
+                cloudSyncState.db = db;
+                cloudSyncState.fs = fsMod;
+
+                const mainDocRef = fsMod.doc(db, 'msconfig_sistema', 'base_datos_principal');
+
+                if (cloudSyncState.unsubscribe) {
+                    cloudSyncState.unsubscribe();
+                }
+
+                cloudSyncState.unsubscribe = fsMod.onSnapshot(
+                    mainDocRef,
+                    (snap) => {
+                        cloudSyncState.connected = true;
+                        actualizarEstadoVisualNube('connected', `Sincronizado (${cfg.projectId})`);
+
+                        if (!snap.exists()) {
+                            forzarSubidaCompletaANube(true);
+                            return;
+                        }
+
+                        const remote = snap.data() || {};
+                        cloudSyncState.isApplyingRemote = true;
+                        try {
+                            if (Array.isArray(remote.usersDB) && remote.usersDB.length > 0) {
+                                usersDB = remote.usersDB;
+                                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersDB));
+                                renderizarUsuariosDB();
+                            }
+                            if (Array.isArray(remote.productsDB)) {
+                                productsDB = remote.productsDB.map(normalizarProducto);
+                                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(productsDB));
+                                actualizarEstadisticasInventario();
+                                renderizarInventario();
+                            }
+                            if (Array.isArray(remote.quotesHistory)) {
+                                quotesHistory = remote.quotesHistory;
+                                localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(quotesHistory));
+                                actualizarBadgeCotizaciones();
+                                renderizarHistorialCotizaciones();
+                            }
+                            if (Array.isArray(remote.serviceQuotesHistory)) {
+                                serviceQuotesHistory = remote.serviceQuotesHistory;
+                                localStorage.setItem(SERVICE_QUOTES_STORAGE_KEY, JSON.stringify(serviceQuotesHistory));
+                                actualizarBadgeCotizacionesServicios();
+                                renderizarHistorialCotizacionesServicios();
+                            }
+                            if (Array.isArray(remote.salesHistory)) {
+                                salesHistory = remote.salesHistory;
+                                localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(salesHistory));
+                                actualizarBadgesVentas();
+                                renderizarHistorialVentas();
+                            }
+                            if (remote.businessConfig && typeof remote.businessConfig === 'object') {
+                                businessConfig = { ...businessConfig, ...remote.businessConfig };
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+                                aplicarConfiguracionUI();
+                                actualizarNumeroCotizacionUI();
+                                actualizarNumeroVentaUI();
+                            }
+                        } finally {
+                            cloudSyncState.isApplyingRemote = false;
+                        }
+                    },
+                    (err) => {
+                        cloudSyncState.connected = false;
+                        actualizarEstadoVisualNube('error', 'Error de permisos o conexión');
+                        if (notificar) {
+                            mostrarToast('No se pudo conectar a Firestore. Verifica las reglas en modo de prueba.', 'error');
+                        }
+                    }
+                );
+
+                if (notificar) {
+                    mostrarToast(`Conectado en tiempo real con Firebase (${cfg.projectId})`, 'success');
+                }
+            } catch (error) {
+                cloudSyncState.connected = false;
+                actualizarEstadoVisualNube('error', 'Error de configuración');
+                if (notificar) {
+                    mostrarToast('Error al inicializar Firebase: ' + (error.message || error), 'error');
+                }
+            }
+        }
+
+        async function sincronizarColeccionNube(campo, valor) {
+            if (cloudSyncState.isApplyingRemote) return;
+            if (!cloudSyncState.connected || !cloudSyncState.db || !cloudSyncState.fs) return;
+
+            try {
+                const { doc, setDoc } = cloudSyncState.fs;
+                const mainDocRef = doc(cloudSyncState.db, 'msconfig_sistema', 'base_datos_principal');
+                await setDoc(mainDocRef, {
+                    [campo]: valor,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {
+                console.warn('Error al sincronizar campo con Firebase:', campo, e);
+            }
+        }
+
+        async function forzarSubidaCompletaANube(silencioso = false) {
+            if (!cloudSyncState.db || !cloudSyncState.fs) {
+                mostrarToast('Primero guarda y conecta tu firebaseConfig arriba', 'error');
+                return;
+            }
+            try {
+                const { doc, setDoc } = cloudSyncState.fs;
+                const mainDocRef = doc(cloudSyncState.db, 'msconfig_sistema', 'base_datos_principal');
+                await setDoc(mainDocRef, {
+                    usersDB,
+                    businessConfig,
+                    productsDB,
+                    quotesHistory,
+                    serviceQuotesHistory,
+                    salesHistory,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                if (!silencioso) {
+                    mostrarToast('Todos tus productos, cotizaciones y ventas ya están en Firebase', 'success');
+                }
+            } catch (e) {
+                mostrarToast('Error al subir datos a Firebase: ' + (e.message || e), 'error');
+            }
         }

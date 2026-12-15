@@ -1,12 +1,12 @@
 {
   "system": "MSCONFIG Local Web System",
-  "exportedAt": "2026-12-15T02:46:41.632Z",
+  "exportedAt": "2026-12-15T18:24:12.429Z",
   "usersDB": [
     {
-      "id": "usr_superadmin",
-      "username": "admin",
-      "password": "Miequipo09",
       "fullName": "Superadministrador MSCONFIG",
+      "id": "usr_superadmin",
+      "password": "Miequipo09",
+      "username": "admin",
       "role": "SUPERADMIN"
     }
   ],
@@ -28,67 +28,48 @@
   },
   "productsDB": [
     {
-      "id": "prod_1",
-      "detail": "Mouse Gamer Óptico RGB 12000 DPI",
-      "brand": "Logitech",
-      "model": "G502 Hero",
-      "color": "Negro",
-      "unit": "Unidad",
-      "price": 380,
-      "stock": 6,
+      "stock": 32,
+      "id": "prod_1797355065825",
       "availability": "En Stock",
-      "deliveryStatus": ""
-    },
-    {
-      "id": "prod_2",
-      "detail": "Mouse Inalámbrico Ergonómico Recargable",
-      "brand": "Logitech",
-      "model": "MX Master 3S",
-      "color": "Gris Grafito",
-      "unit": "Unidad",
-      "price": 750,
-      "stock": 0,
-      "availability": "En Stock",
-      "deliveryStatus": ""
-    },
-    {
-      "id": "prod_3",
-      "detail": "Mouse Ultraligero Inalámbrico Pro",
-      "brand": "Razer",
-      "model": "Viper V2 Pro",
-      "color": "Blanco",
-      "unit": "Unidad",
-      "price": 890,
-      "stock": 0,
-      "availability": "A Pedido",
-      "deliveryStatus": "NO ENTREGADO"
-    },
-    {
-      "id": "prod_4",
-      "detail": "Teclado Mecánico Inalámbrico Switch Red",
-      "brand": "Keychron",
-      "model": "K2 V2",
-      "color": "Negro / Gris",
-      "unit": "Unidad",
-      "price": 690,
-      "stock": 4,
-      "availability": "En Stock",
-      "deliveryStatus": ""
-    },
-    {
-      "id": "prod_5",
-      "detail": "Mantenimiento Preventivo y Limpieza Interna PC/Laptop",
-      "brand": "MSCONFIG",
-      "model": "Soporte Técnico",
-      "color": "-",
+      "model": "Next EDR",
+      "price": 792.81,
+      "brand": "Kaspersky",
+      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
       "unit": "Servicio",
-      "price": 120,
-      "stock": 99,
-      "availability": "En Stock",
-      "deliveryStatus": ""
+      "deliveryStatus": "",
+      "color": "-"
     }
   ],
-  "quotesHistory": [],
+  "quotesHistory": [
+    {
+      "clientName": "Senasag",
+      "total": 25369.92,
+      "validity": "15 días",
+      "number": "COT-0001",
+      "subtotal": 25369.92,
+      "items": [
+        {
+          "total": 25369.92,
+          "color": "-",
+          "productId": "prod_1797355065825",
+          "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
+          "unit": "Servicio",
+          "brand": "Kaspersky",
+          "qty": 32,
+          "model": "Next EDR",
+          "price": 792.81
+        }
+      ],
+      "clientNit": "-",
+      "clientPhone": "-",
+      "notes": "Precios expresados en moneda local. Productos con disponibilidad \"A Pedido\" sujetos a confirmación de entrega. Gracias por su preferencia.",
+      "savedAt": "15/12/2026, 1:19:14 p. m.",
+      "date": "2026-12-15",
+      "id": "quote_1797355085999",
+      "status": "EMITIDA",
+      "discount": 0
+    }
+  ],
   "serviceQuotesHistory": [],
   "salesHistory": []
 }
