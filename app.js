@@ -1,19 +1,23 @@
 // =========================================================
-        // CONSTANTES Y CONFIGURACIÓN INICIAL (INCLUYE BD DE USUARIOS)
+        // CONSTANTES Y CONFIGURACIÓN INICIAL (DATOS OFICIALES MSCONFIG)
         // =========================================================
-        const STORAGE_KEY = 'msconfig_system_config_v3';
+        const STORAGE_KEY = 'msconfig_system_config_v4';
         const PRODUCTS_STORAGE_KEY = 'msconfig_system_products_v3';
         const SALES_STORAGE_KEY = 'msconfig_system_sales_v3';
         const QUOTES_STORAGE_KEY = 'msconfig_system_quotes_v3';
+        const SERVICE_QUOTES_STORAGE_KEY = 'msconfig_system_service_quotes_v3';
         const USERS_STORAGE_KEY = 'msconfig_system_users_v3';
         const SESSION_STORAGE_KEY = 'msconfig_active_session_v3';
         const SECURITY_STORAGE_KEY = 'msconfig_login_security_v3';
         const SLIDES_STORAGE_KEY = 'msconfig_login_slides_v3';
 
         const MAX_LOGIN_ATTEMPTS = 3;
-        const LOCKOUT_DURATION_MS = 10 * 60 * 1000; // 10 minutos
+        const LOCKOUT_DURATION_MS = 10 * 60 * 1000;
 
-        // Tabla de Usuarios por defecto en la Base de Datos del Proyecto
+        // Íconos SVG nítidos y permanentes (no dependen de librerías externas al imprimir)
+        const FACEBOOK_ICON_SVG = `<svg class="w-3.5 h-3.5 text-[#1877F2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`;
+        const INSTAGRAM_ICON_SVG = `<svg class="w-3.5 h-3.5 text-[#E4405F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`;
+
         const defaultUsersDB = [
             {
                 id: 'usr_superadmin',
@@ -31,7 +35,7 @@
 
         let loginSlides = [
             {
-                tag: 'MSCONFIG',
+                tag: 'MSCONFIG • TRINIDAD - BENI',
                 heading: 'Equipos y Servicios Tecnológicos',
                 desc: 'Gestiona cotizaciones en Media Carta, notas de venta, inventario sincronizado y respaldos JSON con acceso protegido en tu base de datos local.',
                 image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=80'
@@ -43,9 +47,9 @@
                 image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1100&q=80'
             },
             {
-                tag: 'ENERGÍA & MOVILIDAD',
-                heading: 'Protección Eléctrica UPS y Teléfonos Celulares',
-                desc: 'Respaldo energético para tus equipos críticos y dispositivos móviles de última generación.',
+                tag: 'ENERGÍA & SOPORTE TÉCNICO',
+                heading: 'Protección Eléctrica UPS y Servicios Especializados',
+                desc: 'Respaldo energético para tus equipos críticos y soporte técnico garantizado.',
                 image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1100&q=80'
             }
         ];
@@ -90,12 +94,13 @@
 
         let businessConfig = {
             name: 'MSCONFIG',
-            nit: '1020304050',
+            nit: '7648278014',
             tagline: 'Equipos y Servicios Tecnológicos',
-            phone: '+591 70000000',
-            address: 'Av. Principal #123, Ciudad',
-            social1: 'fb.com/msconfig',
-            social2: '@msconfig',
+            phone: '+591 77463893',
+            email: 'msconfigbeni@gmail.com',
+            address: 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni',
+            social1: 'fb.com/msconfigbeni',
+            social2: 'msconfigbeni',
             currency: 'Bs.',
             logo: DEFAULT_MSCONFIG_LOGO,
             prefix: 'COT-',
@@ -155,21 +160,22 @@
             },
             {
                 id: 'prod_5',
-                detail: 'Monitor Curvo Gaming 27" 165Hz',
-                brand: 'Samsung',
-                model: 'Odyssey G5',
-                color: 'Negro',
-                unit: 'Unidad',
-                price: 2150.00,
-                stock: 2,
-                availability: 'A Pedido',
-                deliveryStatus: 'ENTREGADO'
+                detail: 'Mantenimiento Preventivo y Limpieza Interna PC/Laptop',
+                brand: 'MSCONFIG',
+                model: 'Soporte Técnico',
+                color: '-',
+                unit: 'Servicio',
+                price: 120.00,
+                stock: 99,
+                availability: 'En Stock',
+                deliveryStatus: ''
             }
         ];
 
         let productsDB = [];
         let salesHistory = [];
         let quotesHistory = [];
+        let serviceQuotesHistory = [];
         let currentInventoryFilter = 'ALL';
         let quoteSearchFilter = 'ALL';
         let saleSearchFilter = 'ALL';
@@ -179,6 +185,9 @@
         let tempLogoBase64 = '';
         let historyVisible = true;
         let quotesHistoryVisible = true;
+        let serviceQuotesHistoryVisible = true;
+        let currentPdfPreviewOrientation = 'horizontal';
+        let currentPdfPreviewDocTitle = 'Documento_MSCONFIG';
 
         // =========================================================
         // INICIALIZACIÓN
@@ -189,17 +198,21 @@
             inicializarPortalLoginDB();
             cargarProductosDB();
             cargarHistorialCotizaciones();
+            cargarHistorialCotizacionesServicios();
             cargarHistorialVentas();
             actualizarEstadoCampoEntrega();
             establecerFechaHoy();
             actualizarNumeroCotizacionUI();
             actualizarNumeroVentaUI();
             renderizarHistorialCotizaciones();
+            renderizarHistorialCotizacionesServicios();
             renderizarHistorialVentas();
             renderizarUsuariosDB();
 
             agregarFila('quote');
             agregarFila('quote');
+            agregarFilaServicio();
+            agregarFilaServicio();
             agregarFila('sale');
 
             document.addEventListener('click', (e) => {
@@ -207,6 +220,11 @@
                 const qDrop = document.getElementById('quickSearchDropdown');
                 if (qInput && qDrop && !qInput.contains(e.target) && !qDrop.contains(e.target)) {
                     qDrop.classList.add('hidden');
+                }
+                const srvInput = document.getElementById('serviceProductSearch');
+                const srvDrop = document.getElementById('serviceSearchDropdown');
+                if (srvInput && srvDrop && !srvInput.contains(e.target) && !srvDrop.contains(e.target)) {
+                    srvDrop.classList.add('hidden');
                 }
                 const sInput = document.getElementById('saleProductSearch');
                 const sDrop = document.getElementById('saleSearchDropdown');
@@ -244,7 +262,6 @@
                 usersDB = [...defaultUsersDB];
             }
 
-            // Garantizar que el superadministrador 'admin' / 'Miequipo09' siempre exista en la BD
             const adminIdx = usersDB.findIndex(u => String(u.username).toLowerCase() === 'admin');
             if (adminIdx === -1) {
                 usersDB.unshift({ ...defaultUsersDB[0] });
@@ -453,7 +470,6 @@
             const passwordInput = document.getElementById('loginPassword').value || '';
             const errBox = document.getElementById('loginErrorMsg');
 
-            // Buscar coincidencia exacta en usersDB (incluye admin / Miequipo09)
             const matchedUser = usersDB.find(
                 u => u.username.toLowerCase() === usernameInput.toLowerCase() && u.password === passwordInput
             );
@@ -580,6 +596,7 @@
             cerrarInlineAutocomplete();
             const views = {
                 quote: document.getElementById('viewQuote'),
+                serviceQuote: document.getElementById('viewServiceQuote'),
                 sale: document.getElementById('viewSale'),
                 inventory: document.getElementById('viewInventory'),
                 business: document.getElementById('viewBusiness'),
@@ -587,6 +604,7 @@
             };
             const buttons = {
                 quote: document.getElementById('tabBtnQuote'),
+                serviceQuote: document.getElementById('tabBtnServiceQuote'),
                 sale: document.getElementById('tabBtnSale'),
                 inventory: document.getElementById('tabBtnInventory'),
                 business: document.getElementById('tabBtnBusiness'),
@@ -595,6 +613,7 @@
 
             const activeClasses = {
                 quote: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
+                serviceQuote: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm',
                 sale: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow-sm',
                 inventory: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-sky-600 text-white shadow-sm',
                 business: 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-blue-600 text-white shadow-sm',
@@ -624,6 +643,8 @@
             } else if (tab === 'quote') {
                 validarDisponibilidadDocumento('quote');
                 renderizarHistorialCotizaciones();
+            } else if (tab === 'serviceQuote') {
+                renderizarHistorialCotizacionesServicios();
             } else if (tab === 'business') {
                 cargarFormularioNegocio();
                 renderizarUsuariosDB();
@@ -1070,17 +1091,21 @@
             const tr = activeInlineInput.closest('tr');
             const target = activeInlineTarget;
             cerrarInlineAutocomplete();
-            rellenarFilaConProducto(tr, productId, target);
+            if (target === 'serviceQuote') {
+                rellenarFilaServicioConProducto(tr, productId);
+            } else {
+                rellenarFilaConProducto(tr, productId, target);
+            }
         }
 
         function rellenarFilaConProducto(tr, productId, target) {
             const prod = productsDB.find(p => p.id === productId);
-            if (!prod || !tr) return;
+            if (!prod) return;
 
             tr.dataset.productId = prod.id;
             tr.querySelector('.item-detail').value = prod.detail;
-            tr.querySelector('.item-brand').value = prod.brand || '';
-            tr.querySelector('.item-model').value = prod.model || '';
+            tr.querySelector('.item-brand').value = prod.brand;
+            tr.querySelector('.item-model').value = prod.model;
             tr.querySelector('.item-color').value = prod.color || '';
             tr.querySelector('.item-unit').value = prod.unit || 'Unidad';
             tr.querySelector('.item-qty').value = 1;
@@ -1090,11 +1115,9 @@
             calcularFila(tr.querySelector('.item-qty'), target);
 
             if (prod.availability === 'En Stock' && prod.stock <= 0) {
-                mostrarToast(`Aviso: "${prod.detail}" NO tiene unidades disponibles en stock (Stock: 0).`, 'error');
-            } else if (prod.availability === 'A Pedido') {
-                mostrarToast(`Ítem "${prod.detail}" cargado (A Pedido — ${prod.deliveryStatus}).`, 'info');
+                mostrarToast(`Atención: "${prod.detail}" tiene 0 unidades en stock`, 'error');
             } else {
-                mostrarToast(`Autorellenado: ${prod.detail} (Stock: ${prod.stock})`, 'success');
+                mostrarToast(`Rellenado: ${prod.detail} (${prod.brand} ${prod.model})`, 'success');
             }
         }
 
@@ -1449,6 +1472,7 @@
                 renderizarHistorialVentas();
 
                 if (conImpresion) {
+                    aplicarFormatoImpresionMediaCarta('horizontal');
                     const originalTitle = document.title;
                     document.title = `${saleNum}_${clientName || 'Cliente'}`;
                     window.print();
@@ -1579,7 +1603,8 @@
                         <td class="py-2.5 px-3 text-center">${statusBadge}</td>
                         <td class="py-2.5 px-3">
                             <div class="flex items-center justify-center gap-1">
-                                <button type="button" onclick="reimprimirVenta('${s.id}')" title="Cargar para revisión / reimprimir" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="printer" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="verDocumentoPDFHistorial('sale', '${s.id}')" title="Ver / Descargar en PDF sin volver a imprimir" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+                                <button type="button" onclick="reimprimirVenta('${s.id}')" title="Cargar en formulario" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                 ${!isCancelled ? `<button type="button" onclick="anularVenta('${s.id}')" title="Anular y devolver stock" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50 rounded-lg border border-rose-200"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i><span>Anular</span></button>` : ''}
                             </div>
                         </td>
@@ -1644,7 +1669,7 @@
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            mostrarToast(`Datos de ${sale.number} cargados para reimpresión`, 'info');
+            mostrarToast(`Datos de ${sale.number} cargados en el formulario`, 'info');
         }
 
         // =========================================================
@@ -1654,6 +1679,8 @@
             const hoy = new Date();
             const fechaStr = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
             document.getElementById('quoteDate').value = fechaStr;
+            const srvDate = document.getElementById('serviceQuoteDate');
+            if (srvDate) srvDate.value = fechaStr;
             document.getElementById('saleDate').value = fechaStr;
         }
 
@@ -1662,7 +1689,10 @@
         }
 
         function actualizarNumeroCotizacionUI() {
-            document.getElementById('quoteNumber').value = formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
+            const correlativo = formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
+            document.getElementById('quoteNumber').value = correlativo;
+            const srvNum = document.getElementById('serviceQuoteNumber');
+            if (srvNum) srvNum.value = correlativo;
         }
 
         function actualizarNumeroVentaUI() {
@@ -1683,6 +1713,7 @@
             document.getElementById('cfgNit').value = businessConfig.nit || '';
             document.getElementById('cfgTagline').value = businessConfig.tagline;
             document.getElementById('cfgPhone').value = businessConfig.phone;
+            document.getElementById('cfgEmail').value = businessConfig.email || '';
             document.getElementById('cfgAddress').value = businessConfig.address;
             document.getElementById('cfgSocial1').value = businessConfig.social1;
             document.getElementById('cfgSocial2').value = businessConfig.social2;
@@ -1697,7 +1728,7 @@
         }
 
         function aplicarConfiguracionUI() {
-            ['', 'sale'].forEach(prefix => {
+            ['', 'sale', 'service'].forEach(prefix => {
                 const getEl = (id) => {
                     const targetId = prefix
                         ? `${prefix}${id.charAt(0).toUpperCase()}${id.slice(1)}`
@@ -1708,27 +1739,33 @@
                 const elName = getEl('DisplayBusinessName');
                 const elTagline = getEl('DisplayBusinessTagline');
                 const elNit = getEl('DisplayBusinessNit');
+                const elEmail = getEl('DisplayBusinessEmail');
                 const elPhone = getEl('DisplayBusinessPhone');
                 const elAddress = getEl('DisplayBusinessAddress');
 
                 if (elName) elName.textContent = businessConfig.name || 'MSCONFIG';
                 if (elTagline) elTagline.textContent = businessConfig.tagline || '';
                 if (elNit) elNit.textContent = businessConfig.nit || '';
+                if (elEmail) elEmail.textContent = businessConfig.email || '';
                 if (elPhone) elPhone.textContent = businessConfig.phone || '';
                 if (elAddress) elAddress.textContent = businessConfig.address || '';
 
                 const rowNit = getEl('RowNitBusiness');
+                const rowEmail = getEl('RowEmail');
                 const rowPhone = getEl('RowPhone');
                 const rowAddress = getEl('RowAddress');
-                if (rowNit) rowNit.style.display = businessConfig.nit ? 'flex' : 'none';
+                const rowSocials = getEl('RowSocials');
+                if (rowNit) rowNit.style.display = (businessConfig.nit || businessConfig.email) ? 'flex' : 'none';
+                if (rowEmail) rowEmail.style.display = businessConfig.email ? 'inline-flex' : 'none';
                 if (rowPhone) rowPhone.style.display = businessConfig.phone ? 'flex' : 'none';
                 if (rowAddress) rowAddress.style.display = businessConfig.address ? 'flex' : 'none';
+                if (rowSocials) rowSocials.style.display = (businessConfig.social1 || businessConfig.social2) ? 'flex' : 'none';
 
                 const s1 = getEl('DisplaySocial1');
                 const s2 = getEl('DisplaySocial2');
                 if (s1) {
                     if (businessConfig.social1) {
-                        s1.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-blue-500"></i> ${escapeHtml(businessConfig.social1)}`;
+                        s1.innerHTML = `${FACEBOOK_ICON_SVG} <span>${escapeHtml(businessConfig.social1)}</span>`;
                         s1.classList.remove('hidden');
                     } else {
                         s1.classList.add('hidden');
@@ -1737,7 +1774,7 @@
 
                 if (s2) {
                     if (businessConfig.social2) {
-                        s2.innerHTML = `<i data-lucide="at-sign" class="w-3.5 h-3.5 text-pink-500"></i> ${escapeHtml(businessConfig.social2)}`;
+                        s2.innerHTML = `${INSTAGRAM_ICON_SVG} <span>${escapeHtml(businessConfig.social2)}</span>`;
                         s2.classList.remove('hidden');
                     } else {
                         s2.classList.add('hidden');
@@ -1768,12 +1805,16 @@
             if (appFavicon) appFavicon.href = activeLogoSrc;
 
             document.querySelectorAll('.currency-symbol').forEach(el => el.textContent = businessConfig.currency);
+            const footerText = `${businessConfig.name} • ${businessConfig.phone} • ${businessConfig.email || ''} • Trinidad - Beni`;
             const footerQuote = document.getElementById('footerBusinessInfo');
+            const footerService = document.getElementById('serviceFooterBusinessInfo');
             const footerSale = document.getElementById('saleFooterBusinessInfo');
-            if (footerQuote) footerQuote.textContent = `${businessConfig.name} • ${businessConfig.phone} • Gracias por su preferencia`;
-            if (footerSale) footerSale.textContent = `${businessConfig.name} • ${businessConfig.phone} • Comprobante de Venta`;
+            if (footerQuote) footerQuote.textContent = footerText;
+            if (footerService) footerService.textContent = footerText;
+            if (footerSale) footerSale.textContent = footerText;
 
             calcularTotales('quote');
+            calcularTotalesServicios();
             calcularTotales('sale');
             actualizarEstadisticasInventario();
             actualizarBadgesVentas();
@@ -1915,7 +1956,8 @@
                         </td>
                         <td class="py-2.5 px-3">
                             <div class="flex items-center justify-center gap-1">
-                                <button type="button" onclick="cargarCotizacionGuardada('${q.id}')" title="Abrir / Reimprimir cotización" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="verDocumentoPDFHistorial('quote', '${q.id}')" title="Ver / Descargar en PDF sin volver a imprimir" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+                                <button type="button" onclick="cargarCotizacionGuardada('${q.id}')" title="Editar en formulario" class="p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                 <button type="button" onclick="convertirCotizacionGuardadaAVenta('${q.id}')" title="Convertir esta cotización en Nota de Venta" class="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg">Vender</button>
                                 <button type="button" onclick="eliminarCotizacionGuardada('${q.id}')" title="Eliminar del archivo" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                             </div>
@@ -1931,6 +1973,7 @@
             const q = quotesHistory.find(item => item.id === quoteId);
             if (!q) return;
 
+            cambiarPestana('quote');
             document.getElementById('quoteNumber').value = q.number;
             document.getElementById('quoteDate').value = q.date;
             document.getElementById('quoteValidity').value = q.validity || '15 días';
@@ -1960,7 +2003,7 @@
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            mostrarToast(`Cotización ${q.number} cargada para revisión o impresión`, 'info');
+            mostrarToast(`Cotización ${q.number} cargada en el formulario`, 'info');
         }
 
         function convertirCotizacionGuardadaAVenta(quoteId) {
@@ -1982,6 +2025,7 @@
         }
 
         function imprimirCotizacion() {
+            aplicarFormatoImpresionMediaCarta('horizontal');
             guardarCotizacionEnHistorial(true);
             const clientName = document.getElementById('clientName').value.trim();
             const originalTitle = document.title;
@@ -1999,20 +2043,280 @@
             }, 400);
         }
 
+        function aplicarFormatoImpresionMediaCarta(orientacion = 'horizontal') {
+            const dynStyle = document.getElementById('dynamicPrintPageStyle');
+            if (orientacion === 'vertical') {
+                document.body.classList.add('print-half-letter-vertical');
+                if (dynStyle) {
+                    dynStyle.textContent = `@media print { @page { size: 5.5in 8.5in; margin: 2mm 3mm; } }`;
+                }
+            } else {
+                document.body.classList.remove('print-half-letter-vertical');
+                if (dynStyle) {
+                    dynStyle.textContent = `@media print { @page { size: 8.5in 5.5in; margin: 2mm 4mm; } }`;
+                }
+            }
+        }
+
+        // =========================================================
+        // VISOR PDF DIRECTO PARA HISTORIALES (SIN REEMITIR)
+        // =========================================================
+        function construirHTMLMembretePDF(badgeText, badgeBgClass, boxBgClass, boxBorderClass, docNumber, docDate, extraLabel, extraValue) {
+            const logoHtml = businessConfig.logo
+                ? `<div class="w-32 h-20 rounded-xl border border-slate-200 bg-white flex items-center justify-center overflow-hidden shrink-0 p-1"><img src="${businessConfig.logo}" alt="Logo" class="w-full h-full object-contain"></div>`
+                : '';
+
+            const social1Html = businessConfig.social1
+                ? `<span class="inline-flex items-center gap-1.5">${FACEBOOK_ICON_SVG} <span>${escapeHtml(businessConfig.social1)}</span></span>`
+                : '';
+            const social2Html = businessConfig.social2
+                ? `<span class="inline-flex items-center gap-1.5">${INSTAGRAM_ICON_SVG} <span>${escapeHtml(businessConfig.social2)}</span></span>`
+                : '';
+
+            return `
+                <div class="flex flex-col md:flex-row justify-between items-start gap-4 border-b-2 border-slate-800 pb-4">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full md:w-2/3">
+                        ${logoHtml}
+                        <div class="space-y-1">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight uppercase">${escapeHtml(businessConfig.name || 'MSCONFIG')}</h2>
+                            <p class="text-xs sm:text-sm font-semibold text-sky-600">${escapeHtml(businessConfig.tagline || '')}</p>
+                            <div class="pt-1 space-y-0.5 text-xs text-slate-600">
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-semibold text-slate-700">
+                                    ${businessConfig.nit ? `<span>NIT: ${escapeHtml(businessConfig.nit)}</span>` : ''}
+                                    ${businessConfig.email ? `<span class="font-medium text-slate-600">${escapeHtml(businessConfig.email)}</span>` : ''}
+                                </div>
+                                ${businessConfig.phone ? `<div>Tel: ${escapeHtml(businessConfig.phone)}</div>` : ''}
+                                ${businessConfig.address ? `<div>Dir: ${escapeHtml(businessConfig.address)}</div>` : ''}
+                                ${(social1Html || social2Html) ? `<div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-slate-700 font-semibold">${social1Html}${social2Html}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-auto ${boxBgClass} border ${boxBorderClass} rounded-xl p-3.5 text-left md:text-right shrink-0">
+                        <span class="inline-block ${badgeBgClass} text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md mb-1">
+                            ${escapeHtml(badgeText)}
+                        </span>
+                        <div class="text-lg sm:text-xl font-extrabold text-slate-900">
+                            N° ${escapeHtml(docNumber)}
+                        </div>
+                        <div class="mt-2 space-y-0.5 text-xs text-slate-700">
+                            <div class="flex items-center md:justify-end gap-1">
+                                <span class="font-medium text-slate-500">Fecha:</span>
+                                <span class="font-bold text-slate-900">${escapeHtml(docDate)}</span>
+                            </div>
+                            <div class="flex items-center md:justify-end gap-1">
+                                <span class="font-medium text-slate-500">${escapeHtml(extraLabel)}:</span>
+                                <span class="font-bold text-slate-900">${escapeHtml(extraValue)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function verDocumentoPDFHistorial(tipo, recordId) {
+            let doc = null;
+            if (tipo === 'quote') doc = quotesHistory.find(q => q.id === recordId);
+            else if (tipo === 'serviceQuote') doc = serviceQuotesHistory.find(q => q.id === recordId);
+            else if (tipo === 'sale') doc = salesHistory.find(s => s.id === recordId);
+
+            if (!doc) return;
+
+            const modal = document.getElementById('pdfPreviewModal');
+            const titleEl = document.getElementById('pdfPreviewModalTitle');
+            const subtitleEl = document.getElementById('pdfPreviewModalSubtitle');
+            const contentEl = document.getElementById('pdfPreviewContent');
+
+            const isService = tipo === 'serviceQuote';
+            const isSale = tipo === 'sale';
+
+            currentPdfPreviewOrientation = isService ? 'vertical' : 'horizontal';
+            currentPdfPreviewDocTitle = `${doc.number}_${doc.clientName || 'Cliente'}`;
+
+            titleEl.textContent = isService
+                ? `Cotización de Servicios ${doc.number} — Vista PDF`
+                : isSale
+                    ? `Nota de Venta ${doc.number} — Vista PDF`
+                    : `Cotización de Productos ${doc.number} — Vista PDF`;
+
+            subtitleEl.textContent = isService
+                ? 'Formato Media Carta Vertical (5.5 × 8.5 in) anclado arriba a la izquierda'
+                : 'Formato Media Carta Horizontal (8.5 × 5.5 in) • Respaldo histórico';
+
+            const headerHtml = isService
+                ? construirHTMLMembretePDF('Cotización de Servicios', 'bg-indigo-600', 'bg-indigo-50/70', 'border-indigo-200', doc.number, doc.date, 'Validez', doc.validity || '15 días')
+                : isSale
+                    ? construirHTMLMembretePDF('Nota de Venta', 'bg-emerald-600', 'bg-emerald-50/70', 'border-emerald-200', doc.number, doc.date, 'Pago', doc.paymentMethod || 'Efectivo')
+                    : construirHTMLMembretePDF('Cotización', 'bg-blue-600', 'bg-slate-50', 'border-slate-200', doc.number, doc.date, 'Validez', doc.validity || '15 días');
+
+            const cancelledBanner = (isSale && doc.status === 'ANULADA')
+                ? `<div class="my-3 px-4 py-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold uppercase text-center">DOCUMENTO ANULADO EN EL SISTEMA</div>`
+                : '';
+
+            let tableHtml = '';
+            if (isService) {
+                const rows = (doc.items || []).map((it, idx) => `
+                    <tr class="border-b border-slate-200">
+                        <td class="py-2 px-3 text-center font-bold text-slate-500">${idx + 1}</td>
+                        <td class="py-2 px-3 font-medium text-slate-900">${escapeHtml(it.detail || '')}</td>
+                        <td class="py-2 px-3 text-right font-semibold text-slate-800">${it.qty}</td>
+                        <td class="py-2 px-3 text-right font-semibold text-slate-800">${formatearMoneda(parseFloat(it.price) || 0, false)}</td>
+                        <td class="py-2 px-3 text-right font-extrabold text-slate-900">${formatearMoneda(parseFloat(it.total) || ((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0)), false)}</td>
+                    </tr>
+                `).join('');
+
+                tableHtml = `
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-indigo-950 text-white text-[11px] uppercase tracking-wider">
+                                <th class="py-2 px-3 text-center w-12">Nro.</th>
+                                <th class="py-2 px-3">Nombre / Detalle del Producto</th>
+                                <th class="py-2 px-3 text-right w-20">Cant.</th>
+                                <th class="py-2 px-3 text-right w-28">P. Unit.</th>
+                                <th class="py-2 px-3 text-right w-28">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xs">${rows}</tbody>
+                    </table>
+                `;
+            } else {
+                const theadBg = isSale ? 'bg-emerald-900' : 'bg-slate-900';
+                const rows = (doc.items || []).map((it, idx) => `
+                    <tr class="border-b border-slate-200">
+                        <td class="py-2 px-2 text-center font-bold text-slate-500">${idx + 1}</td>
+                        <td class="py-2 px-2.5 font-medium text-slate-900">${escapeHtml(it.detail || '')}</td>
+                        <td class="py-2 px-2 text-slate-700">${escapeHtml(it.brand || '-')}</td>
+                        <td class="py-2 px-2 text-slate-700">${escapeHtml(it.model || '-')}</td>
+                        <td class="py-2 px-2 text-slate-700">${escapeHtml(it.color || '-')}</td>
+                        <td class="py-2 px-2 text-center text-slate-700">${escapeHtml(it.unit || 'Unidad')}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-slate-800">${it.qty}</td>
+                        <td class="py-2 px-2 text-right font-semibold text-slate-800">${formatearMoneda(parseFloat(it.price) || 0, false)}</td>
+                        <td class="py-2 px-2.5 text-right font-extrabold text-slate-900">${formatearMoneda(parseFloat(it.total) || ((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0)), false)}</td>
+                    </tr>
+                `).join('');
+
+                tableHtml = `
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="${theadBg} text-white text-[11px] uppercase tracking-wider">
+                                <th class="py-2 px-2 text-center w-10">Nro.</th>
+                                <th class="py-2 px-2.5">Nombre / Detalle del Producto</th>
+                                <th class="py-2 px-2">Marca</th>
+                                <th class="py-2 px-2">Modelo</th>
+                                <th class="py-2 px-2">Color</th>
+                                <th class="py-2 px-2 text-center">Unidad</th>
+                                <th class="py-2 px-2 text-right">Cant.</th>
+                                <th class="py-2 px-2 text-right">P. Unit.</th>
+                                <th class="py-2 px-2.5 text-right">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xs">${rows}</tbody>
+                    </table>
+                `;
+            }
+
+            const totalLabel = isSale ? 'TOTAL PAGADO:' : 'TOTAL GENERAL:';
+            const totalColor = isService ? 'text-indigo-600' : isSale ? 'text-emerald-600' : 'text-blue-600';
+            const contactValue = isSale ? (doc.clientNote || '-') : (doc.clientPhone || '-');
+            const defaultNotes = isService
+                ? 'Precios expresados en moneda local. El servicio incluye garantía técnica sobre el trabajo realizado. Gracias por su preferencia.'
+                : isSale
+                    ? 'Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.'
+                    : 'Precios expresados en moneda local. Productos con disponibilidad "A Pedido" sujetos a confirmación de entrega. Gracias por su preferencia.';
+
+            contentEl.innerHTML = `
+                <div class="print-container bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 mx-auto ${isService ? 'max-w-2xl' : 'max-w-5xl'}">
+                    ${headerHtml}
+                    ${cancelledBanner}
+
+                    <div class="my-4 bg-slate-50/80 border border-slate-200 rounded-xl p-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+                            <div class="sm:col-span-6">
+                                <span class="text-slate-500 block font-medium">Cliente / Razón Social:</span>
+                                <span class="font-bold text-slate-900 text-sm">${escapeHtml(doc.clientName || 'Cliente General')}</span>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <span class="text-slate-500 block font-medium">NIT / CI:</span>
+                                <span class="font-bold text-slate-900 text-sm">${escapeHtml(doc.clientNit || 'S/N')}</span>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <span class="text-slate-500 block font-medium">Celular / Contacto:</span>
+                                <span class="font-semibold text-slate-800 text-sm">${escapeHtml(contactValue)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="my-4 overflow-x-auto rounded-xl border border-slate-200">
+                        ${tableHtml}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-3 border-t border-slate-200">
+                        <div class="md:col-span-7 space-y-1">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Observaciones y Condiciones</span>
+                            <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">${escapeHtml(doc.notes || defaultNotes)}</p>
+                        </div>
+                        <div class="md:col-span-5">
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+                                <div class="flex justify-between items-center text-slate-600">
+                                    <span>Subtotal:</span>
+                                    <span class="font-semibold text-slate-800">${formatearMoneda(parseFloat(doc.subtotal) || 0, true)}</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-600">
+                                    <span>Descuento:</span>
+                                    <span class="font-semibold text-slate-800">${formatearMoneda(parseFloat(doc.discount) || 0, true)}</span>
+                                </div>
+                                <div class="pt-1.5 border-t border-slate-300 flex justify-between items-center">
+                                    <span class="text-sm font-extrabold text-slate-900">${totalLabel}</span>
+                                    <span class="text-lg font-extrabold ${totalColor}">${formatearMoneda(parseFloat(doc.total) || 0, true)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-2.5 border-t border-slate-200 text-center text-[11px] text-slate-400">
+                        <p>${escapeHtml(businessConfig.name)} • ${escapeHtml(businessConfig.phone)} • ${escapeHtml(businessConfig.email || '')} • Trinidad - Beni</p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function cerrarVisorPDF() {
+            const modal = document.getElementById('pdfPreviewModal');
+            if (modal) modal.classList.add('hidden');
+            document.body.classList.remove('printing-history-pdf');
+        }
+
+        function descargarOImprimirDesdeVisorPDF() {
+            aplicarFormatoImpresionMediaCarta(currentPdfPreviewOrientation);
+            document.body.classList.add('printing-history-pdf');
+            const originalTitle = document.title;
+            document.title = currentPdfPreviewDocTitle;
+
+            window.print();
+
+            document.title = originalTitle;
+            document.body.classList.remove('printing-history-pdf');
+            aplicarFormatoImpresionMediaCarta('horizontal');
+        }
+
         // Exportación / Importación JSON (Incluye usersDB) y CSV
         function exportarJSON() {
             const backupData = {
-                version: 5,
+                version: 6,
                 system: 'MSCONFIG Local Web System',
                 exportedAt: new Date().toISOString(),
                 usersDB,
                 businessConfig,
                 productsDB,
                 quotesHistory,
+                serviceQuotesHistory,
                 salesHistory
             };
             descargarBlob(JSON.stringify(backupData, null, 2), `respaldo_msconfig_${new Date().toISOString().slice(0,10)}.json`, 'application/json');
-            mostrarToast('Respaldo JSON completo (con usuarios, inventario y ventas) descargado', 'success');
+            mostrarToast('Respaldo JSON completo (con usuarios, inventario, servicios y ventas) descargado', 'success');
         }
 
         function exportarCotizacionesCSV() {
@@ -2081,6 +2385,7 @@
             businessConfig.nit = document.getElementById('cfgNit').value.trim();
             businessConfig.tagline = document.getElementById('cfgTagline').value.trim();
             businessConfig.phone = document.getElementById('cfgPhone').value.trim();
+            businessConfig.email = document.getElementById('cfgEmail').value.trim();
             businessConfig.address = document.getElementById('cfgAddress').value.trim();
             businessConfig.social1 = document.getElementById('cfgSocial1').value.trim();
             businessConfig.social2 = document.getElementById('cfgSocial2').value.trim();
@@ -2159,7 +2464,7 @@
                     } else if (imported && typeof imported === 'object') {
                         if (Array.isArray(imported.usersDB)) {
                             usersDB = imported.usersDB;
-                            cargarUsuariosDB(); // asegura que admin / Miequipo09 siga presente
+                            cargarUsuariosDB();
                             renderizarUsuariosDB();
                         }
                         if (Array.isArray(imported.productsDB)) {
@@ -2169,6 +2474,10 @@
                         if (Array.isArray(imported.quotesHistory)) {
                             quotesHistory = imported.quotesHistory;
                             guardarHistorialCotizaciones();
+                        }
+                        if (Array.isArray(imported.serviceQuotesHistory)) {
+                            serviceQuotesHistory = imported.serviceQuotesHistory;
+                            guardarHistorialCotizacionesServicios();
                         }
                         if (Array.isArray(imported.salesHistory)) {
                             salesHistory = imported.salesHistory;
@@ -2184,6 +2493,7 @@
                     }
                     renderizarInventario();
                     renderizarHistorialCotizaciones();
+                    renderizarHistorialCotizacionesServicios();
                     renderizarHistorialVentas();
                     mostrarToast('Base de datos, usuarios, cotizaciones y ventas restauradas correctamente', 'success');
                 } catch (err) {
@@ -2230,6 +2540,7 @@
                     businessConfig,
                     productsDB,
                     quotesHistory,
+                    serviceQuotesHistory,
                     salesHistory
                 };
                 descargarBlob(JSON.stringify(seedObj, null, 2), 'database_seed.json', 'application/json;charset=utf-8');
@@ -2286,6 +2597,376 @@
                 toast.style.transition = 'opacity 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
             }, 3400);
+        }
+
+        // =========================================================
+        // MÓDULO DE COTIZACIÓN DE SERVICIOS (TABLA SIMPLIFICADA)
+        // =========================================================
+        function filtrarBuscadorServicios() {
+            const input = document.getElementById('serviceProductSearch');
+            const dropdown = document.getElementById('serviceSearchDropdown');
+            if (!input || !dropdown) return;
+
+            const matches = filtrarProductosPorQueryYEstado(input.value, 'ALL').slice(0, 15);
+            if (matches.length === 0) {
+                dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 text-center">No hay ítems en la Base de Datos que coincidan. Puedes escribir el servicio directamente en la tabla.</div>`;
+            } else {
+                dropdown.innerHTML = matches.map(p =>
+                    renderizarTarjetaOpcionBD(p, `agregarProductoAServicios('${p.id}')`, 'blue')
+                ).join('');
+            }
+            dropdown.classList.remove('hidden');
+        }
+
+        function agregarProductoAServicios(productId) {
+            const prod = productsDB.find(p => p.id === productId);
+            if (!prod) return;
+
+            const rows = Array.from(document.querySelectorAll('#serviceItemsTableBody tr'));
+            const existingRow = rows.find(tr => tr.dataset.productId === prod.id);
+
+            if (existingRow) {
+                const qtyInput = existingRow.querySelector('.item-qty');
+                qtyInput.value = (parseFloat(qtyInput.value) || 0) + 1;
+                calcularFilaServicio(qtyInput);
+            } else {
+                let emptyRow = rows.find(tr => {
+                    const d = tr.querySelector('.item-detail').value.trim();
+                    const pr = parseFloat(tr.querySelector('.item-price').value) || 0;
+                    return d === '' && pr === 0;
+                });
+                if (!emptyRow) emptyRow = agregarFilaServicio();
+                rellenarFilaServicioConProducto(emptyRow, prod.id);
+            }
+
+            document.getElementById('serviceSearchDropdown').classList.add('hidden');
+            document.getElementById('serviceProductSearch').value = '';
+        }
+
+        function rellenarFilaServicioConProducto(tr, productId) {
+            const prod = productsDB.find(p => p.id === productId);
+            if (!prod || !tr) return;
+
+            const fullDesc = [prod.detail, prod.brand, prod.model].filter(Boolean).join(' - ');
+            tr.dataset.productId = prod.id;
+            tr.querySelector('.item-detail').value = fullDesc;
+            tr.querySelector('.item-qty').value = 1;
+            tr.querySelector('.item-price').value = prod.price.toFixed(2);
+            calcularFilaServicio(tr.querySelector('.item-qty'));
+            mostrarToast(`Servicio/Ítem agregado: ${prod.detail}`, 'success');
+        }
+
+        function agregarFilaServicio() {
+            const tbody = document.getElementById('serviceItemsTableBody');
+            if (!tbody) return null;
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-indigo-50/40 transition';
+
+            tr.innerHTML = `
+                <td class="py-2 px-3 text-center font-bold text-slate-500 row-number">1</td>
+                <td class="py-1.5 px-2">
+                    <input type="text" placeholder="Escribe servicio o producto (ej. Mantenimiento preventivo)..." onfocus="abrirInlineAutocomplete(this, 'serviceQuote')" oninput="abrirInlineAutocomplete(this, 'serviceQuote')" class="item-detail w-full px-2.5 py-1.5 font-medium text-slate-900 bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded-lg focus:outline-none">
+                </td>
+                <td class="py-1.5 px-2">
+                    <input type="number" value="1" min="0" step="any" oninput="calcularFilaServicio(this)" class="item-qty w-full text-right px-2 py-1.5 font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded-lg focus:outline-none">
+                </td>
+                <td class="py-1.5 px-2">
+                    <input type="number" value="0.00" min="0" step="0.01" oninput="calcularFilaServicio(this)" class="item-price w-full text-right px-2 py-1.5 font-semibold text-slate-800 bg-transparent border border-transparent hover:border-slate-300 focus:border-indigo-500 focus:bg-white rounded-lg focus:outline-none">
+                </td>
+                <td class="py-2 px-3 text-right font-extrabold text-slate-900 item-total">0.00</td>
+                <td class="no-print py-1.5 px-1.5 text-center">
+                    <button type="button" onclick="eliminarFilaServicio(this)" title="Eliminar fila" class="text-slate-400 hover:text-red-600 p-1 rounded transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+            renumerarFilasServicio();
+            lucide.createIcons();
+            return tr;
+        }
+
+        function eliminarFilaServicio(btn) {
+            const tbody = document.getElementById('serviceItemsTableBody');
+            if (tbody.children.length <= 1) {
+                mostrarToast('Debe existir al menos una fila en la cotización de servicios', 'info');
+                return;
+            }
+            btn.closest('tr').remove();
+            renumerarFilasServicio();
+            calcularTotalesServicios();
+        }
+
+        function renumerarFilasServicio() {
+            document.querySelectorAll('#serviceItemsTableBody tr').forEach((row, idx) => {
+                row.querySelector('.row-number').textContent = idx + 1;
+            });
+        }
+
+        function calcularFilaServicio(input) {
+            const tr = input.closest('tr');
+            const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+            const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+            tr.querySelector('.item-total').textContent = formatearMoneda(qty * price, false);
+            calcularTotalesServicios();
+        }
+
+        function calcularTotalesServicios() {
+            let subtotal = 0;
+            document.querySelectorAll('#serviceItemsTableBody tr').forEach(tr => {
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+                subtotal += qty * price;
+            });
+
+            const discountInput = document.getElementById('serviceDiscountInput');
+            const discount = discountInput ? (parseFloat(discountInput.value) || 0) : 0;
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            const elSub = document.getElementById('serviceDisplaySubtotal');
+            const elGrand = document.getElementById('serviceDisplayGrandTotal');
+            if (elSub) elSub.textContent = formatearMoneda(subtotal, true);
+            if (elGrand) elGrand.textContent = formatearMoneda(grandTotal, true);
+        }
+
+        function guardarCotizacionServiciosEnHistorial(silencioso = false) {
+            const clientName = document.getElementById('serviceClientName').value.trim();
+            const clientNit = document.getElementById('serviceClientNit').value.trim();
+            const clientPhone = document.getElementById('serviceClientPhone').value.trim();
+            const quoteNum = document.getElementById('serviceQuoteNumber').value.trim() || formatearCorrelativo(businessConfig.prefix, businessConfig.nextSeq);
+            const quoteDate = document.getElementById('serviceQuoteDate').value;
+            const quoteValidity = document.getElementById('serviceQuoteValidity').value.trim() || '15 días';
+            const quoteNotes = document.getElementById('serviceQuoteNotes').value.trim();
+
+            const items = [];
+            let subtotal = 0;
+
+            document.querySelectorAll('#serviceItemsTableBody tr').forEach(tr => {
+                const detail = tr.querySelector('.item-detail').value.trim();
+                const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+                const prodId = tr.dataset.productId || '';
+
+                if (detail !== '' || price > 0) {
+                    const lineTotal = qty * price;
+                    subtotal += lineTotal;
+                    items.push({ productId: prodId, detail, brand: '', model: '', color: '', unit: 'Servicio', qty, price, total: lineTotal });
+                }
+            });
+
+            if (items.length === 0) {
+                if (!silencioso) mostrarToast('Agrega al menos un servicio o detalle antes de guardar', 'error');
+                return false;
+            }
+
+            const discount = parseFloat(document.getElementById('serviceDiscountInput').value) || 0;
+            const grandTotal = Math.max(0, subtotal - discount);
+
+            const record = {
+                id: 'quote_srv_' + Date.now(),
+                quoteType: 'SERVICIOS',
+                number: quoteNum,
+                date: quoteDate,
+                validity: quoteValidity,
+                savedAt: new Date().toLocaleString('es-BO'),
+                clientName: clientName || 'Cliente General',
+                clientNit: clientNit || 'S/N',
+                clientPhone,
+                notes: quoteNotes,
+                items,
+                subtotal,
+                discount,
+                total: grandTotal,
+                status: 'SERVICIOS'
+            };
+
+            const existingIdx = serviceQuotesHistory.findIndex(q => q.number === quoteNum);
+            if (existingIdx !== -1) {
+                record.id = serviceQuotesHistory[existingIdx].id;
+                serviceQuotesHistory[existingIdx] = record;
+            } else {
+                serviceQuotesHistory.unshift(record);
+            }
+
+            guardarHistorialCotizacionesServicios();
+            renderizarHistorialCotizacionesServicios();
+
+            if (!silencioso) {
+                mostrarToast(`Cotización de Servicios ${quoteNum} guardada en el historial`, 'success');
+            }
+            return true;
+        }
+
+        function cargarHistorialCotizacionesServicios() {
+            try {
+                const saved = localStorage.getItem(SERVICE_QUOTES_STORAGE_KEY);
+                if (saved) serviceQuotesHistory = JSON.parse(saved) || [];
+            } catch (e) {
+                serviceQuotesHistory = [];
+            }
+            actualizarBadgeCotizacionesServicios();
+        }
+
+        function guardarHistorialCotizacionesServicios() {
+            localStorage.setItem(SERVICE_QUOTES_STORAGE_KEY, JSON.stringify(serviceQuotesHistory));
+            actualizarBadgeCotizacionesServicios();
+        }
+
+        function actualizarBadgeCotizacionesServicios() {
+            const badge = document.getElementById('serviceQuotesHistoryTotalBadge');
+            if (badge) badge.textContent = serviceQuotesHistory.length;
+        }
+
+        function toggleHistorialCotizacionesServicios() {
+            const panel = document.getElementById('serviceQuotesHistoryPanel');
+            const label = document.getElementById('toggleServiceQuotesHistoryLabel');
+            serviceQuotesHistoryVisible = !serviceQuotesHistoryVisible;
+            panel.classList.toggle('hidden', !serviceQuotesHistoryVisible);
+            label.textContent = serviceQuotesHistoryVisible ? 'Ocultar' : 'Mostrar';
+        }
+
+        function renderizarHistorialCotizacionesServicios() {
+            const tbody = document.getElementById('serviceQuotesHistoryTableBody');
+            if (!tbody) return;
+
+            const query = (document.getElementById('serviceQuoteHistorySearch')?.value || '').toLowerCase().trim();
+            const filtered = serviceQuotesHistory.filter(q => {
+                if (!query) return true;
+                const itemsTxt = (q.items || []).map(i => i.detail).join(' ');
+                return `${q.number} ${q.date} ${q.clientName} ${q.clientNit} ${itemsTxt}`.toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">Aún no hay cotizaciones de servicios guardadas en el historial.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(q => {
+                const summary = (q.items || []).map(i => `${i.qty}x ${i.detail}`).join(', ');
+                return `
+                    <tr class="hover:bg-indigo-50/40 transition">
+                        <td class="py-2.5 px-3 font-extrabold text-indigo-700">${escapeHtml(q.number)}</td>
+                        <td class="py-2.5 px-3 text-slate-600 text-xs">
+                            <span class="font-semibold block">${escapeHtml(q.date)}</span>
+                            <span class="text-[10px] text-slate-400">Validez: ${escapeHtml(q.validity || '15 días')}</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="font-semibold text-slate-800 block">${escapeHtml(q.clientName)}</span>
+                            <span class="text-[11px] text-slate-500">NIT/CI: ${escapeHtml(q.clientNit)}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-xs truncate" title="${escapeHtml(summary)}">${escapeHtml(summary)}</td>
+                        <td class="py-2.5 px-3 text-right font-extrabold text-slate-900">${formatearMoneda(q.total, true)}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" onclick="verDocumentoPDFHistorial('serviceQuote', '${q.id}')" title="Ver / Descargar en PDF Media Carta Vertical sin volver a imprimir" class="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+                                <button type="button" onclick="cargarCotizacionServicioGuardada('${q.id}')" title="Editar en formulario" class="p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="eliminarCotizacionServicioGuardada('${q.id}')" title="Eliminar del historial" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function cargarCotizacionServicioGuardada(quoteId) {
+            const q = serviceQuotesHistory.find(item => item.id === quoteId);
+            if (!q) return;
+
+            cambiarPestana('serviceQuote');
+            document.getElementById('serviceQuoteNumber').value = q.number;
+            document.getElementById('serviceQuoteDate').value = q.date;
+            document.getElementById('serviceQuoteValidity').value = q.validity || '15 días';
+            document.getElementById('serviceClientName').value = q.clientName;
+            document.getElementById('serviceClientNit').value = q.clientNit;
+            document.getElementById('serviceClientPhone').value = q.clientPhone || '';
+            document.getElementById('serviceQuoteNotes').value = q.notes || '';
+            document.getElementById('serviceDiscountInput').value = q.discount || 0;
+
+            const srvTbody = document.getElementById('serviceItemsTableBody');
+            srvTbody.innerHTML = '';
+            (q.items || []).forEach(it => {
+                const tr = agregarFilaServicio();
+                if (it.productId) tr.dataset.productId = it.productId;
+                tr.querySelector('.item-detail').value = it.detail || '';
+                tr.querySelector('.item-qty').value = it.qty;
+                tr.querySelector('.item-price').value = (parseFloat(it.price) || 0).toFixed(2);
+                calcularFilaServicio(tr.querySelector('.item-qty'));
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            mostrarToast(`Cotización de Servicios ${q.number} cargada en el formulario`, 'info');
+        }
+
+        function eliminarCotizacionServicioGuardada(quoteId) {
+            pedirConfirmacion(
+                'Eliminar Cotización de Servicios',
+                '¿Deseas eliminar este registro del historial de cotizaciones de servicios?',
+                () => {
+                    serviceQuotesHistory = serviceQuotesHistory.filter(q => q.id !== quoteId);
+                    guardarHistorialCotizacionesServicios();
+                    renderizarHistorialCotizacionesServicios();
+                    mostrarToast('Registro eliminado', 'info');
+                }
+            );
+        }
+
+        function exportarCotizacionesServiciosCSV() {
+            const headers = ['Nro Cotizacion', 'Fecha', 'Validez', 'Cliente', 'NIT/CI', 'Celular', 'Subtotal', 'Descuento', 'Total', 'Servicios Cotizados'];
+            const rows = serviceQuotesHistory.map(q => [
+                `"${q.number}"`,
+                `"${q.date}"`,
+                `"${q.validity || '15 días'}"`,
+                `"${(q.clientName || '').replace(/"/g, '""')}"`,
+                `"${q.clientNit || ''}"`,
+                `"${q.clientPhone || ''}"`,
+                q.subtotal,
+                q.discount,
+                q.total,
+                `"${(q.items || []).map(i => `${i.qty}x ${i.detail}`).join(' | ').replace(/"/g, '""')}"`
+            ]);
+            descargarBlob('\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n'), `cotizaciones_servicios_msconfig_${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+            mostrarToast('Historial de Cotizaciones de Servicios CSV descargado', 'success');
+        }
+
+        function nuevaCotizacionServicios() {
+            businessConfig.nextSeq += 1;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            actualizarNumeroCotizacionUI();
+
+            document.getElementById('serviceClientName').value = '';
+            document.getElementById('serviceClientNit').value = '';
+            document.getElementById('serviceClientPhone').value = '';
+            document.getElementById('serviceDiscountInput').value = '0';
+            establecerFechaHoy();
+
+            const tbody = document.getElementById('serviceItemsTableBody');
+            tbody.innerHTML = '';
+            agregarFilaServicio();
+            agregarFilaServicio();
+            calcularTotalesServicios();
+            mostrarToast(`Cotización de Servicios ${document.getElementById('serviceQuoteNumber').value} lista`, 'success');
+        }
+
+        function imprimirCotizacionServicios() {
+            aplicarFormatoImpresionMediaCarta('vertical');
+            guardarCotizacionServiciosEnHistorial(true);
+            const clientName = document.getElementById('serviceClientName').value.trim();
+            const originalTitle = document.title;
+            const quoteNum = document.getElementById('serviceQuoteNumber').value || 'Cotizacion_Servicios';
+            document.title = `${quoteNum}_Servicios_${clientName || 'Cliente'}`;
+
+            window.print();
+            document.title = originalTitle;
+            aplicarFormatoImpresionMediaCarta('horizontal');
+
+            businessConfig.nextSeq += 1;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(businessConfig));
+            setTimeout(() => {
+                actualizarNumeroCotizacionUI();
+                mostrarToast(`Cotización ${quoteNum} respaldada. Siguiente: ${document.getElementById('serviceQuoteNumber').value}`, 'success');
+            }, 400);
         }
 
         function escapeHtml(text) {
