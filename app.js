@@ -29,7 +29,6 @@
         let usersDB = [];
         let loginSlideIndex = 0;
         let loginLockoutInterval = null;
-        let resetTargetUsername = '';
 
         let loginSlides = [
             {
@@ -206,6 +205,7 @@
             renderizarHistorialCotizacionesServicios();
             renderizarHistorialVentas();
             renderizarUsuariosDB();
+            renderizarGestorSlidesAdmin();
             inicializarConexionFirebaseNube();
 
             agregarFila('quote');
@@ -246,7 +246,7 @@
         });
 
         // =========================================================
-        // BASE DE DATOS DE USUARIOS Y AUTENTICACIÓN LOCAL
+        // BASE DE DATOS DE USUARIOS Y AUTENTICACIÓN PRIVADA
         // =========================================================
         function cargarUsuariosDB() {
             try {
@@ -296,12 +296,42 @@
                         <td class="py-2.5 px-3 text-center">
                             ${isAdmin
                                 ? '<span class="text-[11px] text-slate-400 font-medium">Protegido</span>'
-                                : `<button type="button" onclick="eliminarUsuarioDB('${u.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>`
+                                : `<div class="inline-flex items-center gap-3">
+                                       <button type="button" onclick="abrirModalCambioClaveOperador('${u.id}')" class="text-xs font-semibold text-blue-600 hover:underline">Cambiar Clave</button>
+                                       <button type="button" onclick="eliminarUsuarioDB('${u.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>
+                                   </div>`
                             }
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function abrirModalCambioClaveOperador(userId) {
+            const user = usersDB.find(u => u.id === userId);
+            if (!user || user.username.toLowerCase() === 'admin') return;
+            document.getElementById('changePassUserId').value = user.id;
+            document.getElementById('changePassUsernameLabel').textContent = `Operador: ${user.fullName} (${user.username})`;
+            document.getElementById('changePassNewInput').value = '';
+            document.getElementById('changeUserPassModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('changePassNewInput').focus(), 50);
+        }
+
+        function cerrarModalCambioClaveOperador() {
+            document.getElementById('changeUserPassModal').classList.add('hidden');
+        }
+
+        function confirmarCambioClaveOperador(event) {
+            event.preventDefault();
+            const userId = document.getElementById('changePassUserId').value;
+            const newPass = document.getElementById('changePassNewInput').value;
+            const idx = usersDB.findIndex(u => u.id === userId);
+            if (idx !== -1 && newPass.length >= 6) {
+                usersDB[idx].password = newPass;
+                guardarUsuariosDB();
+                cerrarModalCambioClaveOperador();
+                mostrarToast(`Contraseña actualizada para ${usersDB[idx].username}`, 'success');
+            }
         }
 
         function eliminarUsuarioDB(id) {
@@ -366,9 +396,58 @@
             renderizarSlideLogin();
         }
 
-        function cambiarImagenSlideLogin(event) {
+        function renderizarGestorSlidesAdmin() {
+            const container = document.getElementById('adminSlidesManagerGrid');
+            if (!container) return;
+
+            container.innerHTML = loginSlides.map((slide, idx) => `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-32 bg-slate-900 overflow-hidden">
+                            <img src="${slide.image}" alt="Slide ${idx + 1}" class="w-full h-full object-cover opacity-80">
+                            <span class="absolute top-2 left-2 bg-slate-950/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Slide #${idx + 1}</span>
+                        </div>
+                        <div class="p-3.5 space-y-2">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Etiqueta</label>
+                                <input type="text" value="${escapeHtml(slide.tag)}" onchange="actualizarTextoSlideAdmin(${idx}, 'tag', this.value)" class="w-full px-2.5 py-1 text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Título</label>
+                                <input type="text" value="${escapeHtml(slide.heading)}" onchange="actualizarTextoSlideAdmin(${idx}, 'heading', this.value)" class="w-full px-2.5 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Descripción</label>
+                                <textarea rows="2" onchange="actualizarTextoSlideAdmin(${idx}, 'desc', this.value)" class="w-full px-2.5 py-1 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500">${escapeHtml(slide.desc)}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-3.5 pb-3.5">
+                        <label class="cursor-pointer w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-blue-600 text-white py-2 rounded-xl text-xs font-bold transition">
+                            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                            <span>Cambiar Imagen Slide #${idx + 1}</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="cambiarImagenSlideAdmin(event, ${idx})">
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function actualizarTextoSlideAdmin(idx, field, value) {
+            if (!loginSlides[idx]) return;
+            loginSlides[idx][field] = value.trim();
+            try {
+                localStorage.setItem(SLIDES_STORAGE_KEY, JSON.stringify(loginSlides));
+            } catch (e) {}
+            renderizarSlideLogin();
+            mostrarToast(`Texto del Slide #${idx + 1} actualizado`, 'success');
+        }
+
+        function cambiarImagenSlideAdmin(event, idx) {
             const file = event.target.files && event.target.files[0];
-            if (!file) return;
+            if (!file || !loginSlides[idx]) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -379,31 +458,17 @@
                     canvas.width = Math.round(img.width * scale);
                     canvas.height = Math.round(img.height * scale);
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    loginSlides[loginSlideIndex].image = canvas.toDataURL('image/jpeg', 0.82);
+                    loginSlides[idx].image = canvas.toDataURL('image/jpeg', 0.82);
                     try {
                         localStorage.setItem(SLIDES_STORAGE_KEY, JSON.stringify(loginSlides));
                     } catch (err) {}
                     renderizarSlideLogin();
-                    mostrarToast('Imagen del slide actualizada', 'success');
+                    renderizarGestorSlidesAdmin();
+                    mostrarToast(`Imagen del Slide #${idx + 1} actualizada`, 'success');
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-        }
-
-        function cambiarVistaAuth(vista) {
-            const views = {
-                login: document.getElementById('authLoginView'),
-                signup: document.getElementById('authSignupView'),
-                reset: document.getElementById('authResetView'),
-                newpass: document.getElementById('authNewPassView')
-            };
-            Object.keys(views).forEach(k => {
-                if (views[k]) views[k].classList.toggle('hidden', k !== vista);
-            });
-            const errBox = document.getElementById('loginErrorMsg');
-            if (errBox) errBox.classList.add('hidden');
-            lucide.createIcons();
         }
 
         function toggleVisibilidadClave(inputId) {
@@ -524,51 +589,17 @@
             });
             guardarUsuariosDB();
             renderizarUsuariosDB();
-            mostrarToast(`Usuario "${username}" guardado en la base de datos`, 'success');
-            cambiarVistaAuth('login');
-            document.getElementById('loginUsername').value = username;
-        }
-
-        function procesarResetDB(event) {
-            event.preventDefault();
-            const username = document.getElementById('resetUsername').value.trim();
-            const found = usersDB.find(u => u.username.toLowerCase() === username.toLowerCase());
-
-            if (!found) {
-                mostrarToast('Usuario no encontrado en la base de datos', 'error');
-                return;
-            }
-            if (found.username.toLowerCase() === 'admin') {
-                mostrarToast('La clave del Superadministrador admin está protegida.', 'info');
-                return;
-            }
-
-            resetTargetUsername = found.username;
-            document.getElementById('newPassTargetText').textContent = `Define una nueva contraseña para: ${found.username}`;
-            cambiarVistaAuth('newpass');
-        }
-
-        function procesarNuevaClaveDB(event) {
-            event.preventDefault();
-            const p1 = document.getElementById('newPass1').value;
-            const p2 = document.getElementById('newPass2').value;
-            if (p1 !== p2) {
-                mostrarToast('Las contraseñas no coinciden', 'error');
-                return;
-            }
-            const idx = usersDB.findIndex(u => u.username === resetTargetUsername);
-            if (idx !== -1) {
-                usersDB[idx].password = p1;
-                guardarUsuariosDB();
-                mostrarToast('Contraseña actualizada en la base de datos', 'success');
-                cambiarVistaAuth('login');
-            }
+            document.getElementById('signupFullName').value = '';
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('signupPassword').value = '';
+            mostrarToast(`Operador "${username}" registrado en la base de datos`, 'success');
         }
 
         function cerrarSesionDB() {
             localStorage.removeItem(SESSION_STORAGE_KEY);
             document.getElementById('loginPortalOverlay').classList.remove('hidden');
-            cambiarVistaAuth('login');
+            const errBox = document.getElementById('loginErrorMsg');
+            if (errBox) errBox.classList.add('hidden');
             renderizarSlideLogin();
             verificarBloqueoSeguridadLogin();
             mostrarToast('Sesión bloqueada correctamente', 'info');
@@ -654,6 +685,7 @@
             } else if (tab === 'business') {
                 cargarFormularioNegocio();
                 renderizarUsuariosDB();
+                renderizarGestorSlidesAdmin();
             } else if (tab === 'cloud') {
                 cargarFormularioFirebaseUI();
             }
