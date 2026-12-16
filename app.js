@@ -352,10 +352,14 @@
                 }
             } catch (e) {}
 
+            // Eliminar cualquier sesión persistente antigua en localStorage
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+
             renderizarSlideLogin();
             verificarBloqueoSeguridadLogin();
 
-            const activeUser = localStorage.getItem(SESSION_STORAGE_KEY);
+            // Usar sessionStorage para que la sesión expire automáticamente al cerrar la pestaña, ventana o navegador
+            const activeUser = sessionStorage.getItem(SESSION_STORAGE_KEY);
             const overlay = document.getElementById('loginPortalOverlay');
             const headerUser = document.getElementById('headerSessionUser');
 
@@ -363,7 +367,7 @@
                 if (overlay) overlay.classList.add('hidden');
                 if (headerUser) headerUser.textContent = `Salir (${activeUser})`;
             } else {
-                localStorage.removeItem(SESSION_STORAGE_KEY);
+                sessionStorage.removeItem(SESSION_STORAGE_KEY);
                 if (overlay) overlay.classList.remove('hidden');
             }
         }
@@ -541,7 +545,8 @@
 
             if (matchedUser) {
                 guardarSeguridadLogin({ attempts: 0, lockedUntil: 0 });
-                localStorage.setItem(SESSION_STORAGE_KEY, matchedUser.username);
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+                sessionStorage.setItem(SESSION_STORAGE_KEY, matchedUser.username);
                 if (errBox) errBox.classList.add('hidden');
                 document.getElementById('loginPortalOverlay').classList.add('hidden');
                 const headerUser = document.getElementById('headerSessionUser');
@@ -597,6 +602,7 @@
 
         function cerrarSesionDB() {
             localStorage.removeItem(SESSION_STORAGE_KEY);
+            sessionStorage.removeItem(SESSION_STORAGE_KEY);
             document.getElementById('loginPortalOverlay').classList.remove('hidden');
             const errBox = document.getElementById('loginErrorMsg');
             if (errBox) errBox.classList.add('hidden');

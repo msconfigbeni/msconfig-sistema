@@ -1,13 +1,13 @@
 {
   "system": "MSCONFIG Local Web System",
-  "exportedAt": "2026-12-15T23:51:34.518Z",
+  "exportedAt": "2026-12-16T14:20:37.505Z",
   "usersDB": [
     {
+      "role": "SUPERADMIN",
+      "password": "Miequipo09",
       "username": "admin",
       "fullName": "Superadministrador MSCONFIG",
-      "role": "SUPERADMIN",
-      "id": "usr_superadmin",
-      "password": "Miequipo09"
+      "id": "usr_superadmin"
     }
   ],
   "businessConfig": {
@@ -28,128 +28,128 @@
   },
   "productsDB": [
     {
-      "deliveryStatus": "",
-      "model": "-",
-      "id": "prod_1797361323250",
       "detail": "Discos CD-R en blanco",
-      "stock": 0,
-      "price": 189,
-      "unit": "Paquete",
-      "color": "-",
-      "brand": "Maza",
-      "availability": "En Stock"
-    },
-    {
-      "stock": 0,
-      "price": 200,
-      "color": "-",
-      "brand": "Maza",
       "availability": "En Stock",
-      "detail": "Discos DVD-R en blanco",
-      "id": "prod_1797361306793",
+      "unit": "Paquete",
+      "stock": 0,
       "model": "-",
-      "unit": "Paquete",
-      "deliveryStatus": ""
+      "deliveryStatus": "",
+      "id": "prod_1797361323250",
+      "brand": "Maza",
+      "color": "-",
+      "price": 189
     },
     {
-      "id": "prod_1797361234154",
+      "stock": 0,
+      "model": "-",
+      "brand": "Maza",
+      "unit": "Paquete",
+      "color": "-",
+      "price": 200,
+      "deliveryStatus": "",
+      "id": "prod_1797361306793",
       "availability": "En Stock",
-      "model": "CAT 5",
+      "detail": "Discos DVD-R en blanco"
+    },
+    {
       "deliveryStatus": "",
       "detail": "Bolsa de 100 conectores RJ45 cat 5",
-      "stock": 0,
-      "price": 82,
       "unit": "Paquete",
-      "color": "Transparente",
-      "brand": "Surlink"
-    },
-    {
-      "unit": "Pza.",
-      "detail": "Drump para impresora",
-      "model": "Laserjet Pro M203DW",
-      "id": "prod_1797361187883",
-      "deliveryStatus": "",
-      "color": "NEGRO",
-      "brand": "HP",
+      "id": "prod_1797361234154",
       "stock": 0,
-      "price": 326,
-      "availability": "En Stock"
+      "availability": "En Stock",
+      "model": "CAT 5",
+      "brand": "Surlink",
+      "color": "Transparente",
+      "price": 82
     },
     {
-      "id": "prod_1797355065825",
-      "availability": "En Stock",
-      "color": "-",
-      "brand": "Kaspersky",
       "deliveryStatus": "",
-      "unit": "Servicio",
-      "stock": 32,
+      "id": "prod_1797361187883",
+      "unit": "Pza.",
+      "stock": 0,
+      "detail": "Drump para impresora",
+      "brand": "HP",
+      "availability": "En Stock",
+      "model": "Laserjet Pro M203DW",
+      "price": 326,
+      "color": "NEGRO"
+    },
+    {
+      "deliveryStatus": "",
+      "id": "prod_1797355065825",
+      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
+      "availability": "En Stock",
       "price": 792.81,
+      "color": "-",
+      "unit": "Servicio",
+      "brand": "Kaspersky",
       "model": "Next EDR",
-      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
+      "stock": 32
     }
   ],
   "quotesHistory": [
     {
-      "clientPhone": "-",
-      "date": "2026-12-15",
-      "number": "COT-0001",
-      "deliveryTime": "3 días",
-      "status": "EMITIDA",
-      "total": 1123,
-      "clientNit": "144796029",
       "notes": "Precios expresados en moneda local. Productos con disponibilidad \"A Pedido\" sujetos a confirmación de entrega. Gracias por su preferencia.",
-      "id": "quote_1797355085999",
-      "validity": "15 días",
-      "discount": 0,
       "subtotal": 1123,
       "savedAt": "15/12/2026, 3:09:39 p. m.",
       "items": [
         {
-          "unit": "Pza.",
-          "color": "NEGRO",
-          "brand": "HP",
-          "total": 652,
           "productId": "prod_1797361187883",
-          "price": 326,
+          "unit": "Pza.",
           "model": "Laserjet Pro M203DW",
-          "qty": 2,
-          "detail": "Drump para impresora"
+          "detail": "Drump para impresora",
+          "brand": "HP",
+          "color": "NEGRO",
+          "total": 652,
+          "price": 326,
+          "qty": 2
         },
         {
-          "brand": "Surlink",
-          "color": "Transparente",
-          "unit": "Paquete",
           "total": 82,
+          "color": "Transparente",
           "price": 82,
-          "productId": "prod_1797361234154",
-          "detail": "Bolsa de 100 conectores RJ45 cat 5",
           "model": "CAT 5",
-          "qty": 1
-        },
-        {
-          "total": 200,
-          "color": "-",
-          "brand": "Maza",
-          "unit": "Paquete",
-          "price": 200,
-          "detail": "Discos DVD-R en blanco",
+          "brand": "Surlink",
           "qty": 1,
-          "productId": "prod_1797361306793",
-          "model": "-"
+          "productId": "prod_1797361234154",
+          "unit": "Paquete",
+          "detail": "Bolsa de 100 conectores RJ45 cat 5"
         },
         {
+          "color": "-",
+          "total": 200,
+          "price": 200,
+          "model": "-",
+          "detail": "Discos DVD-R en blanco",
+          "brand": "Maza",
+          "qty": 1,
+          "unit": "Paquete",
+          "productId": "prod_1797361306793"
+        },
+        {
+          "price": 189,
+          "total": 189,
+          "color": "-",
           "productId": "prod_1797361323250",
+          "detail": "Discos CD-R en blanco",
+          "brand": "Maza",
           "model": "-",
           "qty": 1,
-          "price": 189,
-          "detail": "Discos CD-R en blanco",
-          "unit": "Paquete",
-          "total": 189,
-          "brand": "Maza",
-          "color": "-"
+          "unit": "Paquete"
         }
       ],
-      "clientName": "Vias Bolivia"
+      "validity": "15 días",
+      "discount": 0,
+      "number": "COT-0001",
+      "clientNit": "144796029",
+      "id": "quote_1797355085999",
+      "clientPhone": "-",
+      "clientName": "Vias Bolivia",
+      "deliveryTime": "3 días",
+      "total": 1123,
+      "date": "2026-12-15",
+      "status": "EMITIDA"
     }
   ],
   "serviceQuotesHistory": [],
@@ -157,185 +157,185 @@
     {
       "items": [
         {
-          "productId": "prod_1797361187883",
-          "price": 326,
-          "brand": "HP",
-          "color": "NEGRO",
-          "detail": "Drump para impresora",
           "total": 652,
-          "unit": "Pza.",
+          "color": "NEGRO",
+          "price": 326,
           "model": "Laserjet Pro M203DW",
-          "qty": 2
-        },
-        {
-          "unit": "Paquete",
-          "productId": "prod_1797361234154",
-          "detail": "Bolsa de 100 conectores RJ45 cat 5",
-          "model": "CAT 5",
-          "qty": 1,
-          "color": "Transparente",
-          "brand": "Surlink",
-          "total": 82,
-          "price": 82
-        },
-        {
-          "total": 200,
-          "qty": 1,
-          "color": "-",
-          "brand": "Maza",
-          "price": 200,
-          "unit": "Paquete",
-          "model": "-",
-          "productId": "prod_1797361306793",
-          "detail": "Discos DVD-R en blanco"
-        },
-        {
-          "price": 189,
-          "qty": 1,
-          "detail": "Discos CD-R en blanco",
-          "total": 189,
-          "brand": "Maza",
-          "color": "-",
-          "productId": "prod_1797361323250",
-          "model": "-",
-          "unit": "Paquete"
-        }
-      ],
-      "clientNit": "144796029",
-      "clientNote": "-",
-      "discount": 0,
-      "status": "ACTIVA",
-      "subtotal": 1123,
-      "paymentMethod": "QR / Transferencia",
-      "number": "NV-0001",
-      "clientName": "Vias Bolivia",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "date": "2026-12-15",
-      "id": "sale_1797361788630",
-      "createdAt": "15/12/2026, 3:09:48 p. m.",
-      "total": 1123
-    },
-    {
-      "clientNit": "144796029",
-      "clientName": "Vias Bolivia",
-      "paymentMethod": "Efectivo",
-      "id": "sale_1797361578478",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "date": "2026-12-15",
-      "total": 1123,
-      "items": [
-        {
           "brand": "HP",
-          "color": "NEGRO",
-          "total": 652,
-          "unit": "Pza.",
-          "detail": "Drump para impresora",
-          "price": 326,
           "qty": 2,
-          "model": "Laserjet Pro M203DW",
+          "detail": "Drump para impresora",
+          "unit": "Pza.",
           "productId": "prod_1797361187883"
         },
         {
-          "price": 82,
-          "productId": "prod_1797361234154",
+          "model": "CAT 5",
           "brand": "Surlink",
-          "color": "Transparente",
           "total": 82,
+          "color": "Transparente",
+          "price": 82,
           "unit": "Paquete",
           "detail": "Bolsa de 100 conectores RJ45 cat 5",
+          "productId": "prod_1797361234154",
+          "qty": 1
+        },
+        {
           "qty": 1,
+          "price": 200,
+          "color": "-",
+          "total": 200,
+          "brand": "Maza",
+          "detail": "Discos DVD-R en blanco",
+          "model": "-",
+          "productId": "prod_1797361306793",
+          "unit": "Paquete"
+        },
+        {
+          "model": "-",
+          "brand": "Maza",
+          "color": "-",
+          "unit": "Paquete",
+          "total": 189,
+          "price": 189,
+          "detail": "Discos CD-R en blanco",
+          "productId": "prod_1797361323250",
+          "qty": 1
+        }
+      ],
+      "createdAt": "15/12/2026, 3:09:48 p. m.",
+      "status": "ACTIVA",
+      "clientNit": "144796029",
+      "clientName": "Vias Bolivia",
+      "paymentMethod": "QR / Transferencia",
+      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
+      "number": "NV-0001",
+      "total": 1123,
+      "discount": 0,
+      "clientNote": "-",
+      "id": "sale_1797361788630",
+      "subtotal": 1123,
+      "date": "2026-12-15"
+    },
+    {
+      "clientNit": "144796029",
+      "createdAt": "15/12/2026, 3:06:18 p. m.",
+      "items": [
+        {
+          "detail": "Drump para impresora",
+          "unit": "Pza.",
+          "productId": "prod_1797361187883",
+          "model": "Laserjet Pro M203DW",
+          "brand": "HP",
+          "total": 652,
+          "color": "NEGRO",
+          "price": 326,
+          "qty": 2
+        },
+        {
+          "qty": 1,
+          "productId": "prod_1797361234154",
+          "detail": "Bolsa de 100 conectores RJ45 cat 5",
+          "unit": "Paquete",
+          "price": 82,
+          "color": "Transparente",
+          "total": 82,
+          "brand": "Surlink",
           "model": "CAT 5"
         },
         {
-          "detail": "Discos DVD-R en blanco",
-          "model": "-",
-          "qty": 1,
-          "price": 200,
-          "unit": "Paquete",
-          "productId": "prod_1797361306793",
           "total": 200,
           "color": "-",
-          "brand": "Maza"
+          "price": 200,
+          "detail": "Discos DVD-R en blanco",
+          "model": "-",
+          "brand": "Maza",
+          "productId": "prod_1797361306793",
+          "unit": "Paquete",
+          "qty": 1
         },
         {
-          "model": "-",
           "detail": "Discos CD-R en blanco",
           "unit": "Paquete",
-          "qty": 1,
-          "price": 189,
           "productId": "prod_1797361323250",
-          "color": "-",
+          "model": "-",
           "brand": "Maza",
-          "total": 189
+          "total": 189,
+          "color": "-",
+          "price": 189,
+          "qty": 1
         }
       ],
-      "clientNote": "-",
-      "createdAt": "15/12/2026, 3:06:18 p. m.",
-      "subtotal": 1123,
       "status": "ANULADA",
+      "clientName": "Vias Bolivia",
+      "date": "2026-12-15",
+      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
       "number": "NV-0001",
-      "discount": 0
+      "total": 1123,
+      "paymentMethod": "Efectivo",
+      "discount": 0,
+      "clientNote": "-",
+      "subtotal": 1123,
+      "id": "sale_1797361578478"
     },
     {
-      "clientNote": "",
-      "total": 1123,
-      "date": "2026-12-15",
-      "paymentMethod": "Efectivo",
-      "subtotal": 1123,
-      "createdAt": "15/12/2026, 3:03:14 p. m.",
-      "discount": 0,
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "clientName": "Cliente General",
       "number": "NV-0001",
+      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
+      "date": "2026-12-15",
+      "clientName": "Cliente General",
+      "paymentMethod": "Efectivo",
       "status": "ANULADA",
-      "clientNit": "S/N",
-      "id": "sale_1797361394176",
       "items": [
         {
-          "unit": "Pza.",
-          "model": "Laserjet Pro M203DW",
+          "price": 326,
+          "total": 652,
+          "color": "NEGRO",
           "productId": "prod_1797361187883",
           "brand": "HP",
-          "color": "NEGRO",
+          "model": "Laserjet Pro M203DW",
           "qty": 2,
-          "total": 652,
           "detail": "Drump para impresora",
-          "price": 326
+          "unit": "Pza."
         },
         {
           "brand": "Surlink",
-          "color": "Transparente",
-          "unit": "Paquete",
-          "productId": "prod_1797361234154",
-          "total": 82,
-          "price": 82,
+          "qty": 1,
           "model": "CAT 5",
-          "qty": 1,
-          "detail": "Bolsa de 100 conectores RJ45 cat 5"
+          "unit": "Paquete",
+          "price": 82,
+          "total": 82,
+          "color": "Transparente",
+          "detail": "Bolsa de 100 conectores RJ45 cat 5",
+          "productId": "prod_1797361234154"
         },
         {
-          "model": "-",
-          "qty": 1,
-          "unit": "Paquete",
           "productId": "prod_1797361306793",
-          "total": 200,
           "detail": "Discos DVD-R en blanco",
-          "brand": "Maza",
+          "price": 200,
           "color": "-",
-          "price": 200
+          "total": 200,
+          "qty": 1,
+          "brand": "Maza",
+          "model": "-",
+          "unit": "Paquete"
         },
         {
-          "model": "-",
           "detail": "Discos CD-R en blanco",
-          "qty": 1,
+          "price": 189,
           "productId": "prod_1797361323250",
-          "unit": "Paquete",
           "total": 189,
-          "brand": "Maza",
           "color": "-",
-          "price": 189
+          "qty": 1,
+          "brand": "Maza",
+          "unit": "Paquete",
+          "model": "-"
         }
-      ]
+      ],
+      "id": "sale_1797361394176",
+      "clientNote": "",
+      "subtotal": 1123,
+      "discount": 0,
+      "createdAt": "15/12/2026, 3:03:14 p. m.",
+      "clientNit": "S/N",
+      "total": 1123
     }
   ]
 }
