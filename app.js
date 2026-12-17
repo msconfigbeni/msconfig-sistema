@@ -2070,6 +2070,9 @@
                 if (updatedCount > 0) msg += ` Stock descontado en ${updatedCount} ítem(s).`;
                 if (deliveredCount > 0) msg += ` ${deliveredCount} pedido(s) marcados como ENTREGADO.`;
                 mostrarToast(msg, 'success');
+                if (!conImpresion) {
+                    mostrarAlertaExito('Venta registrada con éxito', msg);
+                }
             };
 
             if (exceededItems.length > 0) {
@@ -2475,6 +2478,7 @@
 
             if (!silencioso) {
                 mostrarToast(`Cotización ${quoteNum} guardada en el archivo histórico`, 'success');
+                mostrarAlertaExito('Guardado con éxito', `Cotización ${quoteNum} guardada en el archivo histórico.`);
             }
             return true;
         }
@@ -3184,9 +3188,22 @@
             return;
         }
 
-        // =========================================================
-        // MÓDULO DE COTIZACIÓN DE SERVICIOS (TABLA SIMPLIFICADA)
-        // =========================================================
+        function mostrarAlertaExito(titulo, mensaje = '') {
+            const modal = document.getElementById('successAlertModal');
+            const titleEl = document.getElementById('successAlertTitle');
+            const msgEl = document.getElementById('successAlertMessage');
+            if (!modal || !titleEl || !msgEl) return;
+            titleEl.textContent = titulo;
+            msgEl.textContent = mensaje;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function cerrarAlertaExito() {
+            const modal = document.getElementById('successAlertModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
         function filtrarBuscadorServicios() {
             const input = document.getElementById('serviceProductSearch');
             const dropdown = document.getElementById('serviceSearchDropdown');
@@ -3194,7 +3211,7 @@
 
             const matches = filtrarProductosPorQueryYEstado(input.value, 'ALL').slice(0, 15);
             if (matches.length === 0) {
-                dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 text-center">No hay ítems en la Base de Datos que coincidan. Puedes escribir el servicio directamente en la tabla.</div>`;
+                dropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 text-center">No hay ítems en la Base de Datos que coincidan con tu búsqueda.</div>`;
             } else {
                 dropdown.innerHTML = matches.map(p =>
                     renderizarTarjetaOpcionBD(p, `agregarProductoAServicios('${p.id}')`, 'blue')
@@ -3379,6 +3396,7 @@
 
             if (!silencioso) {
                 mostrarToast(`Cotización de Servicios ${quoteNum} guardada en el historial`, 'success');
+                mostrarAlertaExito('Guardado con éxito', `Cotización de Servicios ${quoteNum} guardada en el historial.`);
             }
             return true;
         }
