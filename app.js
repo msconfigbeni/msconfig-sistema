@@ -266,8 +266,10 @@
                 usersDB.unshift({ ...defaultUsersDB[0] });
             } else {
                 usersDB[adminIdx].username = 'admin';
-                usersDB[adminIdx].password = 'Miequipo09';
                 usersDB[adminIdx].role = 'SUPERADMIN';
+                if (!usersDB[adminIdx].password || String(usersDB[adminIdx].password).trim() === '') {
+                    usersDB[adminIdx].password = defaultUsersDB[0].password;
+                }
             }
             guardarUsuariosDB();
         }
@@ -294,13 +296,13 @@
                             </span>
                         </td>
                         <td class="py-2.5 px-3 text-center">
-                            ${isAdmin
-                                ? '<span class="text-[11px] text-slate-400 font-medium">Protegido</span>'
-                                : `<div class="inline-flex items-center gap-3">
-                                       <button type="button" onclick="abrirModalCambioClaveOperador('${u.id}')" class="text-xs font-semibold text-blue-600 hover:underline">Cambiar Clave</button>
-                                       <button type="button" onclick="eliminarUsuarioDB('${u.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>
-                                   </div>`
-                            }
+                            <div class="inline-flex items-center gap-3">
+                                <button type="button" onclick="abrirModalCambioClaveOperador('${u.id}')" class="text-xs font-semibold text-blue-600 hover:underline">Cambiar Clave</button>
+                                ${isAdmin
+                                    ? '<span class="text-[11px] text-slate-400 font-medium">Protegido</span>'
+                                    : `<button type="button" onclick="eliminarUsuarioDB('${u.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>`
+                                }
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -309,9 +311,9 @@
 
         function abrirModalCambioClaveOperador(userId) {
             const user = usersDB.find(u => u.id === userId);
-            if (!user || user.username.toLowerCase() === 'admin') return;
+            if (!user) return;
             document.getElementById('changePassUserId').value = user.id;
-            document.getElementById('changePassUsernameLabel').textContent = `Operador: ${user.fullName} (${user.username})`;
+            document.getElementById('changePassUsernameLabel').textContent = `${user.role === 'SUPERADMIN' ? 'Superadmin' : 'Operador'}: ${user.fullName || user.username} (${user.username})`;
             document.getElementById('changePassNewInput').value = '';
             document.getElementById('changeUserPassModal').classList.remove('hidden');
             setTimeout(() => document.getElementById('changePassNewInput').focus(), 50);
@@ -3178,21 +3180,8 @@
         }
 
         function mostrarToast(mensaje, tipo = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const colores = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-slate-800 text-white'
-            };
-            toast.className = `toast-enter ${colores[tipo]} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium max-w-sm`;
-            toast.textContent = mensaje;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3400);
+            // Notificaciones flotantes desactivadas a solicitud del usuario
+            return;
         }
 
         // =========================================================
