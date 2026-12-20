@@ -10,7 +10,7 @@
     "social1": "fb.com/msconfigbeni",
     "social2": "msconfigbeni",
     "quotePrefix": "COT-",
-    "quoteNext": 2,
+    "quoteNext": 1,
     "salePrefix": "NV-",
     "saleNext": 1
   },
@@ -112,22 +112,6 @@
     }
   ],
   "quotesHistory": [
-    {
-      "id": "quote_1797775018477",
-      "number": "COT-0001",
-      "date": "2026-12-18",
-      "savedAt": "20/12/2026, 9:56:58 a. m.",
-      "clientName": "juan chavez",
-      "clientNit": "123456",
-      "total": 0,
-      "status": "ACTIVA",
-      "items": [
-        {
-          "qty": 1,
-          "detail": "Ítem cotizado"
-        }
-      ]
-    },
     {
       "id": "quote_1",
       "number": "COT-0001",
