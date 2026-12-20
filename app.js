@@ -533,9 +533,68 @@ const seedData = {
             // Autoincrementar siempre el contador (aunque luego se anule la cotización)
             const newNext = nextNum + 1;
             if (nextNumEl) nextNumEl.value = String(newNext);
+            actualizarDisplaysNumeracion();
 
             renderizarDatosReales();
             mostrarMensaje(`Cotización ${formattedNum} guardada. Siguiente número: ${prefix}${String(newNext).padStart(4, '0')}.`);
+        }
+
+        function actualizarDisplaysNumeracion() {
+            const qPrefix = (document.getElementById('bizQuotePrefix')?.value || 'COT-').trim();
+            const qNext = parseInt(document.getElementById('bizQuoteNext')?.value, 10) || 1;
+            const qFormatted = `N° ${qPrefix}${String(qNext).padStart(4, '0')}`;
+
+            const qDisp = document.getElementById('quoteNumberDisplay');
+            if (qDisp) qDisp.textContent = qFormatted;
+            const sqDisp = document.getElementById('serviceQuoteNumberDisplay');
+            if (sqDisp) sqDisp.textContent = qFormatted;
+
+            const sPrefix = (document.getElementById('bizSalePrefix')?.value || 'NV-').trim();
+            const sNext = parseInt(document.getElementById('bizSaleNext')?.value, 10) || 1;
+            const sFormatted = `N° ${sPrefix}${String(sNext).padStart(4, '0')}`;
+
+            const sDisp = document.getElementById('saleNumberDisplay');
+            if (sDisp) sDisp.textContent = sFormatted;
+        }
+
+        function guardarNotaVentaDemo() {
+            const prefix = (document.getElementById('bizSalePrefix')?.value || 'NV-').trim();
+            const nextNumEl = document.getElementById('bizSaleNext');
+            const nextNum = parseInt(nextNumEl?.value, 10) || (seedData.salesHistory.length + 1);
+            const formattedNum = prefix + String(nextNum).padStart(4, '0');
+
+            const clientName = (document.getElementById('saleClientName')?.value || '').trim() || 'Cliente General';
+            const clientNit = (document.getElementById('saleClientNit')?.value || '').trim() || 'S/N';
+            const dateVal = document.getElementById('saleDate')?.value || new Date().toISOString().slice(0, 10);
+            const paymentMethod = document.getElementById('salePaymentMethod')?.value || 'Efectivo';
+
+            const validItems = (formItems.sale || []).filter(i => (i.detail || '').trim() !== '');
+            const subtotal = validItems.reduce((sum, i) => sum + ((Number(i.qty) || 0) * (Number(i.price) || 0)), 0);
+            const disc = parseFloat(document.getElementById('saleDiscountInput')?.value) || 0;
+            const total = Math.max(0, subtotal - disc);
+
+            seedData.salesHistory.unshift({
+                id: 'sale_' + Date.now(),
+                number: formattedNum,
+                date: dateVal,
+                createdAt: new Date().toLocaleString('es-BO'),
+                clientName,
+                clientNit,
+                paymentMethod,
+                discount: disc,
+                total,
+                status: 'ACTIVA',
+                items: validItems.length > 0 ? validItems.map(i => ({ qty: i.qty || 1, detail: i.detail })) : [{ qty: 1, detail: 'Venta realizada' }]
+            });
+
+            // Autoincrementar siempre el contador de Nota de Venta
+            const newNext = nextNum + 1;
+            if (nextNumEl) nextNumEl.value = String(newNext);
+            actualizarDisplaysNumeracion();
+
+            renderizarDatosReales();
+            renderizarCajaYReportes();
+            mostrarMensaje(`Nota de Venta ${formattedNum} confirmada. Siguiente número: ${prefix}${String(newNext).padStart(4, '0')}.`);
         }
 
         function anularCotizacionDemo(quoteId) {
@@ -696,64 +755,123 @@ const seedData = {
             const bizPhone = document.getElementById('bizPhone')?.value || '+591 77463893';
             const bizEmail = document.getElementById('bizEmail')?.value || 'msconfigbeni@gmail.com';
             const bizAddress = document.getElementById('bizAddress')?.value || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni';
+            const bizSocial1 = document.getElementById('bizSocial1')?.value || 'fb.com/msconfigbeni';
+            const bizSocial2 = document.getElementById('bizSocial2')?.value || 'msconfigbeni';
 
-            const itemsRows = (q.items || []).map((item, idx) => `
-                <tr class="border-b border-slate-200">
-                    <td class="py-2 px-3 text-center font-bold text-slate-600">${idx + 1}</td>
-                    <td class="py-2 px-3 text-slate-900 font-medium">${item.detail || '-'}</td>
-                    <td class="py-2 px-3 text-center font-bold text-slate-800">${item.qty || 1}</td>
-                </tr>
-            `).join('');
+            const itemsRows = (q.items || []).map((item, idx) => {
+                const qty = Number(item.qty) || 1;
+                const price = Number(item.price) || 0;
+                const sub = qty * price;
+                return `
+                    <tr class="border-b border-slate-200">
+                        <td class="py-2.5 px-2 text-center font-bold text-slate-700">${idx + 1}</td>
+                        <td class="py-2.5 px-2 font-semibold text-slate-900">${item.detail || '-'}</td>
+                        <td class="py-2.5 px-2 text-slate-700">${item.brand || '-'}</td>
+                        <td class="py-2.5 px-2 text-slate-700">${item.model || '-'}</td>
+                        <td class="py-2.5 px-2 text-slate-700">${item.color || '-'}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-700">${item.unit || 'Unidad'}</td>
+                        <td class="py-2.5 px-2 text-center font-bold text-slate-800">${qty}</td>
+                        <td class="py-2.5 px-2 text-right text-slate-800">${price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td class="py-2.5 px-2 text-right font-extrabold text-slate-900">${sub.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    </tr>
+                `;
+            }).join('');
 
             const isCancelled = q.status === 'ANULADA';
+            const subtotalVal = Number(q.subtotal ?? q.total) || 0;
+            const discountVal = Number(q.discount) || 0;
+            const totalVal = Number(q.total) || 0;
             const titleEl = document.getElementById('pdfModalTitle');
             if (titleEl) titleEl.textContent = `Vista Previa PDF — ${q.number}`;
 
             const area = document.getElementById('pdfPrintableArea');
             if (area) {
                 area.innerHTML = `
-                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4 pb-4 border-b-2 border-slate-900">
-                        <div>
-                            <h2 class="text-2xl font-extrabold text-slate-900">${bizName}</h2>
+                    <!-- Encabezado con Logo y Datos de Empresa -->
+                    <div class="flex items-start gap-4 pb-4">
+                        <div class="w-20 h-16 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden p-1.5">
+                            <img src="${window.location.protocol.startsWith('http') ? 'logopasistema.png' : MSCONFIG_FALLBACK_LOGO}" onerror="this.onerror=null; this.src=MSCONFIG_FALLBACK_LOGO;" alt="${bizName}" class="msconfig-logo-img w-full h-full object-contain">
+                        </div>
+                        <div class="space-y-0.5 text-[11px] text-slate-600 leading-snug">
+                            <h2 class="text-xl font-extrabold text-slate-900 leading-tight">${bizName}</h2>
                             <p class="text-xs font-semibold text-sky-600">${bizSlogan}</p>
-                            <p class="text-[11px] text-slate-600 mt-1"><strong>NIT:</strong> ${bizNit} • <strong>Tel:</strong> ${bizPhone}</p>
-                            <p class="text-[11px] text-slate-600">${bizEmail} • ${bizAddress}</p>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
-                            <span class="inline-block bg-blue-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">Cotización</span>
-                            <div class="text-lg font-extrabold text-slate-900 mt-1">${q.number}</div>
-                            <div class="text-xs text-slate-600">Fecha: <strong>${q.date}</strong></div>
-                            ${isCancelled ? `<div class="mt-1 text-[10px] font-extrabold text-rose-600 uppercase">DOCUMENTO ANULADO</div>` : ''}
+                            <p><strong>NIT:</strong> ${bizNit} &nbsp;&nbsp; ${bizEmail}</p>
+                            <p>Tel: ${bizPhone}</p>
+                            <p>Dir: ${bizAddress}</p>
+                            <p class="flex flex-wrap items-center gap-x-3 pt-0.5 font-semibold text-slate-700">
+                                <span><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-blue-600 text-white text-[9px] font-bold mr-1">f</span>${bizSocial1}</span>
+                                <span><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-rose-500 text-white text-[9px] font-bold mr-1">ig</span>${bizSocial2}</span>
+                            </p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div><span class="text-slate-500">Cliente / Razón Social:</span> <strong class="text-slate-900 block">${q.clientName}</strong></div>
-                        <div><span class="text-slate-500">NIT / CI:</span> <strong class="text-slate-900 block">${q.clientNit}</strong></div>
+                    <!-- Recuadro de Cotización -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs space-y-1">
+                        <span class="inline-block bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md">Cotización</span>
+                        <div class="text-lg font-extrabold text-slate-900">N° ${q.number}</div>
+                        <div class="text-[11px] text-slate-600 space-y-0.5 pt-0.5">
+                            <div>Fecha: <strong class="text-slate-800">${q.date}</strong></div>
+                            <div>Validez: <strong class="text-slate-800">${q.validity || '15 días'}</strong></div>
+                            <div>Tiempo de entrega: <strong class="text-slate-800">${q.deliveryTime || '3 días'}</strong></div>
+                        </div>
+                        ${isCancelled ? `<div class="mt-1 text-[10px] font-extrabold text-rose-600 uppercase">DOCUMENTO ANULADO</div>` : ''}
                     </div>
 
-                    <table class="w-full text-left border-collapse text-xs border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="border-t-2 border-slate-900 pt-3">
+                        <!-- Datos del Cliente en 3 columnas -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div><span class="text-slate-500 block text-[10px]">Cliente / Razón Social:</span><strong class="text-slate-900">${q.clientName}</strong></div>
+                            <div><span class="text-slate-500 block text-[10px]">NIT / CI:</span><strong class="text-slate-900">${q.clientNit || '-'}</strong></div>
+                            <div><span class="text-slate-500 block text-[10px]">Celular / Contacto:</span><strong class="text-slate-900">${q.clientPhone || '-'}</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla Completa de Productos -->
+                    <table class="w-full text-left border-collapse text-[11px] rounded-xl overflow-hidden border border-slate-200">
                         <thead>
-                            <tr class="bg-slate-900 text-white uppercase text-[10px] tracking-wider">
-                                <th class="py-2.5 px-3 text-center w-12">N°</th>
-                                <th class="py-2.5 px-3">Detalle / Producto</th>
-                                <th class="py-2.5 px-3 text-center w-20">Cant.</th>
+                            <tr class="bg-slate-900 text-white uppercase text-[9px] tracking-wider">
+                                <th class="py-2.5 px-2 text-center w-9">NRO.</th>
+                                <th class="py-2.5 px-2">NOMBRE / DETALLE DEL PRODUCTO</th>
+                                <th class="py-2.5 px-2">MARCA</th>
+                                <th class="py-2.5 px-2">MODELO</th>
+                                <th class="py-2.5 px-2">COLOR</th>
+                                <th class="py-2.5 px-2 text-center">UNIDAD</th>
+                                <th class="py-2.5 px-2 text-center w-12">CANT.</th>
+                                <th class="py-2.5 px-2 text-right w-16">P. UNIT.</th>
+                                <th class="py-2.5 px-2 text-right w-18">SUBTOTAL</th>
                             </tr>
                         </thead>
                         <tbody>${itemsRows}</tbody>
                     </table>
 
-                    <div class="flex justify-end pt-2">
-                        <div class="bg-slate-900 text-white rounded-xl px-5 py-3 text-right">
-                            <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Total Cotización</span>
-                            <span class="text-xl font-extrabold">${formatearBs(q.total)}</span>
+                    <!-- Observaciones y Condiciones -->
+                    <div class="space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Observaciones y Condiciones</div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-700 leading-relaxed">
+                            Precios expresados en moneda local. Productos con disponibilidad "A Pedido" sujetos a confirmación de entrega. Gracias por su preferencia.
                         </div>
                     </div>
-                    <p class="text-[10px] text-slate-400 text-center pt-4 border-t border-slate-100">Documento generado desde el sistema comercial de ${bizName} — ${q.savedAt || ''}</p>
+
+                    <!-- Resumen de Totales -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs">
+                        <div class="flex justify-between items-center text-slate-600">
+                            <span>Subtotal:</span>
+                            <strong class="text-slate-900">${formatearBs(subtotalVal)}</strong>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-600">
+                            <span>Descuento:</span>
+                            <strong class="text-slate-900">${formatearBs(discountVal)}</strong>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-300 text-sm">
+                            <span class="font-extrabold text-slate-900 uppercase">Total General:</span>
+                            <span class="font-extrabold text-blue-600 text-base">${formatearBs(totalVal)}</span>
+                        </div>
+                    </div>
                 `;
             }
             document.getElementById('pdfPreviewModal')?.classList.remove('hidden');
             if (typeof lucide !== 'undefined') lucide.createIcons();
+            aplicarFallbackLogoMSCONFIG();
         }
 
         function cerrarModalPdf() {
@@ -768,25 +886,23 @@ const seedData = {
                 mostrarMensaje('La librería PDF aún está cargando. Intenta nuevamente en un segundo.');
                 return;
             }
-            mostrarMensaje('Generando y descargando PDF completo...');
 
-            // Clonamos el área imprimible en un contenedor temporal sin scroll/flex para evitar recortes
-            const cloneWrap = document.createElement('div');
-            cloneWrap.style.position = 'fixed';
-            cloneWrap.style.left = '-9999px';
-            cloneWrap.style.top = '0';
-            cloneWrap.style.width = '760px';
-            cloneWrap.style.background = '#ffffff';
-            cloneWrap.style.padding = '24px';
-            cloneWrap.style.boxSizing = 'border-box';
+            // Expandir temporalmente el área visible sin clonar a position:fixed (evita PDF en blanco en html2canvas)
+            const prevMaxHeight = area.style.maxHeight;
+            const prevOverflow = area.style.overflow;
+            const hadMaxHClass = area.classList.contains('max-h-[75vh]');
+            const hadOverflowClass = area.classList.contains('overflow-y-auto');
 
-            const clonedContent = area.cloneNode(true);
-            clonedContent.style.maxHeight = 'none';
-            clonedContent.style.overflow = 'visible';
-            clonedContent.style.padding = '0';
-            clonedContent.classList.remove('max-h-[75vh]', 'overflow-y-auto');
-            cloneWrap.appendChild(clonedContent);
-            document.body.appendChild(cloneWrap);
+            area.classList.remove('max-h-[75vh]', 'overflow-y-auto');
+            area.style.maxHeight = 'none';
+            area.style.overflow = 'visible';
+
+            const restaurarEstilos = () => {
+                area.style.maxHeight = prevMaxHeight;
+                area.style.overflow = prevOverflow;
+                if (hadMaxHClass) area.classList.add('max-h-[75vh]');
+                if (hadOverflowClass) area.classList.add('overflow-y-auto');
+            };
 
             const opt = {
                 margin: [8, 8, 8, 8],
@@ -795,20 +911,22 @@ const seedData = {
                 html2canvas: {
                     scale: 2,
                     useCORS: true,
+                    backgroundColor: '#ffffff',
                     scrollY: 0,
-                    scrollX: 0,
-                    windowWidth: 800
+                    scrollX: 0
                 },
                 jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
             };
 
-            html2pdf().set(opt).from(cloneWrap).save().then(() => {
-                document.body.removeChild(cloneWrap);
-                mostrarMensaje(`PDF "${titleText}.pdf" descargado completo en tu equipo.`);
-            }).catch(() => {
-                if (cloneWrap.parentNode) document.body.removeChild(cloneWrap);
-                mostrarMensaje('No se pudo generar el PDF automáticamente.');
-            });
+            setTimeout(() => {
+                html2pdf().set(opt).from(area).save().then(() => {
+                    restaurarEstilos();
+                    mostrarMensaje(`PDF "${titleText}.pdf" descargado completo en tu equipo.`);
+                }).catch(() => {
+                    restaurarEstilos();
+                    mostrarMensaje('No se pudo generar el PDF automáticamente.');
+                });
+            }, 150);
         }
 
         function imprimirPdfActual() {
@@ -1119,7 +1237,24 @@ const seedData = {
         renderizarUsuariosDemo();
         renderizarDatosReales();
         renderizarCajaYReportes();
+        actualizarDisplaysNumeracion();
         poblarSelectorProductosVenta();
         renderizarTablaFormulario('quote');
-        renderizarTablaFormulario('serviceQuote');
-        renderizarTablaFormulario('sale');
+
+        const MSCONFIG_FALLBACK_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70"><rect width="220" height="70" rx="10" fill="#ffffff"/><text x="110" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#0f172a">MS<tspan fill="#0284c7">CONFIG</tspan></text><text x="110" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#64748b">Equipos y Servicios Tecnológicos</text></svg>');
+
+        function aplicarFallbackLogoMSCONFIG() {
+            document.querySelectorAll('.msconfig-logo-img').forEach(img => {
+                if (!window.location.protocol.startsWith('http')) {
+                    img.src = MSCONFIG_FALLBACK_LOGO;
+                } else {
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = MSCONFIG_FALLBACK_LOGO;
+                    };
+                }
+            });
+        }
+
+        aplicarFallbackLogoMSCONFIG();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
