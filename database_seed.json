@@ -1,527 +1,182 @@
 {
-  "system": "MSCONFIG Local Web System",
-  "exportedAt": "2026-12-17T04:37:13.731Z",
-  "usersDB": [
-    {
-      "role": "SUPERADMIN",
-      "fullName": "Superadministrador MSCONFIG",
-      "username": "admin",
-      "id": "usr_superadmin",
-      "password": "Miequipo09."
-    }
-  ],
   "businessConfig": {
     "name": "MSCONFIG",
     "nit": "7648278014",
-    "tagline": "Equipos y Servicios Tecnológicos",
+    "slogan": "Equipos y Servicios Tecnológicos",
     "phone": "+591 77463893",
     "email": "msconfigbeni@gmail.com",
+    "currency": "Bs.",
     "address": "Zona Sitraluz, Calle #3 S/N, Trinidad - Beni",
     "social1": "fb.com/msconfigbeni",
     "social2": "msconfigbeni",
-    "currency": "Bs.",
-    "logo": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22220%22%20viewBox%3D%220%200%20640%20220%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22msBlueGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230284c7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230369a1%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230c4a6e%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20width%3D%22640%22%20height%3D%22220%22%20rx%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20transform%3D%22translate(24%2C%2034)%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22152%22%20height%3D%22152%22%20rx%3D%2234%22%20fill%3D%22url(%23msBlueGrad)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2226%22%20y%3D%2242%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2258%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2258%22%20y%3D%2258%22%20width%3D%2216%22%20height%3D%2248%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2242%22%20y%3D%2290%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%2274%22%20width%3D%2224%22%20height%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2288%22%20y%3D%2258%22%20width%3D%2214%22%20height%3D%2216%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%22102%22%20y%3D%2242%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%2228%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%22116%22%20y%3D%2256%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%22102%22%20y%3D%2288%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2294%22%20width%3D%2212%22%20height%3D%2212%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22196%22%20y%3D%22122%22%20font-family%3D%22Inter%2C%20Segoe%20UI%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2284%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2.5%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctspan%20fill%3D%22%230f172a%22%3Ems%3C%2Ftspan%3E%3Ctspan%20fill%3D%22%23737373%22%20font-weight%3D%22400%22%3Econfig%3C%2Ftspan%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22160%22%20font-family%3D%22Inter%2C%20Segoe%20UI%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2225%22%20font-weight%3D%22400%22%20fill%3D%22%23737373%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Equipos%20y%20Servicios%20Tecnol%C3%B3gicos%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E",
-    "prefix": "COT-",
-    "nextSeq": 1,
+    "quotePrefix": "COT-",
+    "quoteNext": 1,
     "salePrefix": "NV-",
-    "saleNextSeq": 1
+    "saleNext": 1
   },
+  "usersDB": [
+    {
+      "id": "u_super",
+      "username": "superadmin",
+      "role": "superadmin",
+      "active": true
+    },
+    {
+      "id": "u_admin",
+      "username": "admin",
+      "role": "admin",
+      "active": true
+    }
+  ],
   "productsDB": [
     {
-      "model": "-",
-      "availability": "En Stock",
-      "brand": "-",
-      "stock": 4,
-      "unit": "Pza.",
-      "color": "Negro",
-      "id": "prod_1797482190502",
-      "deliveryStatus": "",
-      "price": 155,
-      "detail": "Tarjeta SD 64 GB"
-    },
-    {
-      "brand": "Sanci",
-      "unit": "Pza.",
-      "detail": "Camara giratoria 2mp",
-      "id": "prod_1797482108158",
-      "model": "SC-CA1038",
-      "availability": "En Stock",
-      "price": 125,
-      "deliveryStatus": "",
-      "color": "Blanca",
-      "stock": 4
-    },
-    {
-      "model": "5ta Generación",
-      "id": "prod_1797481899710",
-      "deliveryStatus": "",
-      "brand": "Amazon",
-      "detail": "Alexa 5ta Gen",
-      "availability": "En Stock",
-      "color": "Blanca",
-      "stock": 0,
-      "unit": "Unidad",
-      "price": 800
-    },
-    {
-      "id": "prod_1797481487583",
-      "color": "Plomo",
-      "stock": 1,
-      "price": 150,
-      "model": "DH-PFM344D-4CH-US",
-      "deliveryStatus": "",
-      "detail": "Fuente de poder 4ch",
-      "availability": "En Stock",
-      "unit": "Pza.",
-      "brand": "Dahua"
-    },
-    {
-      "model": "-",
-      "deliveryStatus": "",
-      "brand": "Generico",
-      "id": "prod_1797481286214",
-      "color": "Plomo",
-      "stock": 1,
-      "unit": "Pza.",
-      "price": 90,
-      "detail": "Hub USB 3.0",
-      "availability": "En Stock"
-    },
-    {
-      "brand": "Generico",
-      "model": "-",
-      "id": "prod_1797481104936",
-      "unit": "Pza.",
-      "availability": "En Stock",
-      "price": 2,
-      "deliveryStatus": "",
-      "detail": "Protector de Teclado Laptop",
-      "color": "Transparente",
-      "stock": 70
-    },
-    {
-      "color": "Negro",
-      "availability": "En Stock",
-      "id": "prod_1797481044895",
-      "stock": 2,
-      "detail": "Combo Teclado + Mouse",
-      "deliveryStatus": "",
-      "price": 155,
-      "unit": "Pza.",
-      "model": "WKM-85SP",
-      "brand": "Warmax"
-    },
-    {
-      "color": "Plomo",
-      "stock": 2,
-      "price": 200,
-      "id": "prod_1797480976615",
-      "model": "DH-TC31",
-      "detail": "Adaptador Tipo C - RJ45",
-      "unit": "Pza.",
-      "brand": "Dahua",
-      "availability": "En Stock",
-      "deliveryStatus": ""
-    },
-    {
-      "deliveryStatus": "",
-      "availability": "En Stock",
-      "model": "Exodia S",
-      "id": "prod_1797480912744",
-      "brand": "Kingston",
-      "color": "Negro",
-      "stock": 1,
-      "price": 130,
-      "unit": "Pza.",
-      "detail": "Flash Memory 64 GB"
-    },
-    {
-      "detail": "Estabilizador de Energia 1000VA",
-      "price": 225,
-      "unit": "Pza.",
-      "id": "prod_1797480865032",
-      "color": "Negro",
-      "deliveryStatus": "",
-      "stock": 2,
-      "brand": "Forza",
-      "availability": "En Stock",
-      "model": "FVR-1012"
-    },
-    {
-      "color": "Azul",
-      "stock": 2,
-      "id": "prod_1797480695911",
-      "deliveryStatus": "",
-      "price": 95,
-      "model": "HT-N568",
-      "detail": "Alicate de red RJ45",
-      "availability": "En Stock",
-      "unit": "Pza.",
-      "brand": "Surlink"
-    },
-    {
-      "brand": "Surlink",
-      "deliveryStatus": "",
-      "unit": "Pza.",
-      "model": "Generico",
-      "availability": "En Stock",
-      "price": 60,
-      "id": "prod_1797480602657",
-      "detail": "Tester de red",
-      "stock": 3,
-      "color": "Plomo"
-    },
-    {
-      "availability": "En Stock",
-      "price": 80,
-      "unit": "Pza.",
-      "deliveryStatus": "",
-      "stock": 1,
-      "color": "Negro",
-      "detail": "Mouse Cableado",
-      "brand": "Delux",
-      "id": "prod_1797480400952",
-      "model": "M351"
-    },
-    {
-      "detail": "Combo teclado + mouse cableado",
-      "unit": "Caja",
-      "price": 195,
-      "stock": 1,
-      "color": "Negro",
-      "availability": "En Stock",
-      "brand": "Delux",
-      "id": "prod_1797480369272",
-      "model": "KA198+M519",
-      "deliveryStatus": ""
-    },
-    {
-      "brand": "Delux",
-      "availability": "En Stock",
-      "unit": "Caja",
-      "model": "SK800+M139",
-      "id": "prod_1797480336991",
-      "price": 210,
-      "detail": "Combo teclado + mouse inalambrico",
-      "stock": 1,
-      "deliveryStatus": "",
-      "color": "Negro"
-    },
-    {
-      "model": "-",
-      "availability": "En Stock",
-      "brand": "Maza",
-      "detail": "Discos CD-R en blanco",
-      "deliveryStatus": "",
-      "stock": 0,
-      "color": "-",
-      "id": "prod_1797361323250",
-      "unit": "Paquete",
-      "price": 189
-    },
-    {
-      "price": 200,
-      "unit": "Paquete",
-      "availability": "En Stock",
-      "color": "-",
-      "stock": 0,
-      "id": "prod_1797361306793",
-      "detail": "Discos DVD-R en blanco",
-      "brand": "Maza",
-      "deliveryStatus": "",
-      "model": "-"
-    },
-    {
-      "model": "CAT 5",
-      "brand": "Surlink",
-      "detail": "Bolsa de 100 conectores RJ45 cat 5",
-      "unit": "Paquete",
-      "stock": 0,
-      "deliveryStatus": "",
-      "color": "Transparente",
-      "availability": "En Stock",
-      "id": "prod_1797361234154",
-      "price": 82
-    },
-    {
-      "stock": 0,
-      "color": "NEGRO",
-      "availability": "En Stock",
-      "price": 326,
-      "model": "Laserjet Pro M203DW",
-      "detail": "Drump para impresora",
-      "id": "prod_1797361187883",
-      "unit": "Pza.",
-      "brand": "HP",
-      "deliveryStatus": ""
-    },
-    {
+      "id": "prod_1",
       "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
-      "price": 792.81,
-      "unit": "Servicio",
-      "color": "-",
-      "stock": 5,
-      "id": "prod_1797355065825",
-      "availability": "En Stock",
       "brand": "Kaspersky",
-      "deliveryStatus": "",
-      "model": "Next EDR"
+      "model": "EDR Foundations",
+      "color": "Digital",
+      "unit": "Licencia",
+      "qty": 1,
+      "price": 220,
+      "stock": 10,
+      "availability": "En Stock",
+      "orderStatus": "N/A (En Stock)"
+    },
+    {
+      "id": "prod_2",
+      "detail": "Drump para impresora",
+      "brand": "Genérico",
+      "model": "CF219A / 19A",
+      "color": "Negro",
+      "unit": "Pza.",
+      "qty": 1,
+      "price": 320,
+      "stock": 4,
+      "availability": "En Stock",
+      "orderStatus": "N/A (En Stock)"
+    },
+    {
+      "id": "prod_3",
+      "detail": "Bolsa de 100 conectores RJ45 cat 5",
+      "brand": "AMP / Satra",
+      "model": "Cat 5e",
+      "color": "Transparente",
+      "unit": "Bolsa",
+      "qty": 1,
+      "price": 65,
+      "stock": 8,
+      "availability": "En Stock",
+      "orderStatus": "N/A (En Stock)"
+    },
+    {
+      "id": "prod_4",
+      "detail": "Discos DVD-R en blanco",
+      "brand": "Princo / Verbatim",
+      "model": "4.7GB",
+      "color": "Plateado",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 5,
+      "stock": 50,
+      "availability": "En Stock",
+      "orderStatus": "N/A (En Stock)"
+    },
+    {
+      "id": "prod_5",
+      "detail": "Discos CD-R en blanco",
+      "brand": "Princo / Verbatim",
+      "model": "700MB",
+      "color": "Plateado",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 4,
+      "stock": 50,
+      "availability": "En Stock",
+      "orderStatus": "N/A (En Stock)"
+    }
+  ],
+  "clientsDB": [
+    {
+      "id": "1",
+      "name": "Vias Bolivia",
+      "nit": "144796029",
+      "phone": "-",
+      "status": "Al día"
+    },
+    {
+      "id": "2",
+      "name": "Cliente General",
+      "nit": "S/N",
+      "phone": "-",
+      "status": "Al día"
     }
   ],
   "quotesHistory": [
     {
-      "discount": 0,
-      "id": "quote_1797355085999",
+      "id": "quote_1",
       "number": "COT-0001",
-      "date": "2026-12-17",
-      "clientPhone": "-",
-      "total": 560,
+      "date": "2026-12-15",
+      "savedAt": "15/12/2026, 2:50:10 p. m.",
+      "clientName": "Vias Bolivia",
+      "clientNit": "144796029",
+      "total": 1123,
       "items": [
         {
-          "total": 250,
-          "brand": "Sanci",
-          "model": "SC-CA1038",
-          "unit": "Pza.",
-          "price": 125,
-          "detail": "Camara giratoria 2mp",
-          "qty": 2,
-          "productId": "prod_1797482108158",
-          "color": "Blanca"
+          "qty": 1,
+          "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
         },
         {
-          "unit": "Pza.",
-          "price": 155,
-          "qty": 2,
-          "color": "Negro",
-          "brand": "-",
-          "detail": "Tarjeta SD 64 GB",
-          "total": 310,
-          "productId": "prod_1797482190502",
-          "model": "-"
+          "qty": 1,
+          "detail": "Drump para impresora"
         }
-      ],
-      "status": "EMITIDA",
-      "validity": "15 días",
-      "notes": "Precios expresados en moneda local. Productos con disponibilidad \"A Pedido\" sujetos a confirmación de entrega. Gracias por su preferencia.",
-      "deliveryTime": "3 días",
-      "subtotal": 560,
-      "clientName": "Dolly",
-      "savedAt": "17/12/2026, 12:36:42 a. m.",
-      "clientNit": "-"
+      ]
     }
   ],
   "serviceQuotesHistory": [],
   "salesHistory": [
     {
-      "subtotal": 800,
-      "id": "sale_1797481984292",
-      "clientNit": "-",
-      "number": "NV-0001",
-      "paymentMethod": "Efectivo",
-      "total": 800,
-      "items": [
-        {
-          "price": 800,
-          "color": "Blanca",
-          "unit": "Unidad",
-          "total": 800,
-          "detail": "Alexa 5ta Gen",
-          "brand": "Amazon",
-          "model": "5ta Generación",
-          "productId": "prod_1797481899710",
-          "qty": 1
-        }
-      ],
-      "clientNote": "-",
-      "status": "ACTIVA",
-      "createdAt": "17/12/2026, 12:33:04 a. m.",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "clientName": "Pedro Montero Saavedra",
-      "discount": 0,
-      "date": "2026-12-17"
-    },
-    {
-      "total": 1123,
-      "items": [
-        {
-          "model": "Laserjet Pro M203DW",
-          "qty": 2,
-          "brand": "HP",
-          "productId": "prod_1797361187883",
-          "total": 652,
-          "color": "NEGRO",
-          "unit": "Pza.",
-          "price": 326,
-          "detail": "Drump para impresora"
-        },
-        {
-          "brand": "Surlink",
-          "unit": "Paquete",
-          "total": 82,
-          "detail": "Bolsa de 100 conectores RJ45 cat 5",
-          "productId": "prod_1797361234154",
-          "model": "CAT 5",
-          "qty": 1,
-          "price": 82,
-          "color": "Transparente"
-        },
-        {
-          "color": "-",
-          "detail": "Discos DVD-R en blanco",
-          "price": 200,
-          "model": "-",
-          "productId": "prod_1797361306793",
-          "total": 200,
-          "qty": 1,
-          "unit": "Paquete",
-          "brand": "Maza"
-        },
-        {
-          "color": "-",
-          "qty": 1,
-          "detail": "Discos CD-R en blanco",
-          "price": 189,
-          "unit": "Paquete",
-          "productId": "prod_1797361323250",
-          "model": "-",
-          "brand": "Maza",
-          "total": 189
-        }
-      ],
-      "status": "ACTIVA",
       "id": "sale_1797361788630",
+      "number": "NV-0001",
+      "date": "2026-12-15",
       "createdAt": "15/12/2026, 3:09:48 p. m.",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "subtotal": 1123,
+      "clientName": "Vias Bolivia",
+      "clientNit": "144796029",
       "paymentMethod": "QR / Transferencia",
-      "clientNote": "-",
-      "clientNit": "144796029",
+      "total": 1123,
+      "status": "ACTIVA",
       "discount": 0,
-      "number": "NV-0001",
-      "clientName": "Vias Bolivia",
-      "date": "2026-12-15"
+      "items": [
+        {
+          "qty": 1,
+          "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
+        },
+        {
+          "qty": 1,
+          "detail": "Drump para impresora"
+        }
+      ]
     },
     {
-      "subtotal": 1123,
-      "status": "ANULADA",
-      "clientNit": "144796029",
       "id": "sale_1797361578478",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "clientName": "Vias Bolivia",
-      "createdAt": "15/12/2026, 3:06:18 p. m.",
-      "total": 1123,
-      "date": "2026-12-15",
       "number": "NV-0001",
-      "items": [
-        {
-          "detail": "Drump para impresora",
-          "unit": "Pza.",
-          "price": 326,
-          "qty": 2,
-          "color": "NEGRO",
-          "brand": "HP",
-          "productId": "prod_1797361187883",
-          "total": 652,
-          "model": "Laserjet Pro M203DW"
-        },
-        {
-          "color": "Transparente",
-          "detail": "Bolsa de 100 conectores RJ45 cat 5",
-          "productId": "prod_1797361234154",
-          "price": 82,
-          "model": "CAT 5",
-          "total": 82,
-          "qty": 1,
-          "unit": "Paquete",
-          "brand": "Surlink"
-        },
-        {
-          "detail": "Discos DVD-R en blanco",
-          "price": 200,
-          "unit": "Paquete",
-          "color": "-",
-          "total": 200,
-          "brand": "Maza",
-          "qty": 1,
-          "model": "-",
-          "productId": "prod_1797361306793"
-        },
-        {
-          "productId": "prod_1797361323250",
-          "color": "-",
-          "price": 189,
-          "model": "-",
-          "detail": "Discos CD-R en blanco",
-          "total": 189,
-          "qty": 1,
-          "unit": "Paquete",
-          "brand": "Maza"
-        }
-      ],
-      "clientNote": "-",
+      "date": "2026-12-15",
+      "createdAt": "15/12/2026, 3:06:18 p. m.",
+      "clientName": "Vias Bolivia",
+      "clientNit": "144796029",
       "paymentMethod": "Efectivo",
-      "discount": 0
+      "total": 1123,
+      "status": "ANULADA"
     },
     {
-      "total": 1123,
-      "items": [
-        {
-          "brand": "HP",
-          "unit": "Pza.",
-          "qty": 2,
-          "total": 652,
-          "productId": "prod_1797361187883",
-          "detail": "Drump para impresora",
-          "model": "Laserjet Pro M203DW",
-          "price": 326,
-          "color": "NEGRO"
-        },
-        {
-          "model": "CAT 5",
-          "qty": 1,
-          "brand": "Surlink",
-          "total": 82,
-          "color": "Transparente",
-          "unit": "Paquete",
-          "productId": "prod_1797361234154",
-          "price": 82,
-          "detail": "Bolsa de 100 conectores RJ45 cat 5"
-        },
-        {
-          "qty": 1,
-          "model": "-",
-          "brand": "Maza",
-          "productId": "prod_1797361306793",
-          "detail": "Discos DVD-R en blanco",
-          "total": 200,
-          "unit": "Paquete",
-          "color": "-",
-          "price": 200
-        },
-        {
-          "total": 189,
-          "brand": "Maza",
-          "model": "-",
-          "productId": "prod_1797361323250",
-          "unit": "Paquete",
-          "price": 189,
-          "detail": "Discos CD-R en blanco",
-          "color": "-",
-          "qty": 1
-        }
-      ],
-      "paymentMethod": "Efectivo",
       "id": "sale_1797361394176",
-      "createdAt": "15/12/2026, 3:03:14 p. m.",
-      "notes": "Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.",
-      "status": "ANULADA",
+      "number": "NV-0001",
       "date": "2026-12-15",
-      "subtotal": 1123,
-      "discount": 0,
+      "createdAt": "15/12/2026, 3:03:14 p. m.",
       "clientName": "Cliente General",
       "clientNit": "S/N",
-      "clientNote": "",
-      "number": "NV-0001"
+      "paymentMethod": "Efectivo",
+      "total": 1123,
+      "status": "ANULADA"
     }
   ]
 }
