@@ -1,1346 +1,2319 @@
-const seedData = {
+(function() {
+  window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNToyNDozNy4yMjU3MThaIn0sImV4cCI6MTc5Nzg3MDI3OSwiaWF0IjoxNzk3ODY2Njc5LCJhbGciOiJSUzI1NiJ9.K9bQT9BTYNaXP9_dOJshKxVPL2tRUl34-Spd4HYrhsIfCcttyHyQ3jYS0OcuHzgW9SwIj26G63ruy0A-OdvKdWP3OCssE869rBERCo9LyeHZqSvGqjzwTlKJWDop6l4vFuxT0r7H-iGN0AT67tqj_2mwmNM6odPmZPd2f7sjSTPDeVZF61oObtyTSIQx5gm7MgBaoafVaFEIJvvzLrvEZLS5Asoz2b-TLsqP-FLaWo3U0McTqHMK0f6WT54l_XQ4HAccBu3bdM5bE8xTWNMtJTIZFgYZHFx-y3Ya08wTlcxAAjtsHBtpYYTF9lSERh4ypeOqKsxk3xvSj8MjzpwsGg";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T15:24:37.225718Z";
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+  var nextTokenPromiseId = 0;
+  var pendingTokenPromises = {};
+  window.addEventListener('message', function(event) {
+    var messageData = event.data;
+    if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      var promiseId = messageData.promiseId;
+      var pending = pendingTokenPromises[promiseId];
+      if (pending) {
+        delete pendingTokenPromises[promiseId];
+        if (messageData.success && typeof messageData.token === 'string') {
+          pending.resolve(messageData.token);
+        } else {
+          pending.reject(new Error(messageData.error || 'Token refresh failed from host.'));
+        }
+      }
+    }
+  });
+  window.requestNewFirebaseToken = function() {
+    var currentPromiseId = nextTokenPromiseId++;
+    var promise = new Promise(function(resolve, reject) {
+      pendingTokenPromises[currentPromiseId] = { resolve: resolve, reject: reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(
+        {
+          type: 'REQUEST_NEW_FIREBASE_TOKEN',
+          promiseId: currentPromiseId
+        },
+        '*'
+      );
+    } else {
+      delete pendingTokenPromises[currentPromiseId];
+      return Promise.reject(new Error('No parent window to request token from.'));
+    }
+    return promise;
+  };
+})();
+(function() {
+  // Rate limit: cap messages per 1000ms window to avoid freezing parent window on infinite log loops
+  var MAX_MESSAGES_PER_SEC = 100;
+  var windowStart = Date.now();
+  var sentCount = 0;
+  function postToParent(msg) {
+    var now = Date.now();
+    if (now - windowStart >= 1000) {
+      windowStart = now;
+      sentCount = 0;
+    }
+    if (sentCount >= MAX_MESSAGES_PER_SEC) {
+      return;
+    }
+    sentCount++;
+    window.parent.postMessage(msg, '*');
+  }
+
+  // 1. Console & Error Interception
+  var originalConsoleLog = console.log;
+  var originalConsoleWarn = console.warn;
+  var originalConsoleError = console.error;
+
+  function stringifyArg(arg) {
+    if (arg instanceof Error) {
+      return arg.message || String(arg);
+    }
+    if (typeof arg === 'object' && arg !== null) {
+      try {
+        return JSON.stringify(arg);
+      } catch (e) {
+        return '[Circular Object]';
+      }
+    }
+    return String(arg);
+  }
+
+  function stringifyArgs(args) {
+    var parts = [];
+    for (var i = 0; i < args.length; i++) {
+      parts.push(stringifyArg(args[i]));
+    }
+    return parts.join(' ');
+  }
+
+  function getErrorDetails(err) {
+    if (err instanceof Error) {
+      return {
+        message: err.message || String(err),
+        name: err.name || 'Error',
+        stack: err.stack || null
+      };
+    }
+    try {
+      return {
+        message: typeof err === 'string' ? err : JSON.stringify(err),
+        name: 'UnknownErrorType',
+        stack: null
+      };
+    } catch (e) {
+      return {
+        message: String(err),
+        name: 'UnknownErrorType',
+        stack: null
+      };
+    }
+  }
+
+  console.log = function() {
+    var args = Array.prototype.slice.call(arguments);
+    var message = stringifyArgs(args);
+    postToParent({
+      type: 'log',
+      level: 'log',
+      message: message,
+      timestamp: Date.now()
+    });
+    if (originalConsoleLog) {
+      originalConsoleLog.apply(console, args);
+    }
+  };
+
+  console.warn = function() {
+    var args = Array.prototype.slice.call(arguments);
+    var message = stringifyArgs(args);
+    postToParent({
+      type: 'log',
+      level: 'warn',
+      message: message,
+      timestamp: Date.now()
+    });
+    if (originalConsoleWarn) {
+      originalConsoleWarn.apply(console, args);
+    }
+  };
+
+  console.error = function() {
+    var args = Array.prototype.slice.call(arguments);
+    var errArg = null;
+    for (var i = 0; i < args.length; i++) {
+      if (args[i] instanceof Error || (args[i] && typeof args[i] === 'object' && 'stack' in args[i])) {
+        errArg = args[i];
+        break;
+      }
+    }
+    var first = args[0];
+    var details = getErrorDetails(errArg || first);
+    var name = first instanceof Error ? getErrorDetails(first).name : 'ConsoleLoggedError';
+    var message = args.length > 1 ? stringifyArgs(args) : details.message;
+    postToParent({
+      type: 'error',
+      source: 'CONSOLE_ERROR',
+      message: message,
+      name: name,
+      stack: details.stack,
+      timestamp: Date.now()
+    });
+    if (originalConsoleError) {
+      originalConsoleError.apply(console, args);
+    }
+  };
+
+  window.addEventListener('error', function(event) {
+    var details = event.error ? getErrorDetails(event.error) : {
+      message: event.message || 'Script error',
+      name: 'GlobalError',
+      stack: null
+    };
+    postToParent({
+      type: 'error',
+      source: 'global',
+      message: details.message,
+      name: details.name,
+      stack: details.stack,
+      timestamp: Date.now()
+    });
+  });
+
+  window.addEventListener('unhandledrejection', function(event) {
+    var details = getErrorDetails(event.reason);
+    postToParent({
+      type: 'error',
+      source: 'unhandledrejection',
+      message: details.message || 'Unhandled Promise Rejection',
+      name: details.name || 'UnhandledRejection',
+      stack: details.stack,
+      timestamp: Date.now()
+    });
+  });
+
+  // 2. Prevent Scroll Chaining
+(function() {
+  if (window.__GEMINI_SCROLL_CHAINING_GUARD_INSTALLED__) {
+    return;
+  }
+  window.__GEMINI_SCROLL_CHAINING_GUARD_INSTALLED__ = true;
+
+  var SCROLL_KEYS = {
+    'ArrowUp': 1, 'ArrowDown': 1, 'ArrowLeft': 1, 'ArrowRight': 1,
+    ' ': 1, 'Spacebar': 1, 'PageUp': 1, 'PageDown': 1, 'Home': 1, 'End': 1
+  };
+  var HORIZONTAL_KEYS = { 'ArrowLeft': 1, 'ArrowRight': 1 };
+  var SPACE_KEYS = { ' ': 1, 'Spacebar': 1 };
+  var INTERACTIVE_SPACE_SELECTOR =
+    "button, a, summary, [role='button'], [role='checkbox'], [role='tab'], [role='switch'], [role='menuitem'], [role='option'], [role='radio'], [role='slider']";
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    var tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+      tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  function isInteractiveSpaceTarget(target) {
+    if (!target) return false;
+    var tagName = target.tagName;
+    if (tagName === 'BUTTON' || tagName === 'A' || tagName === 'SUMMARY') {
+      return true;
+    }
+    return typeof target.closest === 'function' && Boolean(target.closest(INTERACTIVE_SPACE_SELECTOR));
+  }
+
+  function canScroll(node, horizontal) {
+    var overflows = horizontal ? node.scrollWidth > node.clientWidth
+                               : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    var style = window.getComputedStyle(node);
+    var overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  function hasScrollableAncestor(target, horizontal) {
+    var node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    var scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS[event.key]) return;
+    if (event.defaultPrevented) return;
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (isTextEntryTarget(event.target)) return;
+    if (SPACE_KEYS[event.key] && isInteractiveSpaceTarget(event.target)) return;
+
+    var horizontal = !!HORIZONTAL_KEYS[event.key];
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(event.target, horizontal)) return;
+
+    event.preventDefault();
+  }, { passive: false });
+})();
+})();
+(function() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return;
+  }
+  var SCHEME_RE = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+  var PROTOCOL_RELATIVE_RE = /^\/\/[^/\s\\]/;
+
+  function postBlocked(href) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(
+        {
+          type: 'blockedRelativeNavigation',
+          href: typeof href === 'string' ? href.slice(0, 200) : ''
+        },
+        '*'
+      );
+    }
+  }
+
+  function parseHttpUrl(raw) {
+    try {
+      var parsed = new URL(raw);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed;
+      }
+    } catch (err) {}
+    return null;
+  }
+
+  // SafeContentFrame runs on protocol 'blob:' with origin 'https://<hash>.scf.usercontent.goog'
+  // (or on 'https:' under unsafeDocumentWrite), so compare origin regardless of loc.protocol.
+  function isSameSandboxOriginHttpUrl(parsed) {
+    var loc = window.location;
+    return Boolean(loc && loc.origin && loc.origin !== 'null' && parsed.origin === loc.origin);
+  }
+
+  function isSameDocumentHashUrl(parsed) {
+    var loc = window.location;
+    if (!loc || !parsed.hash) {
+      return false;
+    }
+    return (
+      parsed.protocol === loc.protocol &&
+      parsed.origin === loc.origin &&
+      parsed.pathname === loc.pathname &&
+      parsed.search === loc.search
+    );
+  }
+
+  // Action-less forms and href="" resolve to the current blob: URL (plus a query string for GET),
+  // which cannot be re-fetched and lands on an error page instead of reloading the preview.
+  function isCurrentBlobDocumentUrl(parsed) {
+    var loc = window.location;
+    if (!loc || loc.protocol !== 'blob:' || parsed.protocol !== 'blob:') {
+      return false;
+    }
+    var currentHref = typeof loc.href === 'string' ? loc.href : '';
+    return parsed.href.split(/[?#]/)[0] === currentHref.split(/[?#]/)[0];
+  }
+
+  function getExternalBaseUrl() {
+    var baseEl = document.querySelector('base[href]');
+    if (!baseEl) {
+      return null;
+    }
+    var rawBase = (baseEl.getAttribute('href') || '').trim();
+    if (!rawBase) {
+      return null;
+    }
+    var candidate = PROTOCOL_RELATIVE_RE.test(rawBase) ? 'https:' + rawBase : rawBase;
+    var parsed = parseHttpUrl(candidate);
+    if (!parsed || isSameSandboxOriginHttpUrl(parsed)) {
+      return null;
+    }
+    return parsed;
+  }
+
+  function getTargetElement(target) {
+    if (!target) {
+      return null;
+    }
+    return target.nodeType === 1 ? target : target.parentElement || null;
+  }
+
+  function isPrimaryUnmodifiedClick(event) {
+    return (
+      (typeof event.button !== 'number' || event.button === 0) &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    );
+  }
+
+  function openExternalUrl(url) {
+    if (typeof window.open === 'function') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  function handleExternalOrSameOriginHttp(event, rawHref, parsed, targetAttr, forceOpenInNewTab) {
+    if (isSameDocumentHashUrl(parsed)) {
+      return;
+    }
+    if (isSameSandboxOriginHttpUrl(parsed)) {
+      event.preventDefault();
+      postBlocked(rawHref);
+      return;
+    }
+    if ((forceOpenInNewTab || targetAttr !== '_blank') && isPrimaryUnmodifiedClick(event)) {
+      event.preventDefault();
+      openExternalUrl(parsed.href);
+    }
+  }
+
+  // Bubble phase on window so guest SPA routers and document click listeners that call
+  // event.preventDefault() run before this fallback intercepts the navigation.
+  window.addEventListener('click', function(event) {
+    if (event.defaultPrevented) {
+      return;
+    }
+    var element = getTargetElement(event.target);
+    if (!element || typeof element.closest !== 'function') {
+      return;
+    }
+    var anchor = element.closest('a[href], area[href]');
+    if (!anchor || anchor.hasAttribute('download')) {
+      return;
+    }
+    var rawHref = (anchor.getAttribute('href') || '').trim();
+    // Empty href="" is a cross-document navigation to the current document (or <base href>), so it
+    // falls through to the external-base / blocked handling below instead of returning early.
+    if (rawHref.charAt(0) === '#') {
+      return;
+    }
+    var targetAttr = (anchor.getAttribute('target') || '').trim().toLowerCase();
+    var isBlob = Boolean(window.location && window.location.protocol === 'blob:');
+
+    if (PROTOCOL_RELATIVE_RE.test(rawHref)) {
+      var protoUrl = parseHttpUrl('https:' + rawHref);
+      if (protoUrl) {
+        handleExternalOrSameOriginHttp(event, rawHref, protoUrl, targetAttr, isBlob);
+      }
+      return;
+    }
+
+    if (SCHEME_RE.test(rawHref)) {
+      var scheme = rawHref.slice(0, rawHref.indexOf(':') + 1).toLowerCase();
+      if (scheme === 'file:') {
+        event.preventDefault();
+        postBlocked(rawHref);
+        return;
+      }
+      if (scheme !== 'http:' && scheme !== 'https:') {
+        return;
+      }
+      var httpUrl = parseHttpUrl(rawHref);
+      if (httpUrl) {
+        handleExternalOrSameOriginHttp(event, rawHref, httpUrl, targetAttr, false);
+      }
+      return;
+    }
+
+    var externalBase = getExternalBaseUrl();
+    if (externalBase) {
+      try {
+        var resolvedExternal = new URL(rawHref, externalBase.href);
+        if (resolvedExternal.protocol === 'http:' || resolvedExternal.protocol === 'https:') {
+          if (targetAttr !== '_blank' && isPrimaryUnmodifiedClick(event)) {
+            event.preventDefault();
+            openExternalUrl(resolvedExternal.href);
+          }
+          return;
+        }
+      } catch (err) {}
+    }
+
+    event.preventDefault();
+    postBlocked(rawHref);
+  });
+
+  // Bubble-phase submit fallback so relative/same-origin/actionless <form> submissions are blocked
+  // on browsers without Navigation API and on target="_blank" forms while preserving SPA onSubmit
+  // handlers that call event.preventDefault() and in-document method="dialog" forms.
+  window.addEventListener('submit', function(event) {
+    if (event.defaultPrevented) {
+      return;
+    }
+    var element = getTargetElement(event.target);
+    if (!element) {
+      return;
+    }
+    var form =
+      element.tagName && element.tagName.toUpperCase() === 'FORM'
+        ? element
+        : typeof element.closest === 'function'
+          ? element.closest('form')
+          : null;
+    if (!form || typeof form.getAttribute !== 'function') {
+      return;
+    }
+    var submitter = event.submitter;
+    var hasSubmitterMethod = Boolean(
+      submitter && typeof submitter.hasAttribute === 'function' && submitter.hasAttribute('formmethod')
+    );
+    var method = (
+      (hasSubmitterMethod ? submitter.getAttribute('formmethod') : form.getAttribute('method')) || ''
+    )
+      .trim()
+      .toLowerCase();
+    if (method === 'dialog') {
+      return;
+    }
+    var hasSubmitterAction = Boolean(
+      submitter && typeof submitter.hasAttribute === 'function' && submitter.hasAttribute('formaction')
+    );
+    var rawAction = (
+      (hasSubmitterAction ? submitter.getAttribute('formaction') : form.getAttribute('action')) || ''
+    ).trim();
+
+    if (PROTOCOL_RELATIVE_RE.test(rawAction)) {
+      var protoActionUrl = parseHttpUrl('https:' + rawAction);
+      if (protoActionUrl && isSameSandboxOriginHttpUrl(protoActionUrl)) {
+        event.preventDefault();
+        postBlocked(rawAction);
+      }
+      return;
+    }
+
+    if (SCHEME_RE.test(rawAction)) {
+      var actionScheme = rawAction.slice(0, rawAction.indexOf(':') + 1).toLowerCase();
+      if (actionScheme === 'file:') {
+        event.preventDefault();
+        postBlocked(rawAction);
+        return;
+      }
+      if (actionScheme !== 'http:' && actionScheme !== 'https:') {
+        return;
+      }
+      var httpActionUrl = parseHttpUrl(rawAction);
+      if (httpActionUrl && isSameSandboxOriginHttpUrl(httpActionUrl)) {
+        event.preventDefault();
+        postBlocked(rawAction);
+      }
+      return;
+    }
+
+    var externalBase = getExternalBaseUrl();
+    if (externalBase) {
+      try {
+        var resolvedAction = new URL(rawAction, externalBase.href);
+        if (
+          (resolvedAction.protocol === 'http:' || resolvedAction.protocol === 'https:') &&
+          !isSameSandboxOriginHttpUrl(resolvedAction)
+        ) {
+          return;
+        }
+      } catch (err) {}
+    }
+
+    event.preventDefault();
+    postBlocked(rawAction);
+  });
+
+  // Defense-in-depth for cross-document relative navigations that bypass click/submit (for example
+  // programmatic form.submit() or clicks whose propagation was stopped without preventDefault).
+  if (window.navigation && typeof window.navigation.addEventListener === 'function') {
+    window.navigation.addEventListener('navigate', function(event) {
+      if (
+        event.defaultPrevented ||
+        !event.cancelable ||
+        event.hashChange ||
+        event.downloadRequest ||
+        event.navigationType === 'reload'
+      ) {
+        return;
+      }
+      var dest = event.destination;
+      if (!dest || dest.sameDocument) {
+        return;
+      }
+      var destUrl = typeof dest.url === 'string' ? dest.url.trim() : '';
+      var isBlockedDest = false;
+      if (!destUrl || destUrl === 'about:blank' || destUrl === 'about:blank#blocked') {
+        isBlockedDest = true;
+      } else {
+        try {
+          var parsedDest = new URL(destUrl);
+          if (
+            parsedDest.protocol === 'file:' ||
+            ((parsedDest.protocol === 'http:' || parsedDest.protocol === 'https:') &&
+              isSameSandboxOriginHttpUrl(parsedDest)) ||
+            isCurrentBlobDocumentUrl(parsedDest)
+          ) {
+            isBlockedDest = true;
+          }
+        } catch (err) {
+          isBlockedDest = true;
+        }
+      }
+      if (!isBlockedDest) {
+        return;
+      }
+      event.preventDefault();
+      var sourceEl = event.sourceElement;
+      var reportedHref = '';
+      if (sourceEl && typeof sourceEl.getAttribute === 'function') {
+        reportedHref = (
+          sourceEl.getAttribute('formaction') ||
+          sourceEl.getAttribute('href') ||
+          sourceEl.getAttribute('action') ||
+          ''
+        ).trim();
+        if (!reportedHref && sourceEl.form && typeof sourceEl.form.getAttribute === 'function') {
+          reportedHref = (sourceEl.form.getAttribute('action') || '').trim();
+        }
+      }
+      if (
+        !reportedHref &&
+        destUrl &&
+        destUrl.charAt(0) !== ':' &&
+        destUrl.indexOf('blob:') !== 0 &&
+        destUrl !== 'about:blank' &&
+        destUrl !== 'about:blank#blocked'
+      ) {
+        reportedHref = destUrl;
+      }
+      postBlocked(reportedHref);
+    });
+  }
+})();
+(function() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return;
+  }
+  document.addEventListener('input', function(event) {
+    var target = event.target;
+    if (
+      target &&
+      (target.isContentEditable === true ||
+        (typeof target.hasAttribute === 'function' && target.hasAttribute('contenteditable')))
+    ) {
+      if (!document.documentElement) {
+        return;
+      }
+      var clonedDoc = document.cloneNode(true);
+      var injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      for (var i = 0; i < injectedScripts.length; i++) {
+        if (injectedScripts[i].parentNode) {
+          injectedScripts[i].parentNode.removeChild(injectedScripts[i]);
+        }
+      }
+      window.parent.postMessage(
+        {
+          type: 'inlineEdit',
+          html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+        },
+        '*'
+      );
+    }
+  });
+})();
+(function() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') {
+    return;
+  }
+  var OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"][aria-expanded="true"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (var cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    var candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (var i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0;
+  }
+
+  function hasTextSelection() {
+    var selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
+    return Boolean(selection) && !selection.isCollapsed && String(selection.toString()).trim().length > 0;
+  }
+
+  function isPlainEscape(event) {
+    return event.key === 'Escape' &&
+      !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+      !event.isComposing && !event.repeat && event.keyCode !== 229;
+  }
+
+  var blockedOnCapture = false;
+  window.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      blockedOnCapture =
+        hasOpenOverlay() || isNonEmptySearchInput(event.target) || hasTextSelection();
+    }
+  }, { capture: true });
+
+  window.addEventListener('keydown', function(event) {
+    if (!isPlainEscape(event) || event.defaultPrevented || blockedOnCapture) {
+      return;
+    }
+    setTimeout(function() {
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'escapeKey' }, '*');
+      }
+    }, 0);
+  });
+})();
+
+        const MSCONFIG_FALLBACK_LOGO = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='64' viewBox='0 0 260 64'><rect width='260' height='64' rx='10' fill='white'/><rect x='6' y='10' width='44' height='44' rx='10' fill='#0284c7'/><rect x='30' y='18' width='8' height='8' fill='white'/><rect x='38' y='28' width='8' height='8' fill='white'/><rect x='22' y='34' width='8' height='8' fill='white'/><text x='60' y='38' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800' fill='#0f172a'>ms<tspan fill='#94a3b8'>config</tspan></text><text x='60' y='52' font-family='Inter,Arial,sans-serif' font-size='10' fill='#64748b'>Equipos y Servicios Tecnológicos</text></svg>`);
+        const LOGO_KEY = 'msconfig_saved_logo';
+        const DB_KEY = 'msconfig_db_v1';
+        const BIZ_KEY = 'msconfig_biz_v1';
+
+        let fbApp = null;
+        let fbDb = null;
+        let fbConnected = false;
+        let fbUnsubscribe = null;
+        let fbIgnoreNextRemote = false;
+
+        let loginFails = 0;
+        let loginLockUntil = 0;
+        let currentSlide = 0;
+        const slides = [
+            { badge: 'MSCONFIG • TRINIDAD - BENI', title: 'Equipos y Servicios Tecnológicos', desc: 'Gestiona cotizaciones verticales, notas de venta, inventario sincronizado y respaldos en la nube con acceso protegido.' },
+            { badge: 'SOPORTE Y REDES', title: 'Cotizaciones Profesionales al Instante', desc: 'Genera reportes en PDF con tu logotipo y numeración autoincrementable sin errores.' },
+            { badge: 'SEGURIDAD PRIVADA', title: 'Control Total de tu Negocio', desc: 'Administra operadores autorizados, precios, clientes y configuración desde un solo panel.' }
+        ];
+
+        let state = {
             productsDB: [
-                { id: "prod_1", detail: "Antivirus Kaspersky Next EDR Foundations 1 año", brand: "Kaspersky", model: "EDR Foundations", color: "Digital", unit: "Licencia", qty: 1, price: 220, stock: 10, availability: "En Stock", orderStatus: "N/A (En Stock)" },
-                { id: "prod_2", detail: "Drump para impresora", brand: "Genérico", model: "CF219A / 19A", color: "Negro", unit: "Pza.", qty: 1, price: 320, stock: 4, availability: "En Stock", orderStatus: "N/A (En Stock)" },
-                { id: "prod_3", detail: "Bolsa de 100 conectores RJ45 cat 5", brand: "AMP / Satra", model: "Cat 5e", color: "Transparente", unit: "Bolsa", qty: 1, price: 65, stock: 8, availability: "En Stock", orderStatus: "N/A (En Stock)" },
-                { id: "prod_4", detail: "Discos DVD-R en blanco", brand: "Princo / Verbatim", model: "4.7GB", color: "Plateado", unit: "Unidad", qty: 1, price: 5, stock: 50, availability: "En Stock", orderStatus: "N/A (En Stock)" },
-                { id: "prod_5", detail: "Discos CD-R en blanco", brand: "Princo / Verbatim", model: "700MB", color: "Plateado", unit: "Unidad", qty: 1, price: 4, stock: 50, availability: "En Stock", orderStatus: "N/A (En Stock)" }
+                { id: 'p1', detail: 'Antivirus Kaspersky Next EDR Foundations 1 año', brand: 'Kaspersky', model: 'EDR', color: 'Digital', qty: 1, price: 220 },
+                { id: 'p2', detail: 'Drump para impresora', brand: 'Genérico', model: 'CF219A', color: 'Negro', qty: 1, price: 320 }
             ],
-            quotesHistory: [
-                {
-                    id: "quote_1",
-                    number: "COT-0001",
-                    date: "2026-12-15",
-                    savedAt: "15/12/2026, 2:50:10 p. m.",
-                    clientName: "Vias Bolivia",
-                    clientNit: "144796029",
-                    total: 1123,
-                    items: [
-                        { qty: 1, detail: "Antivirus Kaspersky Next EDR Foundations 1 año" },
-                        { qty: 1, detail: "Drump para impresora" }
-                    ]
-                }
+            quoteRows: [
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual' },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual' },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual' },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual' }
             ],
-            serviceQuotesHistory: [],
-            salesHistory: [
-                {
-                    id: "sale_1797361788630",
-                    number: "NV-0001",
-                    date: "2026-12-15",
-                    createdAt: "15/12/2026, 3:09:48 p. m.",
-                    clientName: "Vias Bolivia",
-                    clientNit: "144796029",
-                    paymentMethod: "QR / Transferencia",
-                    total: 1123,
-                    status: "ACTIVA",
-                    discount: 0,
-                    items: [
-                        { qty: 1, detail: "Antivirus Kaspersky Next EDR Foundations 1 año" },
-                        { qty: 1, detail: "Drump para impresora" }
-                    ]
-                },
-                {
-                    id: "sale_1797361578478",
-                    number: "NV-0001",
-                    date: "2026-12-15",
-                    createdAt: "15/12/2026, 3:06:18 p. m.",
-                    clientName: "Vias Bolivia",
-                    clientNit: "144796029",
-                    paymentMethod: "Efectivo",
-                    total: 1123,
-                    status: "ANULADA"
-                },
-                {
-                    id: "sale_1797361394176",
-                    number: "NV-0001",
-                    date: "2026-12-15",
-                    createdAt: "15/12/2026, 3:03:14 p. m.",
-                    clientName: "Cliente General",
-                    clientNit: "S/N",
-                    paymentMethod: "Efectivo",
-                    total: 1123,
-                    status: "ANULADA"
-                }
-            ]
+            saleRows: [{ detail: 'Alexa 5ta Gen', unit: 'Unidad', qty: 1, price: 800 }],
+            serviceRows: [{ detail: 'Mantenimiento preventivo y limpieza interna', qty: 1, price: 250 }],
+            quotesHistory: [],
+            salesHistory: [],
+            clientsDB: [],
+            usersDB: [{ user: 'admin', pass: 'Miequipo09' }],
+            biz: {
+                name: 'MSCONFIG',
+                nit: '7648278014',
+                phone: '+591 77463893',
+                email: 'msconfigbeni@gmail.com',
+                address: 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni',
+                facebook: 'fb.com/msconfigbeni',
+                instagram: '@msconfigbeni',
+                quotePrefix: 'COT-',
+                quoteNext: 1,
+                servicePrefix: 'SRV-',
+                serviceNext: 1,
+                salePrefix: 'NV-',
+                saleNext: 1
+            }
         };
 
-        // Clientes extraídos de tu database_seed_3.json
-        const clientesDemo = [
-            { id: '1', name: 'Vias Bolivia', nit: '144796029', phone: '-', status: 'Al día' },
-            { id: '2', name: 'Cliente General', nit: 'S/N', phone: '-', status: 'Al día' }
-        ];
-
-        // Estado interactivo de los 3 formularios (4 filas vacías en Cotización Productos como en la captura)
-        const formItems = {
-            quote: [
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' },
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' },
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' },
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' }
-            ],
-            serviceQuote: [
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 }
-            ],
-            sale: [
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' },
-                { productId: '', detail: '', brand: '', model: '', color: '', unit: 'Unida', qty: 1, price: 0, stock: 'Manual', availability: '', status: '' }
-            ]
-        };
-
-        function formatearBs(val) {
-            return 'Bs. ' + Number(val || 0).toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function mostrarSugerenciasProductoFila(target, idx, query) {
-            const box = document.getElementById(`${target}-ac-${idx}`);
-            if (!box) return;
-            const q = (query || '').toLowerCase().trim();
-            if (!q) {
-                box.classList.add('hidden');
-                box.innerHTML = '';
-                return;
-            }
-            const matches = seedData.productsDB.filter(p =>
-                `${p.detail} ${p.brand} ${p.model} ${p.color}`.toLowerCase().includes(q)
-            );
-            if (matches.length === 0) {
-                box.innerHTML = `<div class="px-3 py-2 text-[11px] text-slate-400">Sin coincidencias en BD.</div>`;
-            } else {
-                box.innerHTML = matches.map(p => `
-                    <button type="button" onmousedown="seleccionarProductoEnFila('${target}', ${idx}, '${p.id}')" class="w-full text-left px-3 py-2 hover:bg-blue-50 transition border-b border-slate-100 last:border-0">
-                        <div class="font-bold text-xs text-slate-900">${p.detail}</div>
-                        <div class="text-[10px] text-slate-500">${p.brand} • ${p.model} • ${p.color} • Stock: ${p.stock} ${p.unit} • <strong class="text-blue-700">${formatearBs(p.price)}</strong></div>
-                    </button>
-                `).join('');
-            }
-            box.classList.remove('hidden');
-        }
-
-        function seleccionarProductoEnFila(target, idx, productId) {
-            const p = seedData.productsDB.find(x => x.id === productId);
-            if (!p || !formItems[target][idx]) return;
-            formItems[target][idx] = {
-                productId: p.id,
-                detail: p.detail,
-                brand: p.brand || '-',
-                model: p.model || '-',
-                color: p.color || '-',
-                unit: p.unit || 'Pza.',
-                qty: formItems[target][idx].qty || 1,
-                price: Number(p.price || 0),
-                stock: Number(p.stock || 0),
-                availability: p.availability || 'En Stock',
-                status: Number(p.stock) > 0 ? 'Disponible' : 'Sin Stock'
-            };
-            renderizarTablaFormulario(target);
-            mostrarMensaje(`"${p.detail}" cargado desde la Base de Datos.`);
-        }
-
-        function ocultarSugerenciasProductoFila(target, idx) {
-            setTimeout(() => {
-                const box = document.getElementById(`${target}-ac-${idx}`);
-                if (box) box.classList.add('hidden');
-            }, 150);
-        }
-
-        function poblarSelectorProductosVenta() {
-            const sel = document.getElementById('saleQuickAddProduct');
-            if (!sel) return;
-            sel.innerHTML = `<option value="">+ Agregar producto desde Base de Datos...</option>` +
-                seedData.productsDB.map(p => `<option value="${p.id}">${p.detail} (${p.brand}) — ${formatearBs(p.price)}</option>`).join('');
-        }
-
-        function renderizarResultadosBusqueda(target) {
-            const input = document.getElementById(target + 'SearchInput');
-            const box = document.getElementById(target + 'SearchResults');
-            if (!input || !box) return;
-            const q = input.value.toLowerCase().trim();
-            if (!q) {
-                box.classList.add('hidden');
-                box.innerHTML = '';
-                return;
-            }
-            const matches = seedData.productsDB.filter(p =>
-                `${p.detail} ${p.brand} ${p.model} ${p.color}`.toLowerCase().includes(q)
-            );
-            if (matches.length === 0) {
-                box.innerHTML = `<div class="col-span-full text-xs text-slate-500 p-2">No se encontraron productos en Base de Datos para "${q}".</div>`;
-            } else {
-                box.innerHTML = matches.map(p => `
-                    <button type="button" onclick="jalarProductoDesdeSelect('${target}', '${p.id}'); document.getElementById('${target}SearchInput').value=''; document.getElementById('${target}SearchResults').classList.add('hidden');" class="text-left bg-white hover:bg-blue-50 border border-slate-200 rounded-lg p-2 transition">
-                        <div class="font-bold text-xs text-slate-900 truncate">${p.detail}</div>
-                        <div class="text-[11px] text-slate-500">${p.brand} • ${p.model} • Stock: ${p.stock} ${p.unit}</div>
-                        <div class="text-xs font-extrabold text-blue-700 mt-0.5">${formatearBs(p.price)}</div>
-                    </button>
-                `).join('');
-            }
-            box.classList.remove('hidden');
-        }
-
-        function jalarProductoDesdeSelect(target, productId) {
-            const p = seedData.productsDB.find(x => x.id === productId);
-            if (!p) return;
-            formItems[target].push({
-                productId: p.id,
-                detail: p.detail,
-                brand: p.brand || '-',
-                model: p.model || '-',
-                color: p.color || '-',
-                unit: p.unit || 'Pza.',
-                qty: 1,
-                price: Number(p.price || 0),
-                stock: Number(p.stock || 0),
-                availability: p.availability || 'En Stock',
-                status: Number(p.stock) > 0 ? 'Disponible' : 'Sin Stock'
-            });
-            renderizarTablaFormulario(target);
-            mostrarMensaje(`"${p.detail}" agregado y autollenado desde la Base de Datos.`);
-        }
-
-        function agregarFilaManual(target) {
-            if (target === 'serviceQuote') {
-                formItems.serviceQuote.push({ detail: '', qty: 1, price: 0 });
-            } else {
-                formItems[target].push({
-                    productId: '',
-                    detail: '',
-                    brand: '-',
-                    model: '-',
-                    color: '-',
-                    unit: target === 'sale' ? 'Serv.' : 'Pza.',
-                    qty: 1,
-                    price: 0,
-                    stock: '-',
-                    availability: 'Manual',
-                    status: 'Activo'
-                });
-            }
-            renderizarTablaFormulario(target);
-        }
-
-        function actualizarCampoItem(target, idx, field, value) {
-            const item = formItems[target][idx];
-            if (!item) return;
-            if (field === 'qty' || field === 'price') {
-                item[field] = parseFloat(value) || 0;
-            } else {
-                item[field] = value;
-            }
-            renderizarTablaFormulario(target, false);
-        }
-
-        function eliminarFilaItem(target, idx) {
-            formItems[target].splice(idx, 1);
-            renderizarTablaFormulario(target);
-        }
-
-        function renderizarTablaFormulario(target, rebuild = true) {
-            const items = formItems[target];
-            let total = 0;
-
-            if (target === 'serviceQuote') {
-                const tbody = document.getElementById('serviceQuoteItemsBody');
-                if (tbody && rebuild) {
-                    tbody.innerHTML = items.length === 0
-                        ? `<tr><td colspan="6" class="py-5 text-center text-slate-400">Sin servicios agregados.</td></tr>`
-                        : items.map((item, idx) => {
-                            const sub = (Number(item.qty) || 0) * (Number(item.price) || 0);
-                            total += sub;
-                            return `
-                                <tr class="hover:bg-indigo-50/40">
-                                    <td class="py-2.5 px-2 text-center font-bold text-slate-700">${idx + 1}</td>
-                                    <td class="py-2 px-3 relative">
-                                        <input type="text" value="${(item.detail || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('serviceQuote', ${idx}, 'detail', this.value); mostrarSugerenciasProductoFila('serviceQuote', ${idx}, this.value);" onblur="ocultarSugerenciasProductoFila('serviceQuote', ${idx})" placeholder="Escribe servicio o producto (ej. Mantenimiento preventivo)..." class="w-full px-1.5 py-1 bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none text-slate-800 placeholder:text-slate-400 font-medium">
-                                        <div id="serviceQuote-ac-${idx}" class="hidden absolute left-0 right-0 top-full mt-0.5 bg-white border border-slate-300 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto"></div>
-                                    </td>
-                                    <td class="py-2 px-2"><input type="number" min="1" value="${item.qty}" oninput="actualizarCampoItem('serviceQuote', ${idx}, 'qty', this.value)" class="w-16 mx-auto block text-center px-1 py-1 bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none font-bold text-slate-800"></td>
-                                    <td class="py-2 px-2"><input type="number" min="0" step="0.01" value="${item.price}" oninput="actualizarCampoItem('serviceQuote', ${idx}, 'price', this.value)" class="w-24 ml-auto block text-right px-1 py-1 bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none font-semibold text-slate-800"></td>
-                                    <td class="py-2 px-3 text-right font-extrabold text-slate-900" id="serviceQuote-sub-${idx}">${Number(sub).toFixed(2)}</td>
-                                    <td class="py-2 px-2 text-center"><button type="button" onclick="eliminarFilaItem('serviceQuote', ${idx})" class="text-slate-400 hover:text-rose-500 p-1 rounded-lg transition" title="Quitar fila"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
-                                </tr>
-                            `;
-                        }).join('');
-                    if (typeof lucide !== 'undefined') lucide.createIcons();
-                } else {
-                    items.forEach((item, idx) => {
-                        const sub = (Number(item.qty) || 0) * (Number(item.price) || 0);
-                        total += sub;
-                        const subEl = document.getElementById(`serviceQuote-sub-${idx}`);
-                        if (subEl) subEl.textContent = Number(sub).toFixed(2);
-                    });
+        function cargarPersistencia() {
+            try {
+                const rawDb = localStorage.getItem(DB_KEY);
+                if (rawDb) {
+                    const parsed = JSON.parse(rawDb);
+                    if (Array.isArray(parsed.productsDB)) state.productsDB = parsed.productsDB;
+                    if (Array.isArray(parsed.quotesHistory)) state.quotesHistory = parsed.quotesHistory;
+                    if (Array.isArray(parsed.salesHistory)) state.salesHistory = parsed.salesHistory;
+                    if (Array.isArray(parsed.clientsDB)) state.clientsDB = parsed.clientsDB;
+                    if (Array.isArray(parsed.usersDB) && parsed.usersDB.length) state.usersDB = parsed.usersDB;
                 }
-                const disc = parseFloat(document.getElementById('serviceQuoteDiscountInput')?.value) || 0;
-                const grand = Math.max(0, total - disc);
-                const subDisplay = document.getElementById('serviceQuoteSubtotalDisplay');
-                if (subDisplay) subDisplay.textContent = formatearBs(total);
-                const totDisplay = document.getElementById('serviceQuoteTotalDisplay');
-                if (totDisplay) totDisplay.textContent = formatearBs(grand);
-                return;
+                const rawBiz = localStorage.getItem(BIZ_KEY);
+                if (rawBiz) state.biz = { ...state.biz, ...JSON.parse(rawBiz) };
+            } catch (e) {}
+        }
+        function guardarPersistencia() {
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
+                localStorage.setItem(BIZ_KEY, JSON.stringify(state.biz));
+            } catch (e) {}
+            if (fbConnected && fbDb) {
+                sincronizarEstadoAFirebase();
             }
+        }
 
-            const tbody = document.getElementById(target + 'ItemsBody');
-            if (tbody && rebuild) {
-                tbody.innerHTML = items.length === 0
-                    ? `<tr><td colspan="11" class="py-5 text-center text-slate-400">Sin productos agregados.</td></tr>`
-                    : items.map((item, idx) => {
-                        const sub = (Number(item.qty) || 0) * (Number(item.price) || 0);
-                        total += sub;
-                        return `
-                            <tr class="hover:bg-blue-50/40">
-                                <td class="py-2.5 px-2 text-center font-bold text-slate-700">${idx + 1}</td>
-                                <td class="py-2 px-2 relative">
-                                    <input type="text" value="${(item.detail || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('${target}', ${idx}, 'detail', this.value); mostrarSugerenciasProductoFila('${target}', ${idx}, this.value);" onblur="ocultarSugerenciasProductoFila('${target}', ${idx})" placeholder="Escribe producto (ej. Kaspersky, Drump)..." class="w-full px-1.5 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none text-slate-800 placeholder:text-slate-400 font-medium">
-                                    <div id="${target}-ac-${idx}" class="hidden absolute left-0 right-0 top-full mt-0.5 bg-white border border-slate-300 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto"></div>
-                                </td>
-                                <td class="py-2 px-2"><input type="text" value="${(item.brand || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('${target}', ${idx}, 'brand', this.value)" class="w-full px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none text-slate-700"></td>
-                                <td class="py-2 px-2"><input type="text" value="${(item.model || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('${target}', ${idx}, 'model', this.value)" class="w-full px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none text-slate-700"></td>
-                                <td class="py-2 px-2"><input type="text" value="${(item.color || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('${target}', ${idx}, 'color', this.value)" class="w-full px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none text-slate-700"></td>
-                                <td class="py-2 px-2 text-center"><input type="text" value="${(item.unit || '').replace(/"/g, '&quot;')}" oninput="actualizarCampoItem('${target}', ${idx}, 'unit', this.value)" class="w-16 mx-auto block text-center px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none text-slate-700"></td>
-                                <td class="py-2 px-2"><input type="number" min="1" value="${item.qty}" oninput="actualizarCampoItem('${target}', ${idx}, 'qty', this.value)" class="w-14 mx-auto block text-center px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none font-bold text-slate-800"></td>
-                                <td class="py-2 px-2"><input type="number" min="0" step="0.01" value="${item.price}" oninput="actualizarCampoItem('${target}', ${idx}, 'price', this.value)" class="w-20 ml-auto block text-right px-1 py-1 bg-transparent border-b border-transparent focus:border-blue-500 focus:outline-none font-semibold text-slate-800"></td>
-                                <td class="py-2 px-2 text-center text-[10px] text-slate-500">${item.stock ?? 'Manual'} ${item.availability ? '• ' + item.availability : ''}</td>
-                                <td class="py-2 px-3 text-right font-extrabold text-slate-900" id="${target}-sub-${idx}">${Number(sub).toFixed(2)}</td>
-                                <td class="py-2 px-2 text-center"><button type="button" onclick="eliminarFilaItem('${target}', ${idx})" class="text-slate-400 hover:text-rose-500 p-1 rounded-lg transition" title="Quitar fila"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
-                            </tr>
-                        `;
-                    }).join('');
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-            } else {
-                items.forEach((item, idx) => {
-                    const sub = (Number(item.qty) || 0) * (Number(item.price) || 0);
-                    total += sub;
-                    const subEl = document.getElementById(`${target}-sub-${idx}`);
-                    if (subEl) subEl.textContent = Number(sub).toFixed(2);
+        function inicializarFirebaseReal(cfg) {
+            if (!cfg || !cfg.apiKey || !cfg.projectId || typeof firebase === 'undefined') return false;
+            try {
+                if (fbUnsubscribe) { try { fbUnsubscribe(); } catch (e) {} fbUnsubscribe = null; }
+                fbApp = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg);
+                fbDb = firebase.firestore();
+                fbConnected = true;
+
+                const docRef = fbDb.collection('msconfig_sistema').doc('estado_global');
+                fbUnsubscribe = docRef.onSnapshot(snap => {
+                    if (fbIgnoreNextRemote) {
+                        fbIgnoreNextRemote = false;
+                        return;
+                    }
+                    if (snap.exists) {
+                        const data = snap.data() || {};
+                        if (Array.isArray(data.productsDB)) state.productsDB = data.productsDB;
+                        if (Array.isArray(data.quotesHistory)) state.quotesHistory = data.quotesHistory;
+                        if (Array.isArray(data.salesHistory)) state.salesHistory = data.salesHistory;
+                        if (Array.isArray(data.clientsDB)) state.clientsDB = data.clientsDB;
+                        if (Array.isArray(data.usersDB) && data.usersDB.length) state.usersDB = data.usersDB;
+                        if (data.biz && typeof data.biz === 'object') state.biz = { ...state.biz, ...data.biz };
+                        try {
+                            localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
+                            localStorage.setItem(BIZ_KEY, JSON.stringify(state.biz));
+                        } catch (e) {}
+                        actualizarNumeracion();
+                        renderHistoriales();
+                        renderUsuariosDB();
+                    } else {
+                        sincronizarEstadoAFirebase();
+                    }
+                }, err => {
+                    console.warn('Firestore snapshot error:', err);
                 });
-            }
-            const disc = parseFloat(document.getElementById(target + 'DiscountInput')?.value) || 0;
-            const grand = Math.max(0, total - disc);
-            const subDisplay = document.getElementById(target + 'SubtotalDisplay');
-            if (subDisplay) subDisplay.textContent = formatearBs(total);
-            const totDisplay = document.getElementById(target + 'TotalDisplay');
-            if (totDisplay) totDisplay.textContent = formatearBs(grand);
-        }
-
-        // ===== LÓGICA DE LOGIN (admin / Miequipo09), BLOQUEO 10 MIN Y CARRUSEL =====
-        const LOGIN_MAX_ATTEMPTS = 3;
-        const LOGIN_LOCKOUT_MS = 10 * 60 * 1000;
-        let loginFailedAttempts = 0;
-        let loginLockoutUntil = 0;
-        let loginLockoutTimer = null;
-
-        let loginSlideImages = ['', '', ''];
-        let currentLoginSlide = 0;
-        const loginSlidesMeta = [
-            {
-                badge: 'MSCONFIG • TRINIDAD - BENI',
-                title: 'Equipos y Servicios Tecnológicos',
-                desc: 'Gestiona cotizaciones verticales, notas de venta, inventario sincronizado y respaldos en la nube con acceso protegido.'
-            },
-            {
-                badge: 'INVENTARIO • EN TIEMPO REAL',
-                title: 'Control de Stock y Pedidos',
-                desc: 'Administra tus productos, precios unitarios, disponibilidad inmediata y pedidos pendientes desde un solo lugar.'
-            },
-            {
-                badge: 'CAJA Y REPORTES • AUTOMÁTICO',
-                title: 'Arqueo de Caja e Historial',
-                desc: 'Visualiza ventas confirmadas, métodos de pago y cotizaciones con numeración autoincrementable.'
-            }
-        ];
-
-        function actualizarTextoSlideDemo(idx) {
-            if (currentDemoRole !== 'superadmin') return;
-            const i = idx - 1;
-            const badgeVal = document.getElementById('loginSlideBadgeInput' + idx)?.value || '';
-            const titleVal = document.getElementById('loginSlideTitleInput' + idx)?.value || '';
-            const descVal = document.getElementById('loginSlideDescInput' + idx)?.value || '';
-            loginSlidesMeta[i] = { badge: badgeVal, title: titleVal, desc: descVal };
-            actualizarSlideActivoLogin();
-        }
-
-        function actualizarEstadoBloqueoLogin() {
-            const banner = document.getElementById('loginLockoutBanner');
-            const textEl = document.getElementById('loginLockoutText');
-            const btn = document.getElementById('loginSubmitBtn');
-            const remaining = loginLockoutUntil - Date.now();
-
-            if (remaining > 0) {
-                const mins = Math.floor(remaining / 60000);
-                const secs = Math.floor((remaining % 60000) / 1000);
-                if (textEl) textEl.textContent = `Acceso bloqueado por seguridad tras 3 intentos fallidos. Intenta en ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.`;
-                if (banner) banner.classList.remove('hidden');
-                if (btn) btn.disabled = true;
                 return true;
-            } else {
-                if (loginLockoutTimer) {
-                    clearInterval(loginLockoutTimer);
-                    loginLockoutTimer = null;
-                }
-                if (banner) banner.classList.add('hidden');
-                if (btn) btn.disabled = false;
-                if (loginLockoutUntil > 0) {
-                    loginLockoutUntil = 0;
-                    loginFailedAttempts = 0;
-                }
+            } catch (err) {
+                console.warn('Error inicializando Firebase:', err);
+                fbConnected = false;
                 return false;
             }
         }
 
-        function iniciarSesionDemo(event) {
-            event.preventDefault();
-            if (actualizarEstadoBloqueoLogin()) return;
-
-            const user = (document.getElementById('loginUsername')?.value || '').trim();
-            const pass = document.getElementById('loginPassword')?.value || '';
-            const errEl = document.getElementById('loginErrorMsg');
-
-            if (user === 'admin' && pass === 'Miequipo09') {
-                loginFailedAttempts = 0;
-                if (errEl) errEl.classList.add('hidden');
-                document.getElementById('loginScreen')?.classList.add('hidden');
-                mostrarMensaje('Bienvenido, admin.');
-                return;
-            }
-
-            loginFailedAttempts++;
-            if (loginFailedAttempts >= LOGIN_MAX_ATTEMPTS) {
-                loginLockoutUntil = Date.now() + LOGIN_LOCKOUT_MS;
-                actualizarEstadoBloqueoLogin();
-                if (loginLockoutTimer) clearInterval(loginLockoutTimer);
-                loginLockoutTimer = setInterval(actualizarEstadoBloqueoLogin, 1000);
-                if (errEl) errEl.classList.add('hidden');
-                return;
-            }
-
-            if (errEl) {
-                errEl.textContent = `Usuario o contraseña incorrectos. Intento ${loginFailedAttempts} de ${LOGIN_MAX_ATTEMPTS}.`;
-                errEl.classList.remove('hidden');
+        function sincronizarEstadoAFirebase(mostrarAviso = false) {
+            if (!fbConnected || !fbDb) return;
+            try {
+                fbIgnoreNextRemote = true;
+                const payload = {
+                    productsDB: state.productsDB || [],
+                    quotesHistory: state.quotesHistory || [],
+                    salesHistory: state.salesHistory || [],
+                    clientsDB: state.clientsDB || [],
+                    usersDB: state.usersDB || [],
+                    biz: state.biz || {},
+                    updatedAt: new Date().toISOString()
+                };
+                fbDb.collection('msconfig_sistema').doc('estado_global').set(payload, { merge: true })
+                    .then(() => {
+                        if (mostrarAviso) mostrarToast('Datos sincronizados en Firebase Firestore.');
+                    })
+                    .catch(err => {
+                        fbIgnoreNextRemote = false;
+                        console.warn('Error guardando en Firestore:', err);
+                        if (mostrarAviso) mostrarToast('No se pudo subir a Firestore. Revisa las reglas de seguridad.');
+                    });
+            } catch (e) {
+                fbIgnoreNextRemote = false;
             }
         }
 
-        function toggleVerPasswordLogin() {
-            const input = document.getElementById('loginPassword');
-            const icon = document.getElementById('loginEyeIcon');
-            if (!input) return;
-            const isPass = input.type === 'password';
-            input.type = isPass ? 'text' : 'password';
-            if (icon) {
-                icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-            }
-        }
-
-        function actualizarSlideActivoLogin() {
-            const meta = loginSlidesMeta[currentLoginSlide] || loginSlidesMeta[0];
-            const bg = document.getElementById('loginActiveSlideBg');
-            const badge = document.getElementById('loginSlideBadge');
-            const title = document.getElementById('loginSlideTitle');
-            const desc = document.getElementById('loginSlideDesc');
-
-            if (bg) {
-                const img = loginSlideImages[currentLoginSlide];
-                bg.style.backgroundImage = img ? `url('${img}')` : 'none';
-            }
-            if (badge) badge.textContent = meta.badge || '';
-            if (title) title.textContent = meta.title || '';
-            if (desc) desc.textContent = meta.desc || '';
-
-            [0, 1, 2].forEach(i => {
-                const dot = document.getElementById('loginDot' + i);
-                if (dot) {
-                    dot.className = i === currentLoginSlide
-                        ? 'w-5 h-1.5 rounded-full bg-sky-400 transition-all'
-                        : 'w-1.5 h-1.5 rounded-full bg-white/40 transition-all';
-                }
-            });
-        }
-
-        function irASlideLogin(idx) {
-            currentLoginSlide = idx;
-            actualizarSlideActivoLogin();
-        }
-
-        function moverSlideLogin(dir) {
-            currentLoginSlide = (currentLoginSlide + dir + 3) % 3;
-            actualizarSlideActivoLogin();
-        }
-
-        function convertirANotaVenta(source) {
-            const clientName = document.getElementById(source + 'ClientName')?.value || '';
-            const clientNit = document.getElementById(source + 'ClientNit')?.value || '';
-            const clientPhone = document.getElementById(source + 'ClientPhone')?.value || '';
-
-            document.getElementById('saleClientName').value = clientName;
-            document.getElementById('saleClientNit').value = clientNit;
-            document.getElementById('saleClientPhone').value = clientPhone;
-
-            if (source === 'quote') {
-                formItems.sale = formItems.quote.map(i => ({ ...i }));
-                document.getElementById('saleSourceBadge').textContent = 'Origen: Cotización de Productos';
-            } else {
-                formItems.sale = formItems.serviceQuote.map(i => ({
-                    productId: '',
-                    detail: i.detail,
-                    brand: '-',
-                    model: '-',
-                    color: '-',
-                    unit: 'Serv.',
-                    qty: i.qty,
-                    price: i.price,
-                    stock: '-',
-                    availability: 'Servicio',
-                    status: 'Activo'
-                }));
-                document.getElementById('saleSourceBadge').textContent = 'Origen: Cotización de Servicios';
-            }
-
-            renderizarTablaFormulario('sale');
-            switchTab('sale');
-            mostrarMensaje(`Datos jalados desde ${source === 'quote' ? 'Cotización de Productos' : 'Cotización de Servicios'} a Nota de Venta.`);
-        }
-
-        function guardarCotizacionDemo(target) {
-            const prefix = (document.getElementById('bizQuotePrefix')?.value || 'COT-').trim();
-            const nextNumEl = document.getElementById('bizQuoteNext');
-            const nextNum = parseInt(nextNumEl?.value, 10) || (seedData.quotesHistory.length + 1);
-            const formattedNum = prefix + String(nextNum).padStart(4, '0');
-
-            const isService = target === 'serviceQuote';
-            const clientName = (document.getElementById(isService ? 'serviceQuoteClientName' : 'quoteClientName')?.value || '').trim() || 'Cliente General';
-            const clientNit = (document.getElementById(isService ? 'serviceQuoteClientNit' : 'quoteClientNit')?.value || '').trim() || 'S/N';
-            const dateVal = document.getElementById(isService ? 'serviceQuoteDate' : 'quoteDate')?.value || new Date().toISOString().slice(0, 10);
-
-            const validItems = (formItems[target] || []).filter(i => (i.detail || '').trim() !== '');
-            const subtotal = validItems.reduce((sum, i) => sum + ((Number(i.qty) || 0) * (Number(i.price) || 0)), 0);
-            const disc = parseFloat(document.getElementById(isService ? 'serviceQuoteDiscountInput' : 'quoteDiscountInput')?.value) || 0;
-            const total = Math.max(0, subtotal - disc);
-
-            seedData.quotesHistory.unshift({
-                id: 'quote_' + Date.now(),
-                number: formattedNum,
-                date: dateVal,
-                savedAt: new Date().toLocaleString('es-BO'),
-                clientName,
-                clientNit,
-                total,
-                status: 'ACTIVA',
-                items: validItems.length > 0 ? validItems.map(i => ({ qty: i.qty || 1, detail: i.detail })) : [{ qty: 1, detail: 'Ítem cotizado' }]
-            });
-
-            // Autoincrementar siempre el contador (aunque luego se anule la cotización)
-            const newNext = nextNum + 1;
-            if (nextNumEl) nextNumEl.value = String(newNext);
-            actualizarDisplaysNumeracion();
-
-            renderizarDatosReales();
-            mostrarMensaje(`Cotización ${formattedNum} guardada. Siguiente número: ${prefix}${String(newNext).padStart(4, '0')}.`);
-        }
-
-        function actualizarDisplaysNumeracion() {
-            const qPrefix = (document.getElementById('bizQuotePrefix')?.value || 'COT-').trim();
-            const qNext = parseInt(document.getElementById('bizQuoteNext')?.value, 10) || 1;
-            const qFormatted = `N° ${qPrefix}${String(qNext).padStart(4, '0')}`;
-
-            const qDisp = document.getElementById('quoteNumberDisplay');
-            if (qDisp) qDisp.textContent = qFormatted;
-            const sqDisp = document.getElementById('serviceQuoteNumberDisplay');
-            if (sqDisp) sqDisp.textContent = qFormatted;
-
-            const sPrefix = (document.getElementById('bizSalePrefix')?.value || 'NV-').trim();
-            const sNext = parseInt(document.getElementById('bizSaleNext')?.value, 10) || 1;
-            const sFormatted = `N° ${sPrefix}${String(sNext).padStart(4, '0')}`;
-
-            const sDisp = document.getElementById('saleNumberDisplay');
-            if (sDisp) sDisp.textContent = sFormatted;
-        }
-
-        function guardarNotaVentaDemo() {
-            const prefix = (document.getElementById('bizSalePrefix')?.value || 'NV-').trim();
-            const nextNumEl = document.getElementById('bizSaleNext');
-            const nextNum = parseInt(nextNumEl?.value, 10) || (seedData.salesHistory.length + 1);
-            const formattedNum = prefix + String(nextNum).padStart(4, '0');
-
-            const clientName = (document.getElementById('saleClientName')?.value || '').trim() || 'Cliente General';
-            const clientNit = (document.getElementById('saleClientNit')?.value || '').trim() || 'S/N';
-            const dateVal = document.getElementById('saleDate')?.value || new Date().toISOString().slice(0, 10);
-            const paymentMethod = document.getElementById('salePaymentMethod')?.value || 'Efectivo';
-
-            const validItems = (formItems.sale || []).filter(i => (i.detail || '').trim() !== '');
-            const subtotal = validItems.reduce((sum, i) => sum + ((Number(i.qty) || 0) * (Number(i.price) || 0)), 0);
-            const disc = parseFloat(document.getElementById('saleDiscountInput')?.value) || 0;
-            const total = Math.max(0, subtotal - disc);
-
-            seedData.salesHistory.unshift({
-                id: 'sale_' + Date.now(),
-                number: formattedNum,
-                date: dateVal,
-                createdAt: new Date().toLocaleString('es-BO'),
-                clientName,
-                clientNit,
-                paymentMethod,
-                discount: disc,
-                total,
-                status: 'ACTIVA',
-                items: validItems.length > 0 ? validItems.map(i => ({ qty: i.qty || 1, detail: i.detail })) : [{ qty: 1, detail: 'Venta realizada' }]
-            });
-
-            // Autoincrementar siempre el contador de Nota de Venta
-            const newNext = nextNum + 1;
-            if (nextNumEl) nextNumEl.value = String(newNext);
-            actualizarDisplaysNumeracion();
-
-            renderizarDatosReales();
-            renderizarCajaYReportes();
-            mostrarMensaje(`Nota de Venta ${formattedNum} confirmada. Siguiente número: ${prefix}${String(newNext).padStart(4, '0')}.`);
-        }
-
-        function anularCotizacionDemo(quoteId) {
-            const q = seedData.quotesHistory.find(x => x.id === quoteId);
-            if (!q) return;
-            q.status = 'ANULADA';
-            // El contador de numeración NO se reduce al anular
-            renderizarDatosReales();
-            mostrarMensaje(`Cotización ${q.number} anulada. La numeración autoincrementable NO retrocede.`);
-        }
-
-        function nuevaCotizacionServicios() {
-            formItems.serviceQuote = [
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 },
-                { productId: '', detail: '', qty: 1, price: 0 }
-            ];
-            document.getElementById('serviceQuoteClientName').value = '';
-            document.getElementById('serviceQuoteClientNit').value = '';
-            document.getElementById('serviceQuoteClientPhone').value = '';
-            const disc = document.getElementById('serviceQuoteDiscountInput');
-            if (disc) disc.value = '0';
-            renderizarTablaFormulario('serviceQuote');
-            mostrarMensaje('Nueva cotización de servicios lista.');
-        }
-
-        let currentInventoryFilter = 'Todos';
-
-        function renderizarDatosReales() {
-            // Contadores de barra superior
-            const navSaleBadge = document.getElementById('navSaleBadge');
-            if (navSaleBadge) navSaleBadge.textContent = seedData.salesHistory.length;
-            const navProdBadge = document.getElementById('navProdBadge');
-            if (navProdBadge) navProdBadge.textContent = seedData.productsDB.length;
-
-            // KPIs de resumen en Base de Datos
-            const totalItemsReg = seedData.productsDB.length;
-            const totalStockUnits = seedData.productsDB.reduce((sum, p) => sum + (Number(p.stock) || 0), 0);
-            const totalStockValue = seedData.productsDB.reduce((sum, p) => sum + ((Number(p.stock) || 0) * (Number(p.price) || 0)), 0);
-            const pendingOrdersCount = seedData.productsDB.filter(p => p.availability === 'A Pedido' && p.orderStatus === 'No Entregado').length;
-
-            const kpiItemsEl = document.getElementById('invKpiItemsCount');
-            if (kpiItemsEl) kpiItemsEl.textContent = totalItemsReg;
-            const kpiUnitsEl = document.getElementById('invKpiStockUnits');
-            if (kpiUnitsEl) kpiUnitsEl.textContent = totalStockUnits;
-            const kpiValEl = document.getElementById('invKpiStockValue');
-            if (kpiValEl) kpiValEl.textContent = formatearBs(totalStockValue);
-            const kpiPendEl = document.getElementById('invKpiPendingOrders');
-            if (kpiPendEl) kpiPendEl.textContent = pendingOrdersCount;
-
-            // Inventario con filtro y búsqueda
-            const qInv = (document.getElementById('inventorySearchInput')?.value || '').toLowerCase().trim();
-            const filteredProds = seedData.productsDB.filter(p => {
-                const matchText = !qInv || `${p.detail} ${p.brand} ${p.model} ${p.color}`.toLowerCase().includes(qInv);
-                const matchFilter =
-                    currentInventoryFilter === 'Todos' ||
-                    (currentInventoryFilter === 'En Stock' && p.availability === 'En Stock') ||
-                    (currentInventoryFilter === 'A Pedido' && p.availability === 'A Pedido') ||
-                    (currentInventoryFilter === 'No Entregado' && p.orderStatus === 'No Entregado') ||
-                    (currentInventoryFilter === 'Entregado' && p.orderStatus === 'Entregado');
-                return matchText && matchFilter;
-            });
-
-            const invBadge = document.getElementById('inventoryCountBadge');
-            if (invBadge) invBadge.textContent = `${filteredProds.length} productos`;
-
-            const invBody = document.getElementById('inventoryTableDemo');
-            if (invBody) {
-                if (filteredProds.length === 0) {
-                    invBody.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400">No hay productos que coincidan con el filtro.</td></tr>`;
-                } else {
-                    invBody.innerHTML = filteredProds.map(p => {
-                        const stockNum = Number(p.stock || 0);
-                        const stockColor = stockNum === 0 ? 'text-rose-600' : 'text-slate-900';
-                        const isEnStock = p.availability === 'En Stock';
-                        const availBadge = isEnStock
-                            ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold whitespace-nowrap">En Stock</span>`
-                            : `<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold whitespace-nowrap">A Pedido</span>`;
-                        const statusText = p.orderStatus || (isEnStock ? 'N/A (En Stock)' : 'No Entregado');
-                        const statusBadge = isEnStock
-                            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-semibold leading-tight text-center">${statusText}</span>`
-                            : `<span class="inline-block px-2 py-0.5 rounded-full ${statusText === 'Entregado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-[10px] font-bold whitespace-nowrap">${statusText}</span>`;
-
-                        return `
-                            <tr class="hover:bg-slate-50/80 transition">
-                                <td class="py-3 px-3 font-bold text-slate-900">${p.detail}</td>
-                                <td class="py-3 px-3 text-slate-600">${p.brand || '-'}</td>
-                                <td class="py-3 px-3 text-slate-600">${p.model || '-'}</td>
-                                <td class="py-3 px-3 text-slate-600">${p.color || '-'}</td>
-                                <td class="py-3 px-3 text-center text-slate-700">${p.unit || 'Pza.'}</td>
-                                <td class="py-3 px-3 text-center">
-                                    <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1 shadow-xs">
-                                        <span class="min-w-[20px] text-center font-extrabold text-xs ${stockColor}">${stockNum}</span>
-                                        <button type="button" onclick="sumarStockProductoDemo('${p.id}', 1)" class="px-1.5 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded transition" title="Sumar +1">+1</button>
-                                        <button type="button" onclick="sumarStockProductoDemo('${p.id}', 5)" class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-bold rounded transition" title="Sumar lote (+5)">+Lote</button>
-                                    </div>
-                                </td>
-                                <td class="py-3 px-3 text-center">${availBadge}</td>
-                                <td class="py-3 px-3 text-center">${statusBadge}</td>
-                                <td class="py-3 px-3 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatearBs(p.price)}</td>
-                                <td class="py-3 px-3 text-center">
-                                    <div class="inline-flex items-center gap-1">
-                                        <button type="button" onclick="enviarProductoAFormulario('quote', '${p.id}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold rounded-lg transition">Cotizar</button>
-                                        <button type="button" onclick="enviarProductoAFormulario('sale', '${p.id}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg transition">Vender</button>
-                                        <button type="button" onclick="editarProductoDBDemo('${p.id}')" class="p-1 text-slate-400 hover:text-blue-600 rounded-lg transition" title="Editar producto"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                        <button type="button" onclick="eliminarProductoDBDemo('${p.id}')" class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition" title="Eliminar producto"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    }).join('');
-                }
-            }
-
-            // Historial de Cotizaciones de Productos
-            const qBadge = document.getElementById('quotesCountBadge');
-            if (qBadge) qBadge.textContent = `${seedData.quotesHistory.length} registro(s)`;
-            const qBody = document.getElementById('quotesHistoryBody');
-            if (qBody) {
-                qBody.innerHTML = seedData.quotesHistory.map(q => {
-                    const summary = (q.items || []).map(i => `${i.qty}x ${i.detail}`).join(', ');
-                    const isCancelled = q.status === 'ANULADA';
-                    const statusBadge = isCancelled
-                        ? `<span class="inline-block ml-1.5 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">ANULADA</span>`
-                        : '';
-                    return `
-                        <tr class="${isCancelled ? 'bg-slate-50/70 opacity-75' : 'hover:bg-slate-50'}">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number}${statusBadge}</td>
-                            <td class="py-2.5 px-3 text-slate-600">${q.date}<br><span class="text-[10px] text-slate-400">${q.savedAt || ''}</span></td>
-                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName}<br><span class="text-[10px] text-slate-500">NIT: ${q.clientNit}</span></td>
-                            <td class="py-2.5 px-3 text-slate-600 max-w-xs truncate" title="${summary}">${summary}</td>
-                            <td class="py-2.5 px-3 text-right font-bold text-blue-700">${formatearBs(q.total)}</td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1.5">
-                                    <button onclick="verPdfCotizacionDemo('${q.id}')" class="px-2 py-1 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg">PDF</button>
-                                    <button onclick="mostrarMensaje('${q.number} cargada en el formulario.')" class="px-2 py-1 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg">Cargar</button>
-                                    ${!isCancelled ? `<button onclick="switchTab('sale'); mostrarMensaje('${q.number} convertida a Nota de Venta.')" class="px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg">A Venta</button>` : ''}
-                                    ${!isCancelled ? `<button onclick="anularCotizacionDemo('${q.id}')" class="px-2 py-1 text-[11px] font-bold text-rose-600 bg-white hover:bg-rose-50 border border-rose-200 rounded-lg">Anular</button>` : ''}
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        function verPdfCotizacionDemo(quoteId) {
-            const q = seedData.quotesHistory.find(x => x.id === quoteId);
-            if (!q) {
-                mostrarMensaje('No se encontró la cotización para generar el PDF.');
-                return;
-            }
-            const bizName = document.getElementById('bizName')?.value || 'MSCONFIG';
-            const bizNit = document.getElementById('bizNit')?.value || '7648278014';
-            const bizSlogan = document.getElementById('bizSlogan')?.value || 'Equipos y Servicios Tecnológicos';
-            const bizPhone = document.getElementById('bizPhone')?.value || '+591 77463893';
-            const bizEmail = document.getElementById('bizEmail')?.value || 'msconfigbeni@gmail.com';
-            const bizAddress = document.getElementById('bizAddress')?.value || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni';
-            const bizSocial1 = document.getElementById('bizSocial1')?.value || 'fb.com/msconfigbeni';
-            const bizSocial2 = document.getElementById('bizSocial2')?.value || 'msconfigbeni';
-
-            const itemsRows = (q.items || []).map((item, idx) => {
-                const qty = Number(item.qty) || 1;
-                const price = Number(item.price) || 0;
-                const sub = qty * price;
-                return `
-                    <tr class="border-b border-slate-200">
-                        <td class="py-2.5 px-2 text-center font-bold text-slate-700">${idx + 1}</td>
-                        <td class="py-2.5 px-2 font-semibold text-slate-900">${item.detail || '-'}</td>
-                        <td class="py-2.5 px-2 text-slate-700">${item.brand || '-'}</td>
-                        <td class="py-2.5 px-2 text-slate-700">${item.model || '-'}</td>
-                        <td class="py-2.5 px-2 text-slate-700">${item.color || '-'}</td>
-                        <td class="py-2.5 px-2 text-center text-slate-700">${item.unit || 'Unidad'}</td>
-                        <td class="py-2.5 px-2 text-center font-bold text-slate-800">${qty}</td>
-                        <td class="py-2.5 px-2 text-right text-slate-800">${price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                        <td class="py-2.5 px-2 text-right font-extrabold text-slate-900">${sub.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            const isCancelled = q.status === 'ANULADA';
-            const subtotalVal = Number(q.subtotal ?? q.total) || 0;
-            const discountVal = Number(q.discount) || 0;
-            const totalVal = Number(q.total) || 0;
-            const titleEl = document.getElementById('pdfModalTitle');
-            if (titleEl) titleEl.textContent = `Vista Previa PDF — ${q.number}`;
-
-            const area = document.getElementById('pdfPrintableArea');
-            if (area) {
-                area.innerHTML = `
-                    <!-- Encabezado con Logo y Datos de Empresa -->
-                    <div class="flex items-start gap-4 pb-4">
-                        <div class="w-20 h-16 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden p-1.5">
-                            <img src="${obtenerLogoActualSrc()}" onerror="this.onerror=null; this.src=MSCONFIG_FALLBACK_LOGO;" alt="${bizName}" class="msconfig-logo-img w-full h-full object-contain">
-                        </div>
-                        <div class="space-y-0.5 text-[11px] text-slate-600 leading-snug">
-                            <h2 class="text-xl font-extrabold text-slate-900 leading-tight">${bizName}</h2>
-                            <p class="text-xs font-semibold text-sky-600">${bizSlogan}</p>
-                            <p><strong>NIT:</strong> ${bizNit} &nbsp;&nbsp; ${bizEmail}</p>
-                            <p>Tel: ${bizPhone}</p>
-                            <p>Dir: ${bizAddress}</p>
-                            <p class="flex flex-wrap items-center gap-x-3 pt-0.5 font-semibold text-slate-700">
-                                <span><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-blue-600 text-white text-[9px] font-bold mr-1">f</span>${bizSocial1}</span>
-                                <span><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded bg-rose-500 text-white text-[9px] font-bold mr-1">ig</span>${bizSocial2}</span>
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Recuadro de Cotización -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs space-y-1">
-                        <span class="inline-block bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md">Cotización</span>
-                        <div class="text-lg font-extrabold text-slate-900">N° ${q.number}</div>
-                        <div class="text-[11px] text-slate-600 space-y-0.5 pt-0.5">
-                            <div>Fecha: <strong class="text-slate-800">${q.date}</strong></div>
-                            <div>Validez: <strong class="text-slate-800">${q.validity || '15 días'}</strong></div>
-                            <div>Tiempo de entrega: <strong class="text-slate-800">${q.deliveryTime || '3 días'}</strong></div>
-                        </div>
-                        ${isCancelled ? `<div class="mt-1 text-[10px] font-extrabold text-rose-600 uppercase">DOCUMENTO ANULADO</div>` : ''}
-                    </div>
-
-                    <div class="border-t-2 border-slate-900 pt-3">
-                        <!-- Datos del Cliente en 3 columnas -->
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <div><span class="text-slate-500 block text-[10px]">Cliente / Razón Social:</span><strong class="text-slate-900">${q.clientName}</strong></div>
-                            <div><span class="text-slate-500 block text-[10px]">NIT / CI:</span><strong class="text-slate-900">${q.clientNit || '-'}</strong></div>
-                            <div><span class="text-slate-500 block text-[10px]">Celular / Contacto:</span><strong class="text-slate-900">${q.clientPhone || '-'}</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Tabla Completa de Productos -->
-                    <table class="w-full text-left border-collapse text-[11px] rounded-xl overflow-hidden border border-slate-200">
-                        <thead>
-                            <tr class="bg-slate-900 text-white uppercase text-[9px] tracking-wider">
-                                <th class="py-2.5 px-2 text-center w-9">NRO.</th>
-                                <th class="py-2.5 px-2">NOMBRE / DETALLE DEL PRODUCTO</th>
-                                <th class="py-2.5 px-2">MARCA</th>
-                                <th class="py-2.5 px-2">MODELO</th>
-                                <th class="py-2.5 px-2">COLOR</th>
-                                <th class="py-2.5 px-2 text-center">UNIDAD</th>
-                                <th class="py-2.5 px-2 text-center w-12">CANT.</th>
-                                <th class="py-2.5 px-2 text-right w-16">P. UNIT.</th>
-                                <th class="py-2.5 px-2 text-right w-18">SUBTOTAL</th>
-                            </tr>
-                        </thead>
-                        <tbody>${itemsRows}</tbody>
-                    </table>
-
-                    <!-- Observaciones y Condiciones -->
-                    <div class="space-y-1.5">
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Observaciones y Condiciones</div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-700 leading-relaxed">
-                            Precios expresados en moneda local. Productos con disponibilidad "A Pedido" sujetos a confirmación de entrega. Gracias por su preferencia.
-                        </div>
-                    </div>
-
-                    <!-- Resumen de Totales -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs">
-                        <div class="flex justify-between items-center text-slate-600">
-                            <span>Subtotal:</span>
-                            <strong class="text-slate-900">${formatearBs(subtotalVal)}</strong>
-                        </div>
-                        <div class="flex justify-between items-center text-slate-600">
-                            <span>Descuento:</span>
-                            <strong class="text-slate-900">${formatearBs(discountVal)}</strong>
-                        </div>
-                        <div class="flex justify-between items-center pt-2 border-t border-slate-300 text-sm">
-                            <span class="font-extrabold text-slate-900 uppercase">Total General:</span>
-                            <span class="font-extrabold text-blue-600 text-base">${formatearBs(totalVal)}</span>
-                        </div>
-                    </div>
-                `;
-            }
-            document.getElementById('pdfPreviewModal')?.classList.remove('hidden');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-            aplicarFallbackLogoMSCONFIG();
-        }
-
-        function cerrarModalPdf() {
-            document.getElementById('pdfPreviewModal')?.classList.add('hidden');
-        }
-
-        function descargarPdfDirecto() {
-            const area = document.getElementById('pdfPrintableArea');
-            if (!area) return;
-            const titleText = (document.getElementById('pdfModalTitle')?.textContent || 'cotizacion_msconfig').replace(/[^a-zA-Z0-9_-]/g, '_');
-            if (typeof html2pdf === 'undefined') {
-                mostrarMensaje('La librería PDF aún está cargando. Intenta nuevamente en un segundo.');
-                return;
-            }
-
-            // Expandir temporalmente el área visible sin clonar a position:fixed (evita PDF en blanco en html2canvas)
-            const prevMaxHeight = area.style.maxHeight;
-            const prevOverflow = area.style.overflow;
-            const hadMaxHClass = area.classList.contains('max-h-[75vh]');
-            const hadOverflowClass = area.classList.contains('overflow-y-auto');
-
-            area.classList.remove('max-h-[75vh]', 'overflow-y-auto');
-            area.style.maxHeight = 'none';
-            area.style.overflow = 'visible';
-
-            const restaurarEstilos = () => {
-                area.style.maxHeight = prevMaxHeight;
-                area.style.overflow = prevOverflow;
-                if (hadMaxHClass) area.classList.add('max-h-[75vh]');
-                if (hadOverflowClass) area.classList.add('overflow-y-auto');
-            };
-
-            const opt = {
-                margin: [8, 8, 8, 8],
-                filename: `${titleText}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    scrollY: 0,
-                    scrollX: 0
-                },
-                jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
-            };
-
-            setTimeout(() => {
-                html2pdf().set(opt).from(area).save().then(() => {
-                    restaurarEstilos();
-                    mostrarMensaje(`PDF "${titleText}.pdf" descargado completo en tu equipo.`);
-                }).catch(() => {
-                    restaurarEstilos();
-                    mostrarMensaje('No se pudo generar el PDF automáticamente.');
-                });
-            }, 150);
-        }
-
-        function imprimirPdfActual() {
-            const area = document.getElementById('pdfPrintableArea');
-            if (!area) return;
-            window.print();
-        }
-
-        function cerrarSesionDemo() {
-            document.getElementById('loginScreen')?.classList.remove('hidden');
-            const passEl = document.getElementById('loginPassword');
-            if (passEl) passEl.value = '';
-            document.getElementById('loginErrorMsg')?.classList.add('hidden');
-            mostrarMensaje('Sesión cerrada.');
-        }
-
-        let currentDemoRole = 'superadmin';
-        let usersDBDemo = [
-            { id: 'u_super', username: 'superadmin', role: 'superadmin', active: true },
-            { id: 'u_admin', username: 'admin', role: 'admin', active: true }
-        ];
-
-        function renderizarUsuariosDemo() {
-            const tbody = document.getElementById('usersTableBody');
-            const badge = document.getElementById('usersCountBadge');
-            if (badge) badge.textContent = `${usersDBDemo.length} usuario(s)`;
-            if (!tbody) return;
-            const isSuper = currentDemoRole === 'superadmin';
-
-            tbody.innerHTML = usersDBDemo.map(u => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-3 font-bold text-slate-900">${u.username}</td>
-                    <td class="py-2.5 px-3">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === 'superadmin' ? 'bg-indigo-100 text-indigo-700' : 'bg-blue-100 text-blue-700'}">${u.role}</span>
-                    </td>
-                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Activo</span></td>
-                    <td class="py-2.5 px-3 text-center">
-                        ${isSuper && u.username !== 'superadmin'
-                            ? `<button type="button" onclick="eliminarUsuarioDemo('${u.id}')" class="text-xs font-bold text-rose-600 hover:underline">Eliminar</button>`
-                            : `<span class="text-[11px] text-slate-400">${u.username === 'superadmin' ? 'Principal' : 'Solo lectura'}</span>`
-                        }
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function agregarUsuarioDemo(event) {
-            event.preventDefault();
-            if (currentDemoRole !== 'superadmin') {
-                mostrarMensaje('Solo el superadmin puede agregar nuevos usuarios.');
-                return;
-            }
-            const username = document.getElementById('newUsername').value.trim();
-            const role = document.getElementById('newUserRole').value;
-            if (!username) return;
-            if (usersDBDemo.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-                mostrarMensaje(`El usuario "${username}" ya existe.`);
-                return;
-            }
-            usersDBDemo.push({ id: 'u_' + Date.now(), username, role, active: true });
-            document.getElementById('addUserForm').reset();
-            renderizarUsuariosDemo();
-            mostrarMensaje(`Usuario "${username}" (${role}) agregado correctamente.`);
-        }
-
-        function eliminarUsuarioDemo(id) {
-            if (currentDemoRole !== 'superadmin') return;
-            usersDBDemo = usersDBDemo.filter(u => u.id !== id);
-            renderizarUsuariosDemo();
-            mostrarMensaje('Usuario eliminado del sistema.');
-        }
-
-        function cambiarMiContrasenaDemo(event) {
-            event.preventDefault();
-            const newPass = document.getElementById('myNewPass').value;
-            if (newPass.length < 4) {
-                mostrarMensaje('La nueva contraseña debe tener al menos 4 caracteres.');
-                return;
-            }
-            document.getElementById('myCurrentPass').value = '';
-            document.getElementById('myNewPass').value = '';
-            mostrarMensaje(`Contraseña de "${currentDemoRole}" actualizada correctamente.`);
-        }
-
-        // ===== CAJA Y REPORTES =====
-        let currentReportView = 'money';
-
-        function cambiarVistaCaja(vista) {
-            currentReportView = vista;
-            ['money', 'sales', 'units'].forEach(v => {
-                const kpi = document.getElementById('kpi-' + v);
-                if (kpi) {
-                    if (v === vista) {
-                        kpi.classList.add('border-2', 'border-emerald-500');
-                        kpi.classList.remove('border-slate-200');
-                    } else {
-                        kpi.classList.remove('border-2', 'border-emerald-500');
-                        kpi.classList.add('border-slate-200');
-                    }
-                }
-                const tabBtn = document.getElementById('tabReport-' + v);
-                if (tabBtn) {
-                    tabBtn.className = v === vista
-                        ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white text-emerald-950 shadow transition'
-                        : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-emerald-100 hover:bg-emerald-800 transition';
-                }
-            });
-            renderizarCajaYReportes();
-        }
-
-        function renderizarCajaYReportes() {
-            const activeSales = seedData.salesHistory.filter(s => s.status !== 'ANULADA');
-            const cancelledSales = seedData.salesHistory.filter(s => s.status === 'ANULADA');
-
-            const totalMoney = activeSales.reduce((sum, s) => sum + (Number(s.total) || 0), 0);
-            const totalDiscounts = activeSales.reduce((sum, s) => sum + (Number(s.discount) || 0), 0);
-            const totalUnits = activeSales.reduce((sum, s) => {
-                return sum + (s.items || []).reduce((a, i) => a + (Number(i.qty) || 0), 0);
-            }, 0);
-            const avgTicket = activeSales.length > 0 ? totalMoney / activeSales.length : 0;
-
-            const kpiMoney = document.getElementById('kpiTotalMoney');
-            if (kpiMoney) kpiMoney.textContent = formatearBs(totalMoney);
-            const kpiSales = document.getElementById('kpiSalesCount');
-            if (kpiSales) kpiSales.textContent = activeSales.length;
-            const kpiSalesSub = document.getElementById('kpiSalesSub');
-            if (kpiSalesSub) kpiSalesSub.textContent = `${activeSales.length} confirmada(s) • ${cancelledSales.length} anulada(s)`;
-            const kpiUnits = document.getElementById('kpiUnitsCount');
-            if (kpiUnits) kpiUnits.textContent = totalUnits;
-            const kpiUnitsSub = document.getElementById('kpiUnitsSub');
-            if (kpiUnitsSub) kpiUnitsSub.textContent = `${totalUnits} unid. • Ticket prom: ${formatearBs(avgTicket)}`;
-            const kpiDisc = document.getElementById('kpiDiscountsTotal');
-            if (kpiDisc) kpiDisc.textContent = formatearBs(totalDiscounts);
-            const kpiDiscSub = document.getElementById('kpiDiscountsSub');
-            if (kpiDiscSub) kpiDiscSub.textContent = `Subtotal bruto: ${formatearBs(totalMoney + totalDiscounts)}`;
-
-            const tbody = document.getElementById('reportsDetailBody');
-            if (tbody) {
-                if (activeSales.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay ventas confirmadas para mostrar.</td></tr>`;
-                } else {
-                    tbody.innerHTML = activeSales.map(s => {
-                        const qtySum = (s.items || []).reduce((a, i) => a + (Number(i.qty) || 0), 0);
-                        const summary = (s.items || []).map(i => `${i.qty}x ${i.detail}`).join(', ') || 'Venta';
-                        return `
-                            <tr class="hover:bg-emerald-50/40">
-                                <td class="py-3 px-4">
-                                    <div class="font-extrabold text-slate-900">${s.number}</div>
-                                    <div class="text-[11px] text-slate-400">${s.date}</div>
-                                </td>
-                                <td class="py-3 px-4 text-slate-700">${summary}</td>
-                                <td class="py-3 px-4 text-center font-extrabold text-slate-900">${qtySum}</td>
-                                <td class="py-3 px-4">
-                                    <div class="font-semibold text-slate-800">${s.clientName}</div>
-                                    <div class="text-[11px] text-slate-400">NIT/CI: ${s.clientNit}</div>
-                                </td>
-                                <td class="py-3 px-4 text-center">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${s.paymentMethod || 'Efectivo'}</span>
-                                </td>
-                                <td class="py-3 px-4 text-right font-extrabold text-emerald-700">${formatearBs(s.total)}</td>
-                            </tr>
-                        `;
-                    }).join('');
-                }
-            }
-
-            const fUnits = document.getElementById('reportsFooterUnits');
-            if (fUnits) fUnits.textContent = `${totalUnits} unid.`;
-            const fSales = document.getElementById('reportsFooterSales');
-            if (fSales) fSales.textContent = `${activeSales.length} venta(s) confirmada(s)`;
-            const fTotal = document.getElementById('reportsFooterTotal');
-            if (fTotal) fTotal.textContent = formatearBs(totalMoney);
-
-            const breakdownGrid = document.getElementById('paymentBreakdownGrid');
-            if (breakdownGrid) {
-                const byMethod = {};
-                activeSales.forEach(s => {
-                    const m = s.paymentMethod || 'Efectivo';
-                    byMethod[m] = (byMethod[m] || 0) + (Number(s.total) || 0);
-                });
-                const entries = Object.entries(byMethod);
-                breakdownGrid.innerHTML = entries.length === 0
-                    ? `<div class="col-span-full text-xs text-slate-400 py-2">Sin movimientos confirmados.</div>`
-                    : entries.map(([method, amount]) => `
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${method}</span>
-                            <div class="text-lg font-extrabold text-slate-900 mt-1">${formatearBs(amount)}</div>
-                        </div>
-                    `).join('');
-            }
-        }
-
-        function switchTab(tab) {
-            ['quote', 'serviceQuote', 'sale', 'reports', 'inventory', 'business', 'files', 'firebase'].forEach(t => {
-                document.getElementById('tab-' + t)?.classList.add('hidden');
-                const btn = document.getElementById('btn-' + t);
-                if (btn) btn.classList.remove('tab-active');
-            });
-            document.getElementById('tab-' + tab)?.classList.remove('hidden');
-            document.getElementById('btn-' + tab)?.classList.add('tab-active');
-            if (tab === 'reports') renderizarCajaYReportes();
-            if (tab === 'inventory') renderizarDatosReales();
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+        function fmt(val) {
+            const n = parseFloat(val) || 0;
+            return 'Bs. ' + n.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         let toastTimer = null;
-        function mostrarMensaje(texto) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            if (!toast || !toastText) return;
-            toastText.textContent = texto;
-            toast.classList.remove('hidden');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        function mostrarToast(msg) {
+            const el = document.getElementById('toastMsg');
+            const tx = document.getElementById('toastText');
+            if (!el || !tx) return;
+            tx.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
 
-        function actualizarSelectoresYTablaClientes() {
-            const badge = document.getElementById('clientsCountBadge');
-            if (badge) badge.textContent = `${clientesDemo.length} registrado(s)`;
-            const tbody = document.getElementById('clientsTableDemo');
-            if (tbody) {
-                tbody.innerHTML = clientesDemo.length === 0
-                    ? `<tr><td colspan="4" class="py-5 text-center text-slate-400">No hay clientes registrados.</td></tr>`
-                    : clientesDemo.map(c => `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-4 font-semibold text-slate-900">${c.name}</td>
-                            <td class="py-2.5 px-4 text-slate-700">${c.nit}</td>
-                            <td class="py-2.5 px-4 text-slate-600">${c.phone || '-'}</td>
-                            <td class="py-2.5 px-4 text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">${c.status || 'Al día'}</span></td>
-                        </tr>
-                    `).join('');
+        function actualizarNumeracion() {
+            const qPref = state.biz.quotePrefix || 'COT-';
+            const srvPref = state.biz.servicePrefix || 'SRV-';
+            const sPref = state.biz.salePrefix || 'NV-';
+            const qNum = qPref + String(state.biz.quoteNext || 1).padStart(4, '0');
+            const srvNum = srvPref + String(state.biz.serviceNext || 1).padStart(4, '0');
+            const sNum = sPref + String(state.biz.saleNext || 1).padStart(4, '0');
+            const qEl = document.getElementById('quoteNumberDisplay');
+            if (qEl) qEl.textContent = 'N° ' + qNum;
+            const srvEl = document.getElementById('serviceNumberDisplay');
+            if (srvEl) srvEl.textContent = 'N° ' + srvNum;
+            const sEl = document.getElementById('saleNumberDisplay');
+            if (sEl) sEl.textContent = 'N° ' + sNum;
+
+            const bizName = document.getElementById('bizName');
+            if (bizName) bizName.value = state.biz.name || 'MSCONFIG';
+            const bizNit = document.getElementById('bizNit');
+            if (bizNit) bizNit.value = state.biz.nit || '7648278014';
+            const bizPhone = document.getElementById('bizPhone');
+            if (bizPhone) bizPhone.value = state.biz.phone || '+591 77463893';
+            const bizEmail = document.getElementById('bizEmail');
+            if (bizEmail) bizEmail.value = state.biz.email || 'msconfigbeni@gmail.com';
+            const bizFb = document.getElementById('bizFb');
+            if (bizFb) bizFb.value = state.biz.facebook || 'fb.com/msconfigbeni';
+            const bizIg = document.getElementById('bizIg');
+            if (bizIg) bizIg.value = state.biz.instagram || '@msconfigbeni';
+            const bizQPref = document.getElementById('bizQuotePrefix');
+            if (bizQPref) bizQPref.value = qPref;
+            const bizQNext = document.getElementById('bizQuoteNext');
+            if (bizQNext) bizQNext.value = state.biz.quoteNext || 1;
+            const bizSrvPref = document.getElementById('bizServicePrefix');
+            if (bizSrvPref) bizSrvPref.value = srvPref;
+            const bizSrvNext = document.getElementById('bizServiceNext');
+            if (bizSrvNext) bizSrvNext.value = state.biz.serviceNext || 1;
+            const bizSPref = document.getElementById('bizSalePrefix');
+            if (bizSPref) bizSPref.value = sPref;
+            const bizSNext = document.getElementById('bizSaleNext');
+            if (bizSNext) bizSNext.value = state.biz.saleNext || 1;
+
+            const hdrName = document.getElementById('hdrBizName');
+            if (hdrName) hdrName.textContent = state.biz.name || 'MSCONFIG';
+            const hdrNit = document.getElementById('hdrBizNit');
+            if (hdrNit) hdrNit.textContent = state.biz.nit || '7648278014';
+            const hdrPhone = document.getElementById('hdrBizPhone');
+            if (hdrPhone) hdrPhone.textContent = state.biz.phone || '+591 77463893';
+
+            // Sincronizar datos de la empresa en los membretes de todos los formularios
+            document.querySelectorAll('.biz-name-text').forEach(el => el.textContent = state.biz.name || 'MSCONFIG');
+            document.querySelectorAll('.biz-nit-text').forEach(el => el.textContent = state.biz.nit || '7648278014');
+            document.querySelectorAll('.biz-phone-text').forEach(el => el.textContent = state.biz.phone || '+591 77463893');
+            document.querySelectorAll('.biz-email-text').forEach(el => el.textContent = state.biz.email || 'msconfigbeni@gmail.com');
+            document.querySelectorAll('.biz-address-text').forEach(el => el.textContent = state.biz.address || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni');
+            document.querySelectorAll('.biz-fb-text').forEach(el => el.textContent = state.biz.facebook || 'fb.com/msconfigbeni');
+            document.querySelectorAll('.biz-ig-text').forEach(el => el.textContent = state.biz.instagram || '@msconfigbeni');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById('tab-' + tab);
+            if (panel) panel.classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/10 shrink-0 flex items-center gap-1.5';
+            });
+            const activeBtn = document.getElementById('tabBtn-' + tab);
+            if (activeBtn) {
+                activeBtn.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 flex items-center gap-1.5';
             }
+            if (tab === 'reports' && typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            if (tab === 'inventory' && typeof renderInventarioTabla === 'function') renderInventarioTabla();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function actualizarSlide() {
+            const s = slides[currentSlide] || slides[0];
+            const b = document.getElementById('loginSlideBadge');
+            const t = document.getElementById('loginSlideTitle');
+            const d = document.getElementById('loginSlideDesc');
+            if (b) b.textContent = s.badge;
+            if (t) t.textContent = s.title;
+            if (d) d.textContent = s.desc;
+
+            const bg = document.getElementById('loginSlideBg');
+            if (bg) {
+                try {
+                    const imgs = JSON.parse(localStorage.getItem('msconfig_slide_imgs') || '["","",""]');
+                    bg.style.backgroundImage = imgs[currentSlide] ? `url('${imgs[currentSlide]}')` : '';
+                } catch (e) {}
+            }
+            document.querySelectorAll('.login-dot').forEach((dot, i) => {
+                dot.className = i === currentSlide
+                    ? 'login-dot h-1.5 w-6 rounded-full bg-sky-400 transition-all'
+                    : 'login-dot h-1.5 w-2 rounded-full bg-white/30 transition-all';
+            });
+        }
+        function irASlideLogin(i) { currentSlide = i; actualizarSlide(); }
+        function moverSlideLogin(dir) { currentSlide = (currentSlide + dir + slides.length) % slides.length; actualizarSlide(); }
+
+        function toggleVerPasswordLogin() {
+            const inp = document.getElementById('loginPassword');
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+
+        function iniciarSesionDemo(e) {
+            e.preventDefault();
+            const errBox = document.getElementById('loginErrorBox');
+            const lockBox = document.getElementById('loginLockBox');
+            if (Date.now() < loginLockUntil) {
+                if (lockBox) {
+                    lockBox.textContent = 'Demasiados intentos fallidos. Intenta de nuevo en unos minutos.';
+                    lockBox.classList.remove('hidden');
+                }
+                return;
+            }
+            const u = document.getElementById('loginUsername')?.value.trim();
+            const p = document.getElementById('loginPassword')?.value;
+            const ok = (state.usersDB || []).some(x => x.user === u && x.pass === p);
+            if (!ok) {
+                loginFails++;
+                if (loginFails >= 3) loginLockUntil = Date.now() + 10 * 60 * 1000;
+                if (errBox) {
+                    errBox.textContent = 'Usuario o contraseña incorrectos.';
+                    errBox.classList.remove('hidden');
+                }
+                return;
+            }
+            loginFails = 0;
+            if (errBox) errBox.classList.add('hidden');
+            if (lockBox) lockBox.classList.add('hidden');
+            document.getElementById('loginScreen')?.classList.add('hidden');
+            document.getElementById('mainApp')?.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function cerrarSesionDemo() {
+            document.getElementById('mainApp')?.classList.add('hidden');
+            document.getElementById('loginScreen')?.classList.remove('hidden');
+        }
+
+        function renderRows(type) {
+            const isQuote = type === 'quote';
+            const isService = type === 'service';
+            const rows = isQuote ? state.quoteRows : (isService ? state.serviceRows : state.saleRows);
+            const body = document.getElementById(isQuote ? 'quoteRowsBody' : (isService ? 'serviceRowsBody' : 'saleRowsBody'));
+            const totalEl = document.getElementById(isQuote ? 'quoteTotalDisplay' : (isService ? 'serviceTotalDisplay' : 'saleTotalDisplay'));
+            if (!body) return;
+
+            let subtotal = 0;
+            body.innerHTML = rows.map((r, i) => {
+                const sub = (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0);
+                subtotal += sub;
+                if (isQuote) {
+                    const hasMax = (typeof r.maxStock === 'number') && r.stock !== 'A Pedido' && r.stock !== 'Manual';
+                    let stockDisplay = `<span class="text-slate-500 font-semibold text-[11px]">${r.stock || 'Manual'}</span>`;
+                    if (hasMax) {
+                        const rem = Math.max(0, r.maxStock - (parseInt(r.qty, 10) || 0));
+                        stockDisplay = rem === 0
+                            ? `<span class="text-rose-600 font-extrabold text-[11px]">0 Stock</span>`
+                            : `<span class="text-emerald-600 font-bold text-[11px]">${rem} en stock</span>`;
+                    }
+                    return `<tr class="hover:bg-slate-50">
+                        <td class="py-2 px-2 text-center font-bold text-slate-500">${i + 1}</td>
+                        <td class="py-2 px-2 relative">
+                            <input value="${(r.detail || '').replace(/"/g, '&quot;')}" onclick="mostrarSugerenciasProducto(${i}, this.value)" onfocus="mostrarSugerenciasProducto(${i}, this.value)" onblur="ocultarSugerenciasProducto(${i})" oninput="state.quoteRows[${i}].detail=this.value;mostrarSugerenciasProducto(${i}, this.value)" placeholder="Escribe producto o clic..." class="w-full px-2 py-1 text-xs bg-transparent border border-transparent focus:border-blue-400 focus:bg-white rounded focus:outline-none">
+                            <div id="quoteSuggest-${i}" class="hidden absolute left-2 right-2 top-full z-50 mt-0.5 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-56 overflow-y-auto min-w-[260px]"></div>
+                        </td>
+                        <td class="py-2 px-2"><input value="${(r.brand || '').replace(/"/g, '&quot;')}" oninput="state.quoteRows[${i}].brand=this.value" placeholder="Marca" class="w-full px-1.5 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                        <td class="py-2 px-2"><input value="${(r.model || '').replace(/"/g, '&quot;')}" oninput="state.quoteRows[${i}].model=this.value" placeholder="Modelo" class="w-full px-1.5 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                        <td class="py-2 px-2"><input value="${(r.color || '').replace(/"/g, '&quot;')}" oninput="state.quoteRows[${i}].color=this.value" placeholder="Color" class="w-full px-1.5 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                        <td class="py-2 px-2"><input value="${(r.unit || 'Unidad').replace(/"/g, '&quot;')}" oninput="state.quoteRows[${i}].unit=this.value" class="w-16 px-1.5 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                        <td class="py-2 px-2"><input type="number" min="0" ${hasMax ? `max="${r.maxStock}"` : ''} value="${r.qty ?? 1}" oninput="actualizarCantidadCotizacion(${i}, this.value)" class="w-14 mx-auto block text-center px-1 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                        <td class="py-2 px-2"><input type="number" min="0" step="0.01" value="${r.price || 0}" oninput="state.quoteRows[${i}].price=parseFloat(this.value)||0;renderRows('quote')" class="w-20 ml-auto block text-right px-1.5 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                        <td class="py-2 px-2 text-center">${stockDisplay}</td>
+                        <td class="py-2 px-2 text-right font-extrabold text-slate-900">${sub.toFixed(2)}</td>
+                        <td class="py-2 px-2 text-center"><button type="button" onclick="state.quoteRows.splice(${i},1);renderRows('quote')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>
+                    </tr>`;
+                }
+                if (isService) {
+                    return `<tr class="hover:bg-slate-50">
+                        <td class="py-2 px-2 text-center font-bold text-slate-500">${i + 1}</td>
+                        <td class="py-2 px-2"><input value="${(r.detail || '').replace(/"/g, '&quot;')}" oninput="state.serviceRows[${i}].detail=this.value" placeholder="Descripción del servicio..." class="w-full px-2 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="${r.qty ?? 1}" oninput="actualizarCalculoServicio(${i}, 'qty', this.value)" class="w-16 mx-auto block text-center px-1 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                        <td class="py-2 px-2"><input type="number" min="0" step="0.01" value="${r.price ?? 0}" oninput="actualizarCalculoServicio(${i}, 'price', this.value)" class="w-24 ml-auto block text-right px-1.5 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                        <td id="serviceRowSub-${i}" class="py-2 px-2 text-right font-extrabold text-slate-900">${sub.toFixed(2)}</td>
+                        <td class="py-2 px-2 text-center"><button type="button" onclick="state.serviceRows.splice(${i},1);renderRows('service')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>
+                    </tr>`;
+                }
+                return `<tr class="hover:bg-slate-50">
+                    <td class="py-2 px-2 text-center font-bold text-slate-500">${i + 1}</td>
+                    <td class="py-2 px-2"><input value="${(r.detail || '').replace(/"/g, '&quot;')}" oninput="state.saleRows[${i}].detail=this.value" placeholder="Producto o servicio..." class="w-full px-2 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                    <td class="py-2 px-2 text-center"><input value="${(r.unit || 'Unidad').replace(/"/g, '&quot;')}" oninput="state.saleRows[${i}].unit=this.value" class="w-20 mx-auto block text-center px-1 py-1 text-xs bg-transparent focus:bg-white rounded focus:outline-none"></td>
+                    <td class="py-2 px-2"><input type="number" min="0" step="1" value="${r.qty ?? 1}" oninput="state.saleRows[${i}].qty=parseFloat(this.value)||0;renderRows('sale')" class="w-16 mx-auto block text-center px-1 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                    <td class="py-2 px-2"><input type="number" min="0" step="0.01" value="${r.price ?? 0}" oninput="state.saleRows[${i}].price=parseFloat(this.value)||0;renderRows('sale')" class="w-24 ml-auto block text-right px-1.5 py-1 text-xs font-bold bg-slate-50 border border-slate-200 rounded"></td>
+                    <td class="py-2 px-2 text-right font-extrabold text-slate-900">${sub.toFixed(2)}</td>
+                    <td class="py-2 px-2 text-center"><button type="button" onclick="state.saleRows.splice(${i},1);renderRows('sale')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>
+                </tr>`;
+            }).join('');
+
+            if (isQuote) {
+                if (totalEl) totalEl.textContent = fmt(subtotal);
+            } else if (isService) {
+                const disc = parseFloat(document.getElementById('serviceDiscountInput')?.value) || 0;
+                const subEl = document.getElementById('serviceSubtotalDisplay');
+                if (subEl) subEl.textContent = fmt(subtotal);
+                if (totalEl) totalEl.textContent = fmt(Math.max(0, subtotal - disc));
+            } else {
+                const disc = parseFloat(document.getElementById('saleDiscountInput')?.value) || 0;
+                const subEl = document.getElementById('saleSubtotalDisplay');
+                if (subEl) subEl.textContent = fmt(subtotal);
+                if (totalEl) totalEl.textContent = fmt(Math.max(0, subtotal - disc));
+            }
+        }
+        function seleccionarProductoSugerido(rowIdx, prodIdx) {
+            const p = state.productsDB[prodIdx];
+            if (!p || !state.quoteRows[rowIdx]) return;
+            const avail = p.avail || 'En Stock';
+            const qtyStock = parseInt(p.qty, 10) || 0;
+            const isAPedido = avail === 'A Pedido';
+            state.quoteRows[rowIdx] = {
+                detail: p.detail || '',
+                brand: p.brand || '',
+                model: p.model || '',
+                color: p.color || '',
+                unit: p.unit || 'Unidad',
+                qty: isAPedido ? 1 : (qtyStock > 0 ? 1 : 0),
+                price: parseFloat(p.price) || 0,
+                stock: isAPedido ? 'A Pedido' : `${qtyStock} en stock`,
+                maxStock: isAPedido ? null : qtyStock
+            };
+            renderRows('quote');
+            mostrarToast(`"${p.detail}" cargado desde Base de Datos.`);
+        }
+        function actualizarCantidadCotizacion(idx, val) {
+            const r = state.quoteRows[idx];
+            if (!r) return;
+            let qty = parseInt(val, 10);
+            if (isNaN(qty) || qty < 0) qty = 0;
+            const hasMax = (typeof r.maxStock === 'number') && r.stock !== 'A Pedido' && r.stock !== 'Manual';
+            if (hasMax && qty > r.maxStock) {
+                qty = r.maxStock;
+                mostrarToast(`Stock máximo disponible: ${r.maxStock} unidad(es).`);
+            }
+            r.qty = qty;
+            renderRows('quote');
+        }
+        function agregarFilaForm(type) {
+            if (type === 'quote') state.quoteRows.push({ detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null });
+            else if (type === 'service') state.serviceRows.push({ detail: '', qty: 1, price: 0 });
+            else state.saleRows.push({ detail: '', unit: 'Unidad', qty: 1, price: 0 });
+            renderRows(type);
+        }
+        function actualizarCalculoServicio(idx, field, val) {
+            const row = state.serviceRows[idx];
+            if (!row) return;
+            row[field] = val === '' ? 0 : (parseFloat(val) || 0);
+            const rowSub = (parseFloat(row.qty) || 0) * (parseFloat(row.price) || 0);
+            const rowSubEl = document.getElementById(`serviceRowSub-${idx}`);
+            if (rowSubEl) rowSubEl.textContent = rowSub.toFixed(2);
+
+            const subtotal = state.serviceRows.reduce((s, r) => s + (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0), 0);
+            const disc = parseFloat(document.getElementById('serviceDiscountInput')?.value) || 0;
+            const subEl = document.getElementById('serviceSubtotalDisplay');
+            const totalEl = document.getElementById('serviceTotalDisplay');
+            if (subEl) subEl.textContent = fmt(subtotal);
+            if (totalEl) totalEl.textContent = fmt(Math.max(0, subtotal - disc));
+        }
+        function mostrarSugerenciasProducto(rowIdx, query) {
+            const box = document.getElementById(`quoteSuggest-${rowIdx}`);
+            if (!box) return;
+            const q = (query || '').toLowerCase().trim();
+            const matches = (state.productsDB || []).map((p, pIdx) => ({ p, pIdx })).filter(({ p }) => {
+                if (!q) return true;
+                const hay = `${p.detail || ''} ${p.brand || ''} ${p.model || ''} ${p.color || ''}`.toLowerCase();
+                return hay.includes(q);
+            }).slice(0, 15);
+
+            if (!matches.length) {
+                box.innerHTML = `<div class="px-3 py-2 text-[11px] text-slate-400">Sin coincidencias en Base de Datos</div>`;
+            } else {
+                box.innerHTML = matches.map(({ p, pIdx }) => {
+                    const qty = parseInt(p.qty, 10) || 0;
+                    const avail = p.avail || 'En Stock';
+                    const badge = avail === 'A Pedido'
+                        ? `<span class="text-amber-600 font-bold">A Pedido</span>`
+                        : `<span class="${qty > 0 ? 'text-emerald-600' : 'text-rose-600'} font-bold">${qty} en stock</span>`;
+                    return `<div onmousedown="seleccionarProductoSugerido(${rowIdx}, ${pIdx})" class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 truncate">${p.detail || '-'}</div>
+                            <div class="text-[10px] text-slate-500 truncate">${[p.brand, p.model, p.color].filter(Boolean).join(' • ') || 'Sin marca/modelo'}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="font-extrabold text-blue-700">${fmt(p.price)}</div>
+                            <div class="text-[10px]">${badge}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            box.classList.remove('hidden');
+        }
+        function ocultarSugerenciasProducto(rowIdx) {
+            setTimeout(() => {
+                const box = document.getElementById(`quoteSuggest-${rowIdx}`);
+                if (box) box.classList.add('hidden');
+            }, 200);
+        }
+        function guardarClienteAuto(name, nit, phone) {
+            const n = (name || '').trim();
+            if (!n || n.toLowerCase() === 'cliente general') return;
+            if (!Array.isArray(state.clientsDB)) state.clientsDB = [];
+            const cleanNit = (nit || '').trim();
+            const cleanPhone = (phone || '').trim();
+            const existing = state.clientsDB.find(c =>
+                (cleanNit && cleanNit !== '-' && cleanNit.toUpperCase() !== 'S/N' && c.nit === cleanNit) ||
+                c.name.toLowerCase() === n.toLowerCase()
+            );
+            if (existing) {
+                existing.name = n;
+                if (cleanNit && cleanNit !== '-') existing.nit = cleanNit;
+                if (cleanPhone && cleanPhone !== '-') existing.phone = cleanPhone;
+            } else {
+                state.clientsDB.unshift({
+                    id: 'c_' + Date.now(),
+                    name: n,
+                    nit: (cleanNit && cleanNit !== '-') ? cleanNit : '',
+                    phone: (cleanPhone && cleanPhone !== '-') ? cleanPhone : ''
+                });
+            }
+        }
+        function mostrarSugerenciasCliente(prefix, query) {
+            const box = document.getElementById(`clientSuggest-${prefix}`);
+            if (!box) return;
+            const list = state.clientsDB || [];
+            const q = (query || '').toLowerCase().trim();
+            const matches = list.filter(c => {
+                if (!q) return true;
+                return `${c.name || ''} ${c.nit || ''} ${c.phone || ''}`.toLowerCase().includes(q);
+            }).slice(0, 10);
+            if (!matches.length) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.innerHTML = matches.map(c => {
+                const idx = list.indexOf(c);
+                return `<div onmousedown="seleccionarClienteSugerido('${prefix}', ${idx})" class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b border-slate-100 last:border-b-0 text-xs">
+                    <div class="font-bold text-slate-900">${c.name || '-'}</div>
+                    <div class="text-[10px] text-slate-500">NIT/CI: <strong>${c.nit || 'S/N'}</strong> • Cel: <strong>${c.phone || '-'}</strong></div>
+                </div>`;
+            }).join('');
+            box.classList.remove('hidden');
+        }
+        function ocultarSugerenciasCliente(prefix) {
+            setTimeout(() => {
+                const box = document.getElementById(`clientSuggest-${prefix}`);
+                if (box) box.classList.add('hidden');
+            }, 200);
+        }
+        function seleccionarClienteSugerido(prefix, idx) {
+            const c = (state.clientsDB || [])[idx];
+            if (!c) return;
+            const nameEl = document.getElementById(`${prefix}ClientName`);
+            const nitEl = document.getElementById(`${prefix}ClientNit`);
+            const phoneEl = document.getElementById(`${prefix}ClientPhone`);
+            if (nameEl) nameEl.value = c.name || '';
+            if (nitEl) nitEl.value = c.nit || '';
+            if (phoneEl) phoneEl.value = c.phone || '';
+            const box = document.getElementById(`clientSuggest-${prefix}`);
+            if (box) box.classList.add('hidden');
+            mostrarToast(`Cliente "${c.name}" cargado.`);
+        }
+        function guardarCotizacion() {
+            const qPref = state.biz.quotePrefix || 'COT-';
+            const num = qPref + String(state.biz.quoteNext || 1).padStart(4, '0');
+            const total = state.quoteRows.reduce((s, r) => s + (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0), 0);
+            const cName = document.getElementById('quoteClientName').value.trim() || 'Cliente General';
+            const cNit = document.getElementById('quoteClientNit').value.trim() || '-';
+            const cPhone = document.getElementById('quoteClientPhone').value.trim() || '-';
+            guardarClienteAuto(cName, cNit, cPhone);
+            state.quotesHistory.unshift({
+                id: 'q_' + Date.now(),
+                number: num,
+                date: document.getElementById('quoteDate').value || new Date().toISOString().slice(0, 10),
+                clientName: cName,
+                clientNit: cNit,
+                clientPhone: cPhone,
+                items: JSON.parse(JSON.stringify(state.quoteRows)),
+                status: 'EMITIDA',
+                total
+            });
+            state.biz.quoteNext = (state.biz.quoteNext || 1) + 1;
+            guardarPersistencia();
+            actualizarNumeracion();
+            renderHistoriales();
+            mostrarToast(`Cotización ${num} guardada. Siguiente: ${qPref}${String(state.biz.quoteNext).padStart(4, '0')}`);
+        }
+        function nuevaCotizacionLimpia() {
+            state.quoteRows = [
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null }
+            ];
+            const n = document.getElementById('quoteClientName'); if (n) n.value = '';
+            const nit = document.getElementById('quoteClientNit'); if (nit) nit.value = '';
+            const ph = document.getElementById('quoteClientPhone'); if (ph) ph.value = '';
+            renderRows('quote');
+            mostrarToast('Formulario de cotización limpiado.');
+        }
+        function convertirCotizacionAVenta() {
+            const validRows = (state.quoteRows || []).filter(r => (r.detail || '').trim() !== '' || (parseFloat(r.price) || 0) > 0);
+            if (!validRows.length) {
+                mostrarToast('Agrega al menos un producto para convertir a Nota de Venta.');
+                return;
+            }
+            const cName = document.getElementById('quoteClientName')?.value.trim() || 'Cliente General';
+            const cNit = document.getElementById('quoteClientNit')?.value.trim() || 'S/N';
+            const cPhone = document.getElementById('quoteClientPhone')?.value.trim() || '-';
+            const qPref = state.biz.quotePrefix || 'COT-';
+            const qNum = qPref + String(state.biz.quoteNext || 1).padStart(4, '0');
+            state.pendingSourceQuote = { id: 'pending_' + Date.now(), number: qNum };
+
+            const sName = document.getElementById('saleClientName'); if (sName) sName.value = cName;
+            const sNit = document.getElementById('saleClientNit'); if (sNit) sNit.value = cNit;
+            const sPhone = document.getElementById('saleClientPhone'); if (sPhone) sPhone.value = cPhone;
+            state.saleRows = validRows.map(r => ({
+                detail: r.detail || '',
+                brand: r.brand || '',
+                model: r.model || '',
+                color: r.color || '',
+                unit: r.unit || 'Unidad',
+                qty: parseFloat(r.qty) || 1,
+                price: parseFloat(r.price) || 0
+            }));
+            renderRows('sale');
+            switchTab('sale');
+            mostrarToast(`Cotización ${qNum} transferida a Nota de Venta.`);
+        }
+        function convertirServicioAVenta() {
+            const validRows = (state.serviceRows || []).filter(r => (r.detail || '').trim() !== '' || (parseFloat(r.price) || 0) > 0);
+            if (!validRows.length) {
+                mostrarToast('Agrega al menos un servicio para convertir a Nota de Venta.');
+                return;
+            }
+            const cName = document.getElementById('serviceClientName')?.value.trim() || 'Cliente General';
+            const cNit = document.getElementById('serviceClientNit')?.value.trim() || 'S/N';
+            const cPhone = document.getElementById('serviceClientPhone')?.value.trim() || '-';
+            const srvPref = state.biz.servicePrefix || 'SRV-';
+            const srvNum = srvPref + String(state.biz.serviceNext || 1).padStart(4, '0');
+            state.pendingSourceQuote = { id: 'pending_' + Date.now(), number: srvNum };
+
+            const sName = document.getElementById('saleClientName'); if (sName) sName.value = cName;
+            const sNit = document.getElementById('saleClientNit'); if (sNit) sNit.value = cNit;
+            const sPhone = document.getElementById('saleClientPhone'); if (sPhone) sPhone.value = cPhone;
+            state.saleRows = validRows.map(r => ({
+                detail: r.detail || '',
+                unit: 'Servicio',
+                qty: parseFloat(r.qty) || 1,
+                price: parseFloat(r.price) || 0
+            }));
+            renderRows('sale');
+            switchTab('sale');
+            mostrarToast(`Cotización de servicio ${srvNum} transferida a Nota de Venta.`);
+        }
+        function convertirHistorialCotizacionAVenta(id) {
+            const q = (state.quotesHistory || []).find(x => x.id === id);
+            if (!q) return;
+            const validRows = (q.items || []).filter(r => (r.detail || '').trim() !== '' || (parseFloat(r.price) || 0) > 0);
+            if (!validRows.length) {
+                mostrarToast('Esta cotización no tiene ítems válidos para convertir.');
+                return;
+            }
+            const isService = q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_');
+            state.pendingSourceQuote = { id: q.id, number: q.number || '' };
+
+            const sName = document.getElementById('saleClientName'); if (sName) sName.value = q.clientName || 'Cliente General';
+            const sNit = document.getElementById('saleClientNit'); if (sNit) sNit.value = q.clientNit || 'S/N';
+            const sPhone = document.getElementById('saleClientPhone'); if (sPhone) sPhone.value = q.clientPhone || '-';
+            const sDisc = document.getElementById('saleDiscountInput'); if (sDisc) sDisc.value = q.discount || 0;
+
+            state.saleRows = validRows.map(r => ({
+                detail: r.detail || '',
+                brand: r.brand || '',
+                model: r.model || '',
+                color: r.color || '',
+                unit: r.unit || (isService ? 'Servicio' : 'Unidad'),
+                qty: parseFloat(r.qty) || 1,
+                price: parseFloat(r.price) || 0
+            }));
+            renderRows('sale');
+            switchTab('sale');
+            mostrarToast(`Cotización ${q.number} transferida a Nota de Venta.`);
+        }
+        function guardarCotizacionServicio() {
+            const num = 'COT-' + String(state.biz.quoteNext).padStart(4, '0');
+            const subtotal = state.serviceRows.reduce((s, r) => s + (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0), 0);
+            const discount = parseFloat(document.getElementById('serviceDiscountInput')?.value) || 0;
+            const total = Math.max(0, subtotal - discount);
+            state.quotesHistory.unshift({
+                id: 'qs_' + Date.now(),
+                number: num,
+                date: document.getElementById('serviceDate')?.value || new Date().toISOString().slice(0, 10),
+                clientName: document.getElementById('serviceClientName')?.value.trim() || 'Cliente General',
+                clientNit: document.getElementById('serviceClientNit')?.value.trim() || '-',
+                clientPhone: document.getElementById('serviceClientPhone')?.value.trim() || '-',
+                validity: document.getElementById('serviceValidity')?.value.trim() || '15 días',
+                delivery: document.getElementById('serviceDelivery')?.value.trim() || '3 días',
+                notes: document.getElementById('serviceNotes')?.value.trim() || '',
+                discount,
+                items: JSON.parse(JSON.stringify(state.serviceRows)),
+                type: 'SERVICIO',
+                status: 'EMITIDA',
+                total
+            });
+            state.biz.quoteNext++;
+            guardarPersistencia();
+            actualizarNumeracion();
+            renderHistoriales();
+            mostrarToast(`Cotización de servicio ${num} guardada. Siguiente: COT-${String(state.biz.quoteNext).padStart(4, '0')}`);
+        }
+        function imprimirCotizacionDirecto(id) {
+            verPdf(id);
+            setTimeout(() => { window.print(); }, 200);
+        }
+        function eliminarCotizacionServicio(id) {
+            const q = (state.quotesHistory || []).find(x => x.id === id);
+            if (!q || q.status === 'ANULADA') return;
+            q.status = 'ANULADA';
+            guardarPersistencia();
+            renderHistoriales();
+            mostrarToast(`Cotización de servicio ${q.number} marcada como ANULADA.`);
+        }
+        function imprimirCotizacionDirecto(id) {
+            verPdf(id);
+            setTimeout(() => { window.print(); }, 200);
+        }
+        function eliminarCotizacion(id) {
+            const idx = state.quotesHistory.findIndex(q => q.id === id);
+            if (idx === -1) return;
+            const num = state.quotesHistory[idx].number;
+            state.quotesHistory.splice(idx, 1);
+            guardarPersistencia();
+            renderHistoriales();
+            mostrarToast(`Cotización ${num} eliminada del historial.`);
+        }
+        function parsearBloqueFirebase(raw) {
+            if (!raw || !raw.trim()) return null;
+            let text = raw.trim();
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                try {
+                    const start = text.indexOf('{');
+                    const end = text.lastIndexOf('}');
+                    if (start === -1 || end === -1) return null;
+                    const objStr = text.slice(start, end + 1);
+                    return Function('"use strict";return (' + objStr + ')')();
+                } catch (err) {
+                    return null;
+                }
+            }
+        }
+        function cargarConfigFirebase() {
+            const ta = document.getElementById('fbConfigTextarea');
+            const badge = document.getElementById('fbStatusBadge');
+            const defaultFbCfg = {
+                apiKey: "AIzaSyALnVvcS-PkRdPxi3XRt2Hu_UzNjs1CVY8",
+                authDomain: "msconfig-db.firebaseapp.com",
+                projectId: "msconfig-db",
+                storageBucket: "msconfig-db.firebasestorage.app",
+                messagingSenderId: "293135223414",
+                appId: "1:293135223414:web:502772b6baedad7754ed57"
+            };
+            try {
+                let raw = localStorage.getItem('msconfig_firebase_cfg');
+                let cfg = raw ? JSON.parse(raw) : defaultFbCfg;
+                if (!raw) {
+                    localStorage.setItem('msconfig_firebase_cfg', JSON.stringify(cfg));
+                }
+                if (ta) ta.value = JSON.stringify(cfg, null, 2);
+                if (badge && cfg.projectId) {
+                    badge.textContent = `Estado: Conectado a ${cfg.projectId}`;
+                    badge.className = 'px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold shrink-0';
+                }
+                inicializarFirebaseReal(cfg);
+            } catch (e) {}
+        }
+        function guardarConfigFirebase(e) {
+            e.preventDefault();
+            const raw = document.getElementById('fbConfigTextarea')?.value || '';
+            const cfg = parsearBloqueFirebase(raw);
+            if (!cfg || !cfg.projectId || !cfg.apiKey) {
+                mostrarToast('Pega un bloque firebaseConfig válido con apiKey y projectId.');
+                return;
+            }
+            localStorage.setItem('msconfig_firebase_cfg', JSON.stringify(cfg));
+            const ta = document.getElementById('fbConfigTextarea');
+            if (ta) ta.value = JSON.stringify(cfg, null, 2);
+            const b = document.getElementById('fbStatusBadge');
+            if (b) {
+                b.textContent = `Estado: Conectado a ${cfg.projectId}`;
+                b.className = 'px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold shrink-0';
+            }
+            const ok = inicializarFirebaseReal(cfg);
+            if (ok) {
+                sincronizarEstadoAFirebase(true);
+            } else {
+                mostrarToast(`Configuración de ${cfg.projectId} guardada localmente.`);
+            }
+        }
+        function subirDatosFirebase() {
+            const raw = localStorage.getItem('msconfig_firebase_cfg');
+            if (!raw) {
+                mostrarToast('Primero pega y guarda tu bloque firebaseConfig.');
+                return;
+            }
+            try {
+                const cfg = JSON.parse(raw);
+                if (!fbConnected) inicializarFirebaseReal(cfg);
+                sincronizarEstadoAFirebase(true);
+            } catch (e) {
+                mostrarToast('Configuración de Firebase inválida.');
+            }
+        }
+        function desconectarConfigFirebase() {
+            if (fbUnsubscribe) { try { fbUnsubscribe(); } catch (e) {} fbUnsubscribe = null; }
+            fbConnected = false;
+            fbDb = null;
+            localStorage.removeItem('msconfig_firebase_cfg');
+            const ta = document.getElementById('fbConfigTextarea');
+            if (ta) ta.value = '';
+            const b = document.getElementById('fbStatusBadge');
+            if (b) {
+                b.textContent = 'Estado: Sin conectar (Solo local)';
+                b.className = 'px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold shrink-0';
+            }
+            mostrarToast('Configuración de Firebase desconectada.');
+        }
+        function confirmarVenta() {
+            const editingId = state.editingSaleId || null;
+            const subtotal = state.saleRows.reduce((s, r) => s + (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0), 0);
+            const discount = parseFloat(document.getElementById('saleDiscountInput')?.value) || 0;
+            const total = Math.max(0, subtotal - discount);
+            const now = new Date();
+            const itemsCopia = JSON.parse(JSON.stringify(state.saleRows));
+            const cName = document.getElementById('saleClientName').value.trim() || 'Cliente General';
+            const cNit = document.getElementById('saleClientNit')?.value.trim() || 'S/N';
+            const cPhone = document.getElementById('saleClientPhone')?.value.trim() || '-';
+            const payMethod = document.getElementById('salePaymentMethod')?.value || 'Efectivo';
+            const saleDate = document.getElementById('saleDate')?.value || now.toISOString().slice(0, 10);
+            const notes = document.getElementById('saleNotes')?.value.trim() || '';
+            guardarClienteAuto(cName, cNit, cPhone);
+
+            if (editingId) {
+                const existing = (state.salesHistory || []).find(x => x.id === editingId);
+                if (existing) {
+                    // Restaurar stock previo antes de aplicar las nuevas cantidades
+                    (existing.items || []).forEach(item => {
+                        const nombre = (item.detail || '').trim().toLowerCase();
+                        if (!nombre) return;
+                        const cantPrev = Math.max(0, parseInt(item.qty, 10) || 0);
+                        const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
+                        if (prod) prod.qty = (parseInt(prod.qty, 10) || 0) + cantPrev;
+                    });
+                    // Descontar stock con las nuevas cantidades
+                    itemsCopia.forEach(item => {
+                        const nombre = (item.detail || '').trim().toLowerCase();
+                        if (!nombre) return;
+                        const cantNueva = Math.max(0, parseInt(item.qty, 10) || 0);
+                        const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
+                        if (prod) prod.qty = Math.max(0, (parseInt(prod.qty, 10) || 0) - cantNueva);
+                    });
+
+                    existing.date = saleDate;
+                    existing.clientName = cName;
+                    existing.clientNit = cNit;
+                    existing.clientPhone = cPhone;
+                    existing.paymentMethod = payMethod;
+                    existing.discount = discount;
+                    existing.notes = notes;
+                    existing.items = itemsCopia;
+                    existing.total = total;
+                    existing.updatedAt = now.toLocaleString('es-BO');
+
+                    const numEdit = existing.number;
+                    cancelarEdicionVenta(true);
+                    guardarPersistencia();
+                    actualizarNumeracion();
+                    renderHistoriales();
+                    renderInventarioTabla();
+                    mostrarToast(`Nota de venta ${numEdit} actualizada correctamente.`);
+                    return;
+                }
+            }
+
+            const num = (state.biz.salePrefix || 'NV-') + String(state.biz.saleNext).padStart(4, '0');
+
+            // Descontar automáticamente del stock en la Base de Datos
+            let productosDescontados = 0;
+            itemsCopia.forEach(item => {
+                const nombre = (item.detail || '').trim().toLowerCase();
+                if (!nombre) return;
+                const cantVendida = Math.max(0, parseInt(item.qty, 10) || 0);
+                if (cantVendida <= 0) return;
+                const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
+                if (prod) {
+                    const stockActual = parseInt(prod.qty, 10) || 0;
+                    prod.qty = Math.max(0, stockActual - cantVendida);
+                    productosDescontados++;
+                }
+            });
+            state.salesHistory.unshift({
+                id: 's_' + Date.now(),
+                number: num,
+                date: saleDate,
+                registeredAt: now.toLocaleString('es-BO'),
+                clientName: cName,
+                clientNit: cNit,
+                clientPhone: cPhone,
+                paymentMethod: payMethod,
+                discount,
+                notes,
+                status: 'CONFIRMADA',
+                sourceQuoteId: state.pendingSourceQuote?.id || '',
+                sourceQuoteNumber: state.pendingSourceQuote?.number || '',
+                items: itemsCopia,
+                total
+            });
+            state.pendingSourceQuote = null;
+            state.biz.saleNext++;
+            guardarPersistencia();
+            actualizarNumeracion();
+            renderHistoriales();
+            renderInventarioTabla();
+            const msgStock = productosDescontados > 0 ? ` (${productosDescontados} producto(s) descontado(s) de stock)` : '';
+            mostrarToast(`Venta ${num} confirmada${msgStock}. Siguiente: ${(state.biz.salePrefix || 'NV-')}${String(state.biz.saleNext).padStart(4, '0')}`);
+        }
+
+        function editarNotaVenta(id) {
+            const s = (state.salesHistory || []).find(x => x.id === id);
+            if (!s) return;
+            state.editingSaleId = s.id;
+            const numEl = document.getElementById('saleNumberDisplay');
+            if (numEl) numEl.textContent = 'N° ' + (s.number || '') + ' (Editando)';
+            const dateEl = document.getElementById('saleDate');
+            if (dateEl) dateEl.value = s.date || new Date().toISOString().slice(0, 10);
+            const payEl = document.getElementById('salePaymentMethod');
+            if (payEl) payEl.value = s.paymentMethod || 'Efectivo';
+            const nEl = document.getElementById('saleClientName');
+            if (nEl) nEl.value = s.clientName || '';
+            const nitEl = document.getElementById('saleClientNit');
+            if (nitEl) nitEl.value = s.clientNit || '';
+            const phEl = document.getElementById('saleClientPhone');
+            if (phEl) phEl.value = s.clientPhone || '';
+            const discEl = document.getElementById('saleDiscountInput');
+            if (discEl) discEl.value = s.discount || 0;
+            const notesEl = document.getElementById('saleNotes');
+            if (notesEl) notesEl.value = s.notes || '';
+
+            state.saleRows = JSON.parse(JSON.stringify(s.items || []));
+            if (!state.saleRows.length) state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
+            renderRows('sale');
+
+            const btnSave = document.getElementById('btnConfirmSale');
+            if (btnSave) {
+                btnSave.textContent = 'Actualizar Venta';
+                btnSave.className = 'px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow';
+            }
+            document.getElementById('btnCancelSaleEdit')?.classList.remove('hidden');
+            switchTab('sale');
+            document.getElementById('tab-sale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            mostrarToast(`Editando Nota de Venta ${s.number}.`);
+        }
+
+        function cancelarEdicionVenta(silent = false) {
+            state.editingSaleId = null;
+            const btnSave = document.getElementById('btnConfirmSale');
+            if (btnSave) {
+                btnSave.textContent = 'Confirmar Venta';
+                btnSave.className = 'px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow';
+            }
+            document.getElementById('btnCancelSaleEdit')?.classList.add('hidden');
+            const nEl = document.getElementById('saleClientName'); if (nEl) nEl.value = '';
+            const nitEl = document.getElementById('saleClientNit'); if (nitEl) nitEl.value = '';
+            const phEl = document.getElementById('saleClientPhone'); if (phEl) phEl.value = '';
+            const discEl = document.getElementById('saleDiscountInput'); if (discEl) discEl.value = 0;
+            const notesEl = document.getElementById('saleNotes'); if (notesEl) notesEl.value = '';
+            const dateEl = document.getElementById('saleDate'); if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+            state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
+            actualizarNumeracion();
+            renderRows('sale');
+            if (!silent) mostrarToast('Edición de nota de venta cancelada.');
+        }
+
+        function toggleHistorialVentas() {
+            const wrap = document.getElementById('salesHistoryTableWrap');
+            const btn = document.getElementById('btnToggleSalesHistory');
+            if (!wrap || !btn) return;
+            const hidden = wrap.classList.toggle('hidden');
+            btn.textContent = hidden ? 'Mostrar' : 'Ocultar';
+        }
+
+        function anularVenta(id) {
+            const s = (state.salesHistory || []).find(x => x.id === id);
+            if (!s || s.status === 'ANULADA') return;
+            s.status = 'ANULADA';
+
+            // Devolver automáticamente las unidades al stock en la Base de Datos
+            (s.items || []).forEach(item => {
+                const nombre = (item.detail || '').trim().toLowerCase();
+                if (!nombre) return;
+                const cantDevuelta = Math.max(0, parseInt(item.qty, 10) || 0);
+                if (cantDevuelta <= 0) return;
+                const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
+                if (prod) {
+                    prod.qty = (parseInt(prod.qty, 10) || 0) + cantDevuelta;
+                }
+            });
+
+            guardarPersistencia();
+            renderHistoriales();
+            mostrarToast(`Nota de venta ${s.number} marcada como ANULADA y stock restaurado.`);
+        }
+
+        function verPdfVenta(id) {
+            const s = (state.salesHistory || []).find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('pdfModalTitle').textContent = `Vista Previa PDF — ${s.number}`;
+            const rows = (s.items || []).filter(r => r.detail || r.price > 0);
+            let calcSubtotal = 0;
+            const rowsHtml = rows.map((r, i) => {
+                const qty = parseFloat(r.qty) || 1;
+                const price = parseFloat(r.price) || 0;
+                const sub = qty * price;
+                calcSubtotal += sub;
+                const dbMatch = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === (r.detail || '').trim().toLowerCase());
+                const brand = r.brand || dbMatch?.brand || '-';
+                const model = r.model || dbMatch?.model || '-';
+                const color = r.color || dbMatch?.color || '-';
+                return `<tr class="border-b border-slate-200 text-[10px] leading-tight">
+                    <td class="py-1.5 px-1.5 text-center text-slate-600">${i + 1}</td>
+                    <td class="py-1.5 px-1.5 font-semibold text-slate-900">${r.detail || '-'}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${brand}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${model}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${color}</td>
+                    <td class="py-1.5 px-1.5 text-center text-slate-700">${r.unit || 'Unidad'}</td>
+                    <td class="py-1.5 px-1.5 text-center font-bold text-slate-900">${qty}</td>
+                    <td class="py-1.5 px-1.5 text-right text-slate-800">${price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td class="py-1.5 px-1.5 text-right font-bold text-slate-900">${sub.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                </tr>`;
+            }).join('');
+            const discount = parseFloat(s.discount) || 0;
+            const totalPagado = parseFloat(s.total) || Math.max(0, calcSubtotal - discount);
+            const notesText = (s.notes || '').trim() || 'Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.';
+            document.getElementById('pdfPrintableArea').innerHTML = `
+                <div class="mx-auto w-full max-w-[620px] bg-white text-slate-900 space-y-2.5 p-1">
+                    <!-- Cabecera estilo Medio Carta Compacto -->
+                    <div class="flex items-start justify-between gap-2.5 border-b border-slate-900 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-28 h-12 rounded-lg border border-slate-200 p-1 flex items-center justify-center bg-white shrink-0 overflow-hidden">
+                                <img src="${obtenerLogoSrc()}" alt="MSCONFIG" class="msconfig-logo-img max-w-full max-h-full w-auto h-auto object-contain block" onerror="this.onerror=null;this.src=MSCONFIG_FALLBACK_LOGO;">
+                            </div>
+                            <div class="text-[9.5px] text-slate-600 leading-tight space-y-0.5">
+                                <div class="text-sm font-extrabold text-slate-900 tracking-tight leading-none">${state.biz.name}</div>
+                                <div class="text-sky-600 font-semibold">${state.biz.slogan || 'Equipos y Servicios Tecnológicos'}</div>
+                                <div class="flex flex-wrap items-center gap-x-2">
+                                    <span>NIT: <strong>${state.biz.nit}</strong></span>
+                                    <span>${state.biz.email || 'msconfigbeni@gmail.com'}</span>
+                                </div>
+                                <div>Tel: <strong>${state.biz.phone}</strong></div>
+                                <div>Dir: ${state.biz.address || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni'}</div>
+                                <div class="flex flex-wrap items-center gap-x-2.5 pt-0.5 text-[9px] font-semibold">
+                                    <span class="inline-flex items-center gap-1 text-blue-600"><svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>${state.biz.facebook || 'fb.com/msconfigbeni'}</span>
+                                    <span class="inline-flex items-center gap-1 text-pink-600"><svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>${state.biz.instagram || '@msconfigbeni'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 text-right min-w-[145px] shrink-0">
+                            <span class="inline-block bg-emerald-600 text-white text-[8.5px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">Nota de Venta</span>
+                            <div class="text-xs font-extrabold text-slate-900 mt-0.5">N° ${s.number}</div>
+                            <div class="text-[9.5px] text-slate-600">Fecha: <strong class="text-slate-900">${s.date || '-'}</strong></div>
+                            <div class="text-[9.5px] text-slate-600">Pago: <strong class="text-slate-900">${s.paymentMethod || 'Efectivo'}</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Datos del Cliente -->
+                    <div class="grid grid-cols-3 gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 text-[9.5px]">
+                        <div><span class="text-slate-500 block">Cliente / Razón Social:</span><strong class="text-slate-900 text-[10px]">${s.clientName || 'Cliente General'}</strong></div>
+                        <div><span class="text-slate-500 block">NIT / CI:</span><strong class="text-slate-900 text-[10px]">${s.clientNit || 'S/N'}</strong></div>
+                        <div><span class="text-slate-500 block">Celular / Contacto:</span><strong class="text-slate-900 text-[10px]">${s.clientPhone || '-'}</strong></div>
+                    </div>
+
+                    <!-- Tabla de Productos con cabecera verde oscuro -->
+                    <div class="rounded-lg overflow-hidden border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-emerald-900 text-white text-[8.5px] uppercase tracking-wider">
+                                    <th class="py-1.5 px-1 text-center">NRO.</th>
+                                    <th class="py-1.5 px-1">Nombre / Detalle</th>
+                                    <th class="py-1.5 px-1">Marca</th>
+                                    <th class="py-1.5 px-1">Modelo</th>
+                                    <th class="py-1.5 px-1">Color</th>
+                                    <th class="py-1.5 px-1 text-center">Unidad</th>
+                                    <th class="py-1.5 px-1 text-center">Cant.</th>
+                                    <th class="py-1.5 px-1 text-right">P. Unit.</th>
+                                    <th class="py-1.5 px-1 text-right">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+
+                    <!-- Observaciones y Totales -->
+                    <div class="grid grid-cols-12 gap-2.5 pt-0.5 items-stretch">
+                        <div class="col-span-7 flex flex-col justify-between">
+                            <div class="text-[8.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Observaciones y Condiciones</div>
+                            <div class="flex-1 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[9px] text-slate-600 leading-snug">
+                                ${notesText}
+                            </div>
+                        </div>
+                        <div class="col-span-5 rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-[9.5px] space-y-0.5 flex flex-col justify-center">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Subtotal:</span>
+                                <strong class="text-slate-900">${fmt(calcSubtotal)}</strong>
+                            </div>
+                            <div class="flex justify-between text-slate-600 border-b border-slate-200 pb-0.5">
+                                <span>Descuento:</span>
+                                <strong class="text-slate-900">${fmt(discount)}</strong>
+                            </div>
+                            <div class="flex justify-between items-center pt-0.5">
+                                <span class="font-extrabold text-slate-900 uppercase text-[9px]">Total Pagado:</span>
+                                <span class="text-xs font-extrabold text-emerald-700">${fmt(totalPagado)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie de página centrado -->
+                    <div class="pt-1.5 border-t border-slate-200 text-center text-[9px] text-slate-400">
+                        ${state.biz.name} • ${state.biz.phone} • ${state.biz.email || 'msconfigbeni@gmail.com'} • Trinidad - Beni
+                    </div>
+                    <div class="text-center text-[8.5px] text-slate-400 pt-0.5">
+                        Documento generado desde el sistema de Msconfig: Soluciones y Servicios | ${new Date().toLocaleString('es-BO')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('pdfModal').classList.remove('hidden');
+        }
+        function cerrarPdfModal() { document.getElementById('pdfModal').classList.add('hidden'); }
+        function imprimirPdfActual() {
+            const area = document.getElementById('pdfPrintableArea');
+            if (!area) return;
+            try {
+                window.print();
+            } catch (e) {
+                mostrarToast('No se pudo abrir el cuadro de impresión.');
+            }
+        }
+        function descargarPdfDirecto() {
+            const el = document.getElementById('pdfPrintableArea');
+            const title = (document.getElementById('pdfModalTitle')?.textContent || 'documento').replace(/[^a-zA-Z0-9_-]/g, '_');
+            html2pdf().set({
+                margin: [8, 12, 8, 12],
+                filename: title + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, scrollY: 0, scrollX: 0, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
+            }).from(el).save();
         }
 
         function descargarArchivoLocal(filename) {
             let content = '';
-            let mimeType = 'text/plain;charset=utf-8';
+            if (filename === 'index.html') content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            else if (filename === 'styles.css') content = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+            else if (filename === 'app.js') content = Array.from(document.querySelectorAll('script')).filter(s => !s.src).map(s => s.textContent).join('\n');
+            else if (filename === 'database_seed.json') content = JSON.stringify(state, null, 2);
 
-            if (filename === 'database_seed.json') {
-                const payload = {
-                    businessConfig: {
-                        name: document.getElementById('bizName')?.value || 'MSCONFIG',
-                        nit: document.getElementById('bizNit')?.value || '7648278014',
-                        slogan: document.getElementById('bizSlogan')?.value || 'Equipos y Servicios Tecnológicos',
-                        phone: document.getElementById('bizPhone')?.value || '+591 77463893',
-                        email: document.getElementById('bizEmail')?.value || 'msconfigbeni@gmail.com',
-                        currency: document.getElementById('bizCurrency')?.value || 'Bs.',
-                        address: document.getElementById('bizAddress')?.value || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni',
-                        social1: document.getElementById('bizSocial1')?.value || 'fb.com/msconfigbeni',
-                        social2: document.getElementById('bizSocial2')?.value || 'msconfigbeni',
-                        quotePrefix: document.getElementById('bizQuotePrefix')?.value || 'COT-',
-                        quoteNext: parseInt(document.getElementById('bizQuoteNext')?.value, 10) || 1,
-                        salePrefix: document.getElementById('bizSalePrefix')?.value || 'NV-',
-                        saleNext: parseInt(document.getElementById('bizSaleNext')?.value, 10) || 1
-                    },
-                    usersDB: typeof usersDBDemo !== 'undefined' ? usersDBDemo : [],
-                    productsDB: seedData.productsDB,
-                    clientsDB: typeof clientesDemo !== 'undefined' ? clientesDemo : [],
-                    quotesHistory: seedData.quotesHistory,
-                    serviceQuotesHistory: seedData.serviceQuotesHistory || [],
-                    salesHistory: seedData.salesHistory
-                };
-                content = JSON.stringify(payload, null, 2);
-                mimeType = 'application/json;charset=utf-8';
-            } else if (filename === 'styles.css') {
-                const styleTag = document.querySelector('style');
-                content = styleTag ? styleTag.textContent.trim() : 'body { font-family: "Inter", sans-serif; }';
-                mimeType = 'text/css;charset=utf-8';
-            } else if (filename === 'app.js') {
-                const scripts = Array.from(document.querySelectorAll('script')).filter(s => !s.src && s.textContent.trim().length > 0);
-                content = scripts.length > 0 ? scripts[scripts.length - 1].textContent.trim() : '// MSCONFIG app.js';
-                mimeType = 'application/javascript;charset=utf-8';
-            } else if (filename === 'index.html') {
-                content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                mimeType = 'text/html;charset=utf-8';
-            } else {
-                mostrarMensaje(`Archivo no reconocido: ${filename}`);
-                return;
-            }
-
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
-            a.href = url;
+            a.href = URL.createObjectURL(blob);
             a.download = filename;
             document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            mostrarMensaje(`Descargando "${filename}"...`);
+            a.remove();
+            mostrarToast(`Descargado: ${filename}`);
         }
 
-        function descargarTodosArchivosLocales() {
-            const files = ['index.html', 'styles.css', 'app.js', 'database_seed.json'];
-            files.forEach((file, index) => {
-                setTimeout(() => {
-                    descargarArchivoLocal(file);
-                }, index * 450);
-            });
-            mostrarMensaje('Iniciando descarga de los 4 archivos locales...');
-        }
-
-        actualizarSelectoresYTablaClientes();
-        renderizarUsuariosDemo();
-        renderizarDatosReales();
-        renderizarCajaYReportes();
-        actualizarDisplaysNumeracion();
-        poblarSelectorProductosVenta();
-        renderizarTablaFormulario('quote');
-
-        const MSCONFIG_FALLBACK_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70"><rect width="220" height="70" rx="10" fill="#ffffff"/><text x="110" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#0f172a">MS<tspan fill="#0284c7">CONFIG</tspan></text><text x="110" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#64748b">Equipos y Servicios Tecnológicos</text></svg>');
-        const LOGO_STORAGE_KEY = 'msconfig_saved_logo_v1';
-        const EMPTY_LOGO_DATA = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
-
-        function obtenerLogoActualSrc() {
+        function obtenerLogoSrc() {
             try {
-                const saved = localStorage.getItem(LOGO_STORAGE_KEY);
-                if (saved === '__NONE__') return EMPTY_LOGO_DATA;
-                if (saved) return saved;
+                const saved = localStorage.getItem(LOGO_KEY);
+                if (saved && (saved.startsWith('data:image/') || saved.startsWith('http'))) {
+                    return saved;
+                }
             } catch (e) {}
-            return window.location.protocol.startsWith('http') ? 'logopasistema.png' : MSCONFIG_FALLBACK_LOGO;
+            return MSCONFIG_FALLBACK_LOGO;
         }
 
-        function aplicarFallbackLogoMSCONFIG() {
-            const src = obtenerLogoActualSrc();
+        function aplicarLogos() {
+            const src = obtenerLogoSrc();
             document.querySelectorAll('.msconfig-logo-img').forEach(img => {
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = MSCONFIG_FALLBACK_LOGO;
+                };
                 img.src = src;
-                if (src !== EMPTY_LOGO_DATA && src !== MSCONFIG_FALLBACK_LOGO) {
-                    img.onerror = function () {
-                        this.onerror = null;
-                        this.src = MSCONFIG_FALLBACK_LOGO;
-                    };
-                }
             });
         }
 
-        function cambiarLogoNegocioDemo(event) {
-            const file = event.target?.files?.[0];
-            if (!file) return;
-            const fileNameEl = document.getElementById('bizLogoFileName');
-            if (fileNameEl) fileNameEl.textContent = file.name;
+        function renderHistoriales() {
+            // Badge contadores en la barra de navegación
+            const navBadgeSales = document.getElementById('navBadgeSales');
+            if (navBadgeSales) navBadgeSales.textContent = (state.salesHistory || []).length;
+            const navBadgeProds = document.getElementById('navBadgeProds');
+            if (navBadgeProds) navBadgeProds.textContent = (state.productsDB || []).length;
 
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const dataUrl = e.target?.result;
-                if (!dataUrl) return;
-                try {
-                    localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
-                } catch (err) {
-                    mostrarMensaje('La imagen es muy pesada para guardarse en memoria local.');
+            // Historial de Cotizaciones de Productos
+            const qHist = (state.quotesHistory || []).filter(q => q.type !== 'SERVICIO' && !String(q.id || '').startsWith('qs_'));
+            const qBody = document.getElementById('quotesHistoryBody');
+            const qBadge = document.getElementById('badgeQuotesCount');
+            if (qBadge) qBadge.textContent = qHist.length;
+            if (qBody) {
+                if (!qHist.length) {
+                    qBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de productos registradas aún.</td></tr>`;
+                } else {
+                    qBody.innerHTML = qHist.map(q => {
+                        const isAnul = q.status === 'ANULADA';
+                        return `<tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-blue-700">${fmt(q.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
+                                    <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
                 }
-                document.querySelectorAll('.msconfig-logo-img').forEach(img => {
-                    img.src = dataUrl;
-                });
-                mostrarMensaje(`Logotipo "${file.name}" guardado y actualizado en todos los formularios.`);
+            }
+
+            // Historial de Cotizaciones de Servicios
+            const sHistQ = (state.quotesHistory || []).filter(q => q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_'));
+            const srvBody = document.getElementById('serviceQuotesHistoryBody');
+            const srvBadge = document.getElementById('badgeServiceQuotesCount');
+            if (srvBadge) srvBadge.textContent = sHistQ.length;
+            if (srvBody) {
+                if (!sHistQ.length) {
+                    srvBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de servicios registradas aún.</td></tr>`;
+                } else {
+                    srvBody.innerHTML = sHistQ.map(q => {
+                        const isAnul = q.status === 'ANULADA';
+                        return `<tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700">${fmt(q.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
+                                    <button type="button" onclick="eliminarCotizacionServicio('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            // Historial de Notas de Venta
+            const search = (document.getElementById('salesHistorySearch')?.value || '').toLowerCase().trim();
+            const salesList = (state.salesHistory || []).filter(s => {
+                if (!search) return true;
+                return `${s.number || ''} ${s.clientName || ''} ${s.clientNit || ''}`.toLowerCase().includes(search);
+            });
+            const salesBody = document.getElementById('salesHistoryBody');
+            const salesBadge = document.getElementById('badgeSalesCount');
+            if (salesBadge) salesBadge.textContent = (state.salesHistory || []).length;
+            if (salesBody) {
+                if (!salesList.length) {
+                    salesBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay notas de venta registradas aún.</td></tr>`;
+                } else {
+                    salesBody.innerHTML = salesList.map(s => {
+                        const isAnul = s.status === 'ANULADA';
+                        const itemsTxt = (s.items || []).map(it => `${it.qty || 1}x ${it.detail || 'Ítem'}`).join(', ');
+                        return `<tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600 text-xs">${s.date || '-'}<div class="text-[10px] text-slate-400">${s.registeredAt || ''}</div></td>
+                            <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${s.clientName || 'Cliente General'}</div><div class="text-[10px] text-slate-500">NIT/CI: ${s.clientNit || 'S/N'}</div></td>
+                            <td class="py-2.5 px-3 text-xs text-slate-600 max-w-xs truncate">${itemsTxt || '-'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${s.status || 'CONFIRMADA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">PDF</button>
+                                    ${!isAnul ? `<button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>` : ''}
+                                    ${!isAnul ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function renderSlidesEditor() {
+            const grid = document.getElementById('slidesEditorGrid');
+            if (!grid) return;
+            let imgs = ['', '', ''];
+            try { imgs = JSON.parse(localStorage.getItem('msconfig_slide_imgs') || '["","",""]'); } catch (e) {}
+            grid.innerHTML = [0, 1, 2].map(i => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                    <div class="text-xs font-bold text-slate-700">Slide ${i + 1}</div>
+                    <div class="h-24 rounded-lg bg-slate-900 bg-cover bg-center border border-slate-300" style="${imgs[i] ? `background-image:url('${imgs[i]}')` : ''}"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderUsuariosDB() {
+            const body = document.getElementById('usersListBody');
+            const badge = document.getElementById('badgeUsersCount');
+            const users = state.usersDB || [];
+            if (badge) badge.textContent = `${users.length} usuario(s)`;
+            if (!body) return;
+            body.innerHTML = users.map(u => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-bold text-slate-900">${u.user}</td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase">${u.role || 'admin'}</span></td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Activo</span></td>
+                    <td class="py-2.5 px-4 text-right text-xs text-slate-400">—</td>
+                </tr>
+            `).join('');
+        }
+
+        let invFiltroActual = 'Todos';
+
+        function setFiltroInventario(filtro) {
+            invFiltroActual = filtro || 'Todos';
+            document.querySelectorAll('.inv-filter-chip').forEach(b => {
+                if (b.textContent.trim() === invFiltroActual) {
+                    b.className = 'inv-filter-chip px-3 py-1 rounded-full bg-slate-900 text-white font-bold';
+                } else {
+                    b.className = 'inv-filter-chip px-3 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-semibold';
+                }
+            });
+            renderInventarioTabla();
+        }
+
+        function onCambioDisponibilidadProducto() {
+            const avail = document.getElementById('prodAvail')?.value || 'En Stock';
+            const st = document.getElementById('prodStatus');
+            if (!st) return;
+            if (avail === 'A Pedido') {
+                st.disabled = false;
+                st.className = 'w-full px-3 py-2 text-xs sm:text-sm bg-white text-slate-900 border border-slate-300 rounded-xl focus:outline-none';
+                if (st.value === 'N/A') st.value = 'No Entregado';
+            } else {
+                st.value = 'N/A';
+                st.disabled = true;
+                st.className = 'w-full px-3 py-2 text-xs sm:text-sm bg-slate-100 text-slate-400 border border-slate-200 rounded-xl focus:outline-none';
+            }
+        }
+
+        function renderInventarioTabla() {
+            const all = state.productsDB || [];
+            const kpiItems = document.getElementById('invKpiItems');
+            const kpiUnits = document.getElementById('invKpiUnits');
+            const kpiValue = document.getElementById('invKpiValue');
+            const kpiPending = document.getElementById('invKpiPending');
+
+            let totalUnits = 0;
+            let totalValue = 0;
+            let totalPending = 0;
+            all.forEach(p => {
+                const q = Math.max(0, parseInt(p.qty, 10) || 0);
+                const pr = parseFloat(p.price) || 0;
+                totalUnits += q;
+                totalValue += q * pr;
+                if ((p.avail === 'A Pedido') && (p.status === 'No Entregado')) totalPending++;
+            });
+
+            if (kpiItems) kpiItems.textContent = all.length;
+            if (kpiUnits) kpiUnits.textContent = totalUnits;
+            if (kpiValue) kpiValue.textContent = fmt(totalValue);
+            if (kpiPending) kpiPending.textContent = totalPending;
+
+            const qSearch = (document.getElementById('invSearchInput')?.value || '').toLowerCase().trim();
+            const filtered = all.filter(p => {
+                const avail = p.avail || 'En Stock';
+                const status = p.status || 'N/A';
+                if (invFiltroActual === 'En Stock' && avail !== 'En Stock') return false;
+                if (invFiltroActual === 'A Pedido' && avail !== 'A Pedido') return false;
+                if (invFiltroActual === 'No Entregado' && status !== 'No Entregado') return false;
+                if (invFiltroActual === 'Entregado' && status !== 'Entregado') return false;
+                if (!qSearch) return true;
+                return `${p.detail || ''} ${p.brand || ''} ${p.model || ''} ${p.color || ''}`.toLowerCase().includes(qSearch);
+            });
+
+            const body = document.getElementById('inventoryBody');
+            if (!body) return;
+            if (!filtered.length) {
+                body.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-xs text-slate-400">No hay productos que coincidan con el filtro.</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = filtered.map(p => {
+                const origIdx = all.indexOf(p);
+                const qty = parseInt(p.qty, 10) || 0;
+                const avail = p.avail || 'En Stock';
+                const status = p.status || 'N/A';
+                const availBadge = avail === 'A Pedido'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">A Pedido</span>`
+                    : `<span class="px-2 py-0.5 rounded-full ${qty > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-[10px] font-bold">${qty > 0 ? 'En Stock' : '0 Stock'}</span>`;
+                const statusBadge = status === 'No Entregado'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">No Entregado</span>`
+                    : (status === 'Entregado'
+                        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Entregado</span>`
+                        : `<span class="text-[11px] text-slate-400">—</span>`);
+                return `<tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${p.detail || '-'}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${p.brand || '-'}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${p.model || '-'}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${p.color || '-'}</td>
+                    <td class="py-2.5 px-3 text-center text-slate-600">${p.unit || 'Unidad'}</td>
+                    <td class="py-2.5 px-3 text-center font-extrabold ${qty > 0 ? 'text-emerald-700' : 'text-rose-600'}">${qty}</td>
+                    <td class="py-2.5 px-3 text-center">${availBadge}</td>
+                    <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                    <td class="py-2.5 px-3 text-right font-extrabold text-blue-700">${fmt(p.price)}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button" onclick="editarProducto(${origIdx})" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">Editar</button>
+                            <button type="button" onclick="state.productsDB.splice(${origIdx},1);guardarPersistencia();renderHistoriales();renderInventarioTabla();mostrarToast('Producto eliminado.')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function reiniciarHistorialesYContadores() {
+            state.quotesHistory = [];
+            state.salesHistory = [];
+            state.biz.quoteNext = 0;
+            state.biz.serviceNext = 0;
+            state.biz.saleNext = 0;
+            guardarPersistencia();
+            actualizarNumeracion();
+            renderHistoriales();
+            if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            mostrarToast('Historiales vaciados y contadores reiniciados a 0. Tu base de datos de productos sigue intacta.');
+        }
+
+        function agregarProducto(e) {
+            if (e) e.preventDefault();
+            const detail = document.getElementById('prodDetail')?.value.trim();
+            if (!detail) {
+                mostrarToast('Ingresa el nombre o detalle del producto.');
+                return;
+            }
+            const prod = {
+                id: 'p_' + Date.now(),
+                detail,
+                brand: document.getElementById('prodBrand')?.value.trim() || '',
+                model: document.getElementById('prodModel')?.value.trim() || '',
+                color: document.getElementById('prodColor')?.value.trim() || '',
+                unit: document.getElementById('prodUnit')?.value || 'Unidad',
+                price: parseFloat(document.getElementById('prodPrice')?.value) || 0,
+                qty: Math.max(0, parseInt(document.getElementById('prodQty')?.value, 10) || 0),
+                avail: document.getElementById('prodAvail')?.value || 'En Stock',
+                status: document.getElementById('prodStatus')?.value || 'N/A'
+            };
+            const editIdx = parseInt(document.getElementById('prodEditIndex')?.value, 10);
+            if (!isNaN(editIdx) && editIdx >= 0 && state.productsDB[editIdx]) {
+                state.productsDB[editIdx] = { ...state.productsDB[editIdx], ...prod };
+                document.getElementById('prodEditIndex').value = '-1';
+                document.getElementById('btnCancelProdEdit')?.classList.add('hidden');
+                const btnSave = document.getElementById('btnSaveProd');
+                if (btnSave) btnSave.textContent = 'Guardar en Base de Datos';
+            } else {
+                state.productsDB.unshift(prod);
+            }
+            document.getElementById('prodForm')?.reset();
+            onCambioDisponibilidadProducto();
+            guardarPersistencia();
+            renderHistoriales();
+            renderInventarioTabla();
+            mostrarToast(`Producto "${detail}" guardado en Base de Datos.`);
+        }
+
+        function editarProducto(idx) {
+            const p = state.productsDB[idx];
+            if (!p) return;
+            document.getElementById('prodEditIndex').value = String(idx);
+            document.getElementById('prodDetail').value = p.detail || '';
+            document.getElementById('prodBrand').value = p.brand || '';
+            document.getElementById('prodModel').value = p.model || '';
+            document.getElementById('prodColor').value = p.color || '';
+            document.getElementById('prodUnit').value = p.unit || 'Unidad';
+            document.getElementById('prodPrice').value = p.price ?? 0;
+            document.getElementById('prodQty').value = p.qty ?? 0;
+            document.getElementById('prodAvail').value = p.avail || 'En Stock';
+            onCambioDisponibilidadProducto();
+            if ((p.avail || 'En Stock') === 'A Pedido') {
+                document.getElementById('prodStatus').value = p.status || 'No Entregado';
+            }
+            document.getElementById('btnCancelProdEdit')?.classList.remove('hidden');
+            const btnSave = document.getElementById('btnSaveProd');
+            if (btnSave) btnSave.textContent = 'Actualizar Producto';
+            document.getElementById('prodForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            mostrarToast(`Editando "${p.detail}". Modifica los campos y presiona Actualizar.`);
+        }
+
+        function cancelarEdicionProducto() {
+            const idxEl = document.getElementById('prodEditIndex');
+            if (idxEl) idxEl.value = '-1';
+            document.getElementById('prodForm')?.reset();
+            document.getElementById('btnCancelProdEdit')?.classList.add('hidden');
+            const btnSave = document.getElementById('btnSaveProd');
+            if (btnSave) btnSave.textContent = 'Guardar en Base de Datos';
+            onCambioDisponibilidadProducto();
+        }
+
+        function guardarMiNegocio(e) {
+            if (e) e.preventDefault();
+            state.biz.name = document.getElementById('bizName')?.value.trim() || 'MSCONFIG';
+            state.biz.nit = document.getElementById('bizNit')?.value.trim() || '';
+            state.biz.slogan = document.getElementById('bizSlogan')?.value.trim() || 'Equipos y Servicios Tecnológicos';
+            state.biz.phone = document.getElementById('bizPhone')?.value.trim() || '';
+            state.biz.email = document.getElementById('bizEmail')?.value.trim() || '';
+            state.biz.address = document.getElementById('bizAddress')?.value.trim() || '';
+            state.biz.facebook = document.getElementById('bizFb')?.value.trim() || 'fb.com/msconfigbeni';
+            state.biz.instagram = document.getElementById('bizIg')?.value.trim() || '@msconfigbeni';
+            state.biz.quotePrefix = document.getElementById('bizQuotePrefix')?.value.trim() || 'COT-';
+            state.biz.quoteNext = Math.max(0, parseInt(document.getElementById('bizQuoteNext')?.value, 10) || 1);
+            state.biz.servicePrefix = document.getElementById('bizServicePrefix')?.value.trim() || 'SRV-';
+            state.biz.serviceNext = Math.max(0, parseInt(document.getElementById('bizServiceNext')?.value, 10) || 1);
+            state.biz.salePrefix = document.getElementById('bizSalePrefix')?.value.trim() || 'NV-';
+            state.biz.saleNext = Math.max(0, parseInt(document.getElementById('bizSaleNext')?.value, 10) || 1);
+            guardarPersistencia();
+            actualizarNumeracion();
+            mostrarToast('Configuración de Mi Negocio guardada.');
+        }
+
+        function agregarUsuarioDB(e) {
+            if (e) e.preventDefault();
+            const user = document.getElementById('newUserName')?.value.trim();
+            const pass = document.getElementById('newUserPass')?.value;
+            const role = document.getElementById('newUserRole')?.value || 'admin';
+            if (!user || !pass) return;
+            if ((state.usersDB || []).some(u => u.user === user)) {
+                mostrarToast(`El usuario "${user}" ya existe.`);
+                return;
+            }
+            state.usersDB.push({ user, pass, role });
+            document.getElementById('newUserName').value = '';
+            document.getElementById('newUserPass').value = '';
+            guardarPersistencia();
+            renderUsuariosDB();
+            mostrarToast(`Usuario "${user}" agregado.`);
+        }
+
+        function cambiarMiContrasenaDB(e) {
+            if (e) e.preventDefault();
+            const oldP = document.getElementById('chgOldPass')?.value;
+            const newP = document.getElementById('chgNewPass')?.value;
+            const u = (state.usersDB || []).find(x => x.pass === oldP);
+            if (!u) {
+                mostrarToast('La contraseña actual no coincide.');
+                return;
+            }
+            u.pass = newP;
+            document.getElementById('chgOldPass').value = '';
+            document.getElementById('chgNewPass').value = '';
+            guardarPersistencia();
+            mostrarToast('Contraseña actualizada correctamente.');
+        }
+
+        function cambiarLogoNegocio(e) {
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try { localStorage.setItem(LOGO_KEY, ev.target.result); } catch (err) {}
+                aplicarLogos();
+                mostrarToast('Logotipo actualizado.');
             };
             reader.readAsDataURL(file);
         }
 
-        function restaurarLogoNegocioDemo() {
-            try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
-            const fileNameEl = document.getElementById('bizLogoFileName');
-            if (fileNameEl) fileNameEl.textContent = 'Ningún archivo seleccionado';
-            aplicarFallbackLogoMSCONFIG();
-            mostrarMensaje('Logo MSCONFIG restaurado y guardado.');
+        function restaurarLogoNegocio() {
+            try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
+            aplicarLogos();
+            mostrarToast('Logotipo MSCONFIG restaurado.');
         }
 
-        function quitarLogoNegocioDemo() {
-            try { localStorage.setItem(LOGO_STORAGE_KEY, '__NONE__'); } catch (e) {}
-            const fileNameEl = document.getElementById('bizLogoFileName');
-            if (fileNameEl) fileNameEl.textContent = 'Sin logotipo';
-            aplicarFallbackLogoMSCONFIG();
-            mostrarMensaje('Logotipo quitado y guardado.');
+        function quitarLogoNegocio() {
+            restaurarLogoNegocio();
         }
 
-        function guardarConfiguracionNegocioDemo(event) {
-            event.preventDefault();
-            actualizarDisplaysNumeracion();
-            aplicarFallbackLogoMSCONFIG();
-            mostrarMensaje('Configuración de Mi Negocio y logotipo guardados correctamente.');
+        function exportarRespaldoJSON() {
+            descargarArchivoLocal('database_seed.json');
         }
 
-        function conectarFirebaseDemo() {
-            const textarea = document.getElementById('firebaseConfigTextarea');
-            const badge = document.getElementById('firebaseStatusBadge');
-            if (!textarea) return;
-            try {
-                const cfg = JSON.parse(textarea.value);
-                if (!cfg.projectId) {
-                    mostrarMensaje('El JSON debe incluir al menos "projectId".');
-                    return;
+        function importarRespaldoJSON(e) {
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.productsDB)) state.productsDB = data.productsDB;
+                    if (Array.isArray(data.quotesHistory)) state.quotesHistory = data.quotesHistory;
+                    if (Array.isArray(data.salesHistory)) state.salesHistory = data.salesHistory;
+                    if (data.biz) state.biz = { ...state.biz, ...data.biz };
+                    guardarPersistencia();
+                    actualizarNumeracion();
+                    renderHistoriales();
+                    renderInventarioTabla();
+                    mostrarToast('Respaldo JSON importado correctamente.');
+                } catch (err) {
+                    mostrarToast('Archivo JSON inválido.');
                 }
-                if (badge) {
-                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Estado: Conectado a ${cfg.projectId}`;
-                    badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shrink-0';
-                }
-                mostrarMensaje(`Configuración guardada y vinculada a "${cfg.projectId}".`);
-            } catch (e) {
-                mostrarMensaje('El formato JSON de firebaseConfig no es válido.');
-            }
+            };
+            reader.readAsText(file);
         }
 
-        function desconectarFirebaseDemo() {
-            const badge = document.getElementById('firebaseStatusBadge');
-            if (badge) {
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> Estado: Desconectado`;
-                badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600 shrink-0';
-            }
-            mostrarMensaje('Configuración de Firebase desconectada.');
-        }
-
-        function subirDatosFirebaseDemo() {
-            mostrarMensaje('Datos actuales sincronizados con Firebase (vista previa).');
-        }
-
-        aplicarFallbackLogoMSCONFIG();
-        if (typeof lucide !== 'undefined') lucide.createIcons();
+        window.onload = function() {
+            cargarPersistencia();
+            const todayIso = new Date().toISOString().slice(0, 10);
+            ['quoteDate', 'serviceDate', 'saleDate'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = todayIso;
+            });
+            aplicarLogos();
+            actualizarNumeracion();
+            renderRows('quote');
+            renderRows('service');
+            renderRows('sale');
+            renderHistoriales();
+            renderSlidesEditor();
+            renderUsuariosDB();
+            renderInventarioTabla();
+            cargarConfigFirebase();
+            actualizarSlide();
+            if (window.lucide) lucide.createIcons();
+        };
+    

@@ -1,182 +1,311 @@
 {
-  "businessConfig": {
-    "name": "MSCONFIG",
-    "nit": "7648278014",
-    "slogan": "Equipos y Servicios Tecnológicos",
-    "phone": "+591 77463893",
-    "email": "msconfigbeni@gmail.com",
-    "currency": "Bs.",
-    "address": "Zona Sitraluz, Calle #3 S/N, Trinidad - Beni",
-    "social1": "fb.com/msconfigbeni",
-    "social2": "msconfigbeni",
-    "quotePrefix": "COT-",
-    "quoteNext": 1,
-    "salePrefix": "NV-",
-    "saleNext": 1
-  },
-  "usersDB": [
-    {
-      "id": "u_super",
-      "username": "superadmin",
-      "role": "superadmin",
-      "active": true
-    },
-    {
-      "id": "u_admin",
-      "username": "admin",
-      "role": "admin",
-      "active": true
-    }
-  ],
   "productsDB": [
     {
-      "id": "prod_1",
-      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
-      "brand": "Kaspersky",
-      "model": "EDR Foundations",
+      "color": "-",
+      "avail": "En Stock",
+      "detail": "Disco DVD-R en blanco",
+      "id": "p_1797865487337",
+      "price": 200,
+      "model": "-",
+      "qty": 0,
+      "unit": "Paquete",
+      "brand": "Maza",
+      "status": "N/A"
+    },
+    {
+      "color": "-",
+      "avail": "En Stock",
+      "detail": "Disco CD-R en blanco",
+      "model": "-",
+      "price": 189,
+      "id": "p_1797865972706",
+      "unit": "Paquete",
+      "brand": "Maza",
+      "qty": 0,
+      "status": "N/A"
+    },
+    {
+      "brand": "Surlink",
+      "unit": "Paquete",
+      "status": "N/A",
+      "id": "p_1797865983113",
+      "model": "Cat 5",
+      "price": 82,
+      "detail": "Bolsa de 100 Conectores RJ45",
+      "color": "Transparente",
+      "qty": 0,
+      "avail": "En Stock"
+    },
+    {
+      "status": "N/A",
+      "qty": 1,
+      "brand": "Forza",
+      "detail": "Regleta de 6 enchufes",
+      "avail": "En Stock",
+      "color": "Negro",
+      "id": "p_1797865279801",
+      "model": "PS-001B",
+      "unit": "Pza.",
+      "price": 55
+    },
+    {
+      "detail": "Tester de Red",
+      "brand": "Generico",
+      "id": "p_1797857468676",
+      "qty": 3,
+      "unit": "Pza.",
+      "price": 60,
+      "status": "N/A",
+      "model": "RJ45 - RJ11",
+      "avail": "En Stock",
+      "color": "Blanco"
+    },
+    {
+      "model": "FVR-1012",
+      "price": 200,
+      "unit": "Pza.",
+      "avail": "En Stock",
+      "detail": "Estabilizador",
+      "qty": 3,
+      "color": "Negro",
+      "id": "p_1797837876659",
+      "brand": "Forza",
+      "status": "N/A"
+    },
+    {
+      "unit": "Pza.",
+      "model": "Echo Doc",
+      "price": 850,
+      "color": "Blanca",
+      "detail": "Alexa 5ta Gen",
+      "avail": "En Stock",
+      "id": "p_1797836193165",
+      "brand": "Amazon",
+      "status": "N/A",
+      "qty": 1
+    },
+    {
       "color": "Digital",
-      "unit": "Licencia",
+      "id": "p1",
       "qty": 1,
       "price": 220,
-      "stock": 10,
-      "availability": "En Stock",
-      "orderStatus": "N/A (En Stock)"
+      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
+      "model": "EDR",
+      "brand": "Kaspersky"
     },
     {
-      "id": "prod_2",
-      "detail": "Drump para impresora",
-      "brand": "Genérico",
-      "model": "CF219A / 19A",
-      "color": "Negro",
-      "unit": "Pza.",
-      "qty": 1,
+      "id": "p_1797865853497",
       "price": 320,
-      "stock": 4,
-      "availability": "En Stock",
-      "orderStatus": "N/A (En Stock)"
-    },
-    {
-      "id": "prod_3",
-      "detail": "Bolsa de 100 conectores RJ45 cat 5",
-      "brand": "AMP / Satra",
-      "model": "Cat 5e",
-      "color": "Transparente",
-      "unit": "Bolsa",
-      "qty": 1,
-      "price": 65,
-      "stock": 8,
-      "availability": "En Stock",
-      "orderStatus": "N/A (En Stock)"
-    },
-    {
-      "id": "prod_4",
-      "detail": "Discos DVD-R en blanco",
-      "brand": "Princo / Verbatim",
-      "model": "4.7GB",
-      "color": "Plateado",
+      "model": "CF219A",
+      "qty": 0,
+      "avail": "En Stock",
+      "status": "N/A",
+      "color": "Negro",
       "unit": "Unidad",
-      "qty": 1,
-      "price": 5,
-      "stock": 50,
-      "availability": "En Stock",
-      "orderStatus": "N/A (En Stock)"
-    },
-    {
-      "id": "prod_5",
-      "detail": "Discos CD-R en blanco",
-      "brand": "Princo / Verbatim",
-      "model": "700MB",
-      "color": "Plateado",
-      "unit": "Unidad",
-      "qty": 1,
-      "price": 4,
-      "stock": 50,
-      "availability": "En Stock",
-      "orderStatus": "N/A (En Stock)"
+      "brand": "Genérico",
+      "detail": "Drump para impresora"
     }
   ],
-  "clientsDB": [
+  "quoteRows": [
     {
-      "id": "1",
-      "name": "Vias Bolivia",
-      "nit": "144796029",
-      "phone": "-",
-      "status": "Al día"
+      "detail": "",
+      "brand": "",
+      "model": "",
+      "color": "",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 0,
+      "stock": "Manual"
     },
     {
-      "id": "2",
-      "name": "Cliente General",
-      "nit": "S/N",
-      "phone": "-",
-      "status": "Al día"
+      "detail": "",
+      "brand": "",
+      "model": "",
+      "color": "",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 0,
+      "stock": "Manual"
+    },
+    {
+      "detail": "",
+      "brand": "",
+      "model": "",
+      "color": "",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 0,
+      "stock": "Manual"
+    },
+    {
+      "detail": "",
+      "brand": "",
+      "model": "",
+      "color": "",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 0,
+      "stock": "Manual"
+    }
+  ],
+  "saleRows": [
+    {
+      "detail": "",
+      "unit": "Unidad",
+      "qty": 1,
+      "price": 0
+    }
+  ],
+  "serviceRows": [
+    {
+      "detail": "Mantenimiento preventivo y limpieza interna",
+      "qty": 1,
+      "price": 250
     }
   ],
   "quotesHistory": [
     {
-      "id": "quote_1",
-      "number": "COT-0001",
-      "date": "2026-12-15",
-      "savedAt": "15/12/2026, 2:50:10 p. m.",
-      "clientName": "Vias Bolivia",
-      "clientNit": "144796029",
-      "total": 1123,
+      "date": "2026-12-21",
+      "status": "EMITIDA",
       "items": [
         {
+          "detail": "Drump para impresora",
+          "qty": 2,
+          "stock": "2 en stock",
+          "brand": "Genérico",
+          "maxStock": 2,
+          "color": "Negro",
+          "price": 320,
+          "model": "CF219A",
+          "unit": "Unidad"
+        },
+        {
+          "color": "Transparente",
+          "maxStock": 1,
+          "model": "Cat 5",
+          "price": 82,
+          "unit": "Paquete",
           "qty": 1,
-          "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
+          "brand": "Surlink",
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "stock": "1 en stock"
         },
         {
           "qty": 1,
-          "detail": "Drump para impresora"
+          "price": 189,
+          "model": "-",
+          "color": "-",
+          "unit": "Paquete",
+          "detail": "Disco CD-R en blanco",
+          "maxStock": 1,
+          "stock": "1 en stock",
+          "brand": "Maza"
+        },
+        {
+          "maxStock": 1,
+          "qty": 1,
+          "color": "-",
+          "detail": "Disco DVD-R en blanco",
+          "price": 200,
+          "model": "-",
+          "stock": "1 en stock",
+          "unit": "Paquete",
+          "brand": "Maza"
         }
-      ]
+      ],
+      "clientName": "Vias Bolivia",
+      "id": "q_1797866020946",
+      "total": 1111,
+      "number": "COT-0001",
+      "clientNit": "144796029",
+      "clientPhone": "00000000"
     }
   ],
-  "serviceQuotesHistory": [],
   "salesHistory": [
     {
-      "id": "sale_1797361788630",
-      "number": "NV-0001",
-      "date": "2026-12-15",
-      "createdAt": "15/12/2026, 3:09:48 p. m.",
+      "id": "s_1797866315666",
       "clientName": "Vias Bolivia",
+      "clientPhone": "00000000",
+      "number": "NV-0000",
+      "registeredAt": "21/12/2026, 11:18:35 a. m.",
+      "status": "CONFIRMADA",
       "clientNit": "144796029",
+      "total": 1111,
       "paymentMethod": "QR / Transferencia",
-      "total": 1123,
-      "status": "ACTIVA",
-      "discount": 0,
       "items": [
         {
-          "qty": 1,
-          "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
+          "brand": "Genérico",
+          "qty": 2,
+          "price": 320,
+          "unit": "Unidad",
+          "model": "CF219A",
+          "color": "Negro",
+          "detail": "Drump para impresora"
         },
         {
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "color": "Transparente",
+          "model": "Cat 5",
+          "unit": "Paquete",
+          "price": 82,
+          "brand": "Surlink",
+          "qty": 1
+        },
+        {
+          "unit": "Paquete",
+          "color": "-",
           "qty": 1,
-          "detail": "Drump para impresora"
+          "brand": "Maza",
+          "detail": "Disco CD-R en blanco",
+          "model": "-",
+          "price": 189
+        },
+        {
+          "unit": "Paquete",
+          "brand": "Maza",
+          "model": "-",
+          "detail": "Disco DVD-R en blanco",
+          "price": 200,
+          "color": "-",
+          "qty": 1
         }
-      ]
-    },
-    {
-      "id": "sale_1797361578478",
-      "number": "NV-0001",
-      "date": "2026-12-15",
-      "createdAt": "15/12/2026, 3:06:18 p. m.",
-      "clientName": "Vias Bolivia",
-      "clientNit": "144796029",
-      "paymentMethod": "Efectivo",
-      "total": 1123,
-      "status": "ANULADA"
-    },
-    {
-      "id": "sale_1797361394176",
-      "number": "NV-0001",
-      "date": "2026-12-15",
-      "createdAt": "15/12/2026, 3:03:14 p. m.",
-      "clientName": "Cliente General",
-      "clientNit": "S/N",
-      "paymentMethod": "Efectivo",
-      "total": 1123,
-      "status": "ANULADA"
+      ],
+      "date": "2026-12-21",
+      "sourceQuoteNumber": "COT-0001",
+      "discount": 0,
+      "sourceQuoteId": "q_1797866020946",
+      "notes": "",
+      "updatedAt": "21/12/2026, 11:25:32 a. m."
     }
-  ]
+  ],
+  "clientsDB": [
+    {
+      "phone": "00000000",
+      "name": "Vias Bolivia",
+      "id": "c_1797866020946",
+      "nit": "144796029"
+    }
+  ],
+  "usersDB": [
+    {
+      "user": "admin",
+      "pass": "Miequipo09"
+    }
+  ],
+  "biz": {
+    "name": "MSCONFIG",
+    "nit": "7648278014",
+    "phone": "+591 77463893",
+    "email": "msconfigbeni@gmail.com",
+    "address": "Zona Sitraluz, Calle #3 S/N, Trinidad - Beni",
+    "facebook": "fb.com/msconfigbeni",
+    "instagram": "@msconfigbeni",
+    "quotePrefix": "COT-",
+    "quoteNext": 2,
+    "servicePrefix": "SRV-",
+    "serviceNext": 0,
+    "salePrefix": "NV-",
+    "saleNext": 1
+  },
+  "editingSaleId": null
 }
