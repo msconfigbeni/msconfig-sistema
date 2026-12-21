@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNTo1MDoxOS40Nzg3MDFaIn0sImV4cCI6MTc5Nzg3MTgyMSwiaWF0IjoxNzk3ODY4MjIxLCJhbGciOiJSUzI1NiJ9.YAfRmVc4ViPsG_r0v4G3jHfZZ_2CfBfdlECJIDWgXtuV5TEWOFvR9Exkhj5WxYcipFpY8958MKrZUlB-1y-ez9nD_iV_gIDAeIAaIh-bEXo_OH-Z5ogW2uvzqaN4y4WE7W5QdSnSDtj8HhoZ6sUMNyl138sHtnhLIXaDQR3jXjs3q36gDQTFkmb-xKHUQlBdUQeGFXgP_9VHv_z3XEKe_Q9iRv6MZU2rbz6slvfCvFwMmA5T-tJlYQwVBw_P7ECfXvkkovz5hBM-HY6t0APBhwe7-NuGx8zpQ7NddrzOH3vT_myXeATZLQzlcfaNGXNCNbZ5PlP_7H8wMYgKcEVNew";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T15:50:19.478701Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNjoxOTo1OC43Nzc3MjJaIn0sImV4cCI6MTc5Nzg5NTMzNywiaWF0IjoxNzk3ODkxNzM3LCJhbGciOiJSUzI1NiJ9.FhiFYBcm_BSCTYwT0MI38d5A9NqeD6jnBRx6ndYDRlW7ptSmLUB400kQcnblmCmswDlpbbp1eD3Ns8nr7885Ny7HE_DyK0V65KW7Z68kFU5lwxjO2YvYjjKVCmysFF5Tb0gc0lLbnbI1POC3fbJqCQqkTwTV7obnD4JwwArdek8KTo0iPLXlh4Pao2LX2mmOYQEEbO1obEI336gTofuWw2nANvf71YAzeO7s2M-WRo1ZTN5dDvJiOUyZ0EqTZkJ6obbyed9yCxmvBuXzg59uMpGSvQJ695g49FAqw630kWmawf3qrOjwplo9o14ZDjLBnkvr7Lzl6PWxT9yj_C1gIg";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T16:19:58.777722Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -742,6 +742,7 @@
             serviceRows: [{ detail: 'Mantenimiento preventivo y limpieza interna', qty: 1, price: 250 }],
             quotesHistory: [],
             salesHistory: [],
+            purchasesDB: [],
             clientsDB: [],
             usersDB: [{ user: 'admin', pass: 'Miequipo09' }],
             biz: {
@@ -769,6 +770,7 @@
                     if (Array.isArray(parsed.productsDB)) state.productsDB = parsed.productsDB;
                     if (Array.isArray(parsed.quotesHistory)) state.quotesHistory = parsed.quotesHistory;
                     if (Array.isArray(parsed.salesHistory)) state.salesHistory = parsed.salesHistory;
+                    if (Array.isArray(parsed.purchasesDB)) state.purchasesDB = parsed.purchasesDB;
                     if (Array.isArray(parsed.clientsDB)) state.clientsDB = parsed.clientsDB;
                     if (Array.isArray(parsed.usersDB) && parsed.usersDB.length) state.usersDB = parsed.usersDB;
                 }
@@ -778,7 +780,7 @@
         }
         function guardarPersistencia() {
             try {
-                localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
+                localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, purchasesDB: state.purchasesDB || [], clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
                 localStorage.setItem(BIZ_KEY, JSON.stringify(state.biz));
             } catch (e) {}
             if (fbConnected && fbDb) {
@@ -805,11 +807,12 @@
                         if (Array.isArray(data.productsDB)) state.productsDB = data.productsDB;
                         if (Array.isArray(data.quotesHistory)) state.quotesHistory = data.quotesHistory;
                         if (Array.isArray(data.salesHistory)) state.salesHistory = data.salesHistory;
+                        if (Array.isArray(data.purchasesDB)) state.purchasesDB = data.purchasesDB;
                         if (Array.isArray(data.clientsDB)) state.clientsDB = data.clientsDB;
                         if (Array.isArray(data.usersDB) && data.usersDB.length) state.usersDB = data.usersDB;
                         if (data.biz && typeof data.biz === 'object') state.biz = { ...state.biz, ...data.biz };
                         try {
-                            localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
+                            localStorage.setItem(DB_KEY, JSON.stringify({ productsDB: state.productsDB, quotesHistory: state.quotesHistory, salesHistory: state.salesHistory, purchasesDB: state.purchasesDB || [], clientsDB: state.clientsDB || [], usersDB: state.usersDB }));
                             localStorage.setItem(BIZ_KEY, JSON.stringify(state.biz));
                         } catch (e) {}
                         actualizarNumeracion();
@@ -838,6 +841,7 @@
                     productsDB: state.productsDB || [],
                     quotesHistory: state.quotesHistory || [],
                     salesHistory: state.salesHistory || [],
+                    purchasesDB: state.purchasesDB || [],
                     clientsDB: state.clientsDB || [],
                     usersDB: state.usersDB || [],
                     biz: state.biz || {},
@@ -1961,6 +1965,36 @@
             const navBadgeProds = document.getElementById('navBadgeProds');
             if (navBadgeProds) navBadgeProds.textContent = (state.productsDB || []).length;
 
+            // Historial de Notas de Venta Emitidas
+            const sHist = state.salesHistory || [];
+            const sBody = document.getElementById('salesHistoryBody');
+            const sBadge = document.getElementById('badgeSalesCount');
+            if (sBadge) sBadge.textContent = sHist.length;
+            if (sBody) {
+                if (!sHist.length) {
+                    sBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay notas de venta emitidas aún.</td></tr>`;
+                } else {
+                    sBody.innerHTML = sHist.map(s => {
+                        const isAnul = s.status === 'ANULADA';
+                        return `<tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${s.date || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${s.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-slate-600 text-xs">${s.paymentMethod || 'Efectivo'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${s.status || 'CONFIRMADA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">PDF</button>
+                                    <button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">Editar</button>
+                                    ${!isAnul ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
             // Historial de Cotizaciones de Productos
             const qHist = (state.quotesHistory || []).filter(q => q.type !== 'SERVICIO' && !String(q.id || '').startsWith('qs_'));
             const qBody = document.getElementById('quotesHistoryBody');
@@ -1983,69 +2017,6 @@
                                     <button type="button" onclick="verPdf('${q.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">PDF</button>
                                     <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
                                     <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-                }
-            }
-
-            // Historial de Cotizaciones de Servicios
-            const sHistQ = (state.quotesHistory || []).filter(q => q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_'));
-            const srvBody = document.getElementById('serviceQuotesHistoryBody');
-            const srvBadge = document.getElementById('badgeServiceQuotesCount');
-            if (srvBadge) srvBadge.textContent = sHistQ.length;
-            if (srvBody) {
-                if (!sHistQ.length) {
-                    srvBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de servicios registradas aún.</td></tr>`;
-                } else {
-                    srvBody.innerHTML = sHistQ.map(q => {
-                        const isAnul = q.status === 'ANULADA';
-                        return `<tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
-                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
-                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
-                            <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700">${fmt(q.total)}</td>
-                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1">
-                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
-                                    <button type="button" onclick="eliminarCotizacionServicio('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-                }
-            }
-
-            // Historial de Notas de Venta
-            const search = (document.getElementById('salesHistorySearch')?.value || '').toLowerCase().trim();
-            const salesList = (state.salesHistory || []).filter(s => {
-                if (!search) return true;
-                return `${s.number || ''} ${s.clientName || ''} ${s.clientNit || ''}`.toLowerCase().includes(search);
-            });
-            const salesBody = document.getElementById('salesHistoryBody');
-            const salesBadge = document.getElementById('badgeSalesCount');
-            if (salesBadge) salesBadge.textContent = (state.salesHistory || []).length;
-            if (salesBody) {
-                if (!salesList.length) {
-                    salesBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay notas de venta registradas aún.</td></tr>`;
-                } else {
-                    salesBody.innerHTML = salesList.map(s => {
-                        const isAnul = s.status === 'ANULADA';
-                        const itemsTxt = (s.items || []).map(it => `${it.qty || 1}x ${it.detail || 'Ítem'}`).join(', ');
-                        return `<tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
-                            <td class="py-2.5 px-3 text-slate-600 text-xs">${s.date || '-'}<div class="text-[10px] text-slate-400">${s.registeredAt || ''}</div></td>
-                            <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${s.clientName || 'Cliente General'}</div><div class="text-[10px] text-slate-500">NIT/CI: ${s.clientNit || 'S/N'}</div></td>
-                            <td class="py-2.5 px-3 text-xs text-slate-600 max-w-xs truncate">${itemsTxt || '-'}</td>
-                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
-                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${s.status || 'CONFIRMADA'}</span></td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1">
-                                    <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">PDF</button>
-                                    ${!isAnul ? `<button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>` : ''}
-                                    ${!isAnul ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
                                 </div>
                             </td>
                         </tr>`;
@@ -2228,13 +2199,29 @@
                 if (btnSave) btnSave.textContent = 'Guardar en Base de Datos';
             } else {
                 state.productsDB.unshift(prod);
+                // Registrar automáticamente la compra para descontarla del balance de Caja y Reportes
+                if (!Array.isArray(state.purchasesDB)) state.purchasesDB = [];
+                const now = new Date();
+                const purchaseTotal = prod.qty * prod.price;
+                state.purchasesDB.unshift({
+                    id: 'buy_' + Date.now(),
+                    date: now.toISOString().slice(0, 10),
+                    registeredAt: now.toLocaleString('es-BO'),
+                    detail: prod.detail,
+                    brand: prod.brand || '',
+                    model: prod.model || '',
+                    qty: prod.qty,
+                    unitPrice: prod.price,
+                    total: purchaseTotal
+                });
             }
             document.getElementById('prodForm')?.reset();
             onCambioDisponibilidadProducto();
             guardarPersistencia();
             renderHistoriales();
             renderInventarioTabla();
-            mostrarToast(`Producto "${detail}" guardado en Base de Datos.`);
+            if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            mostrarToast(`Producto "${detail}" guardado en Base de Datos y registrado en compras.`);
         }
 
         function editarProducto(idx) {
@@ -2593,6 +2580,66 @@
                     }).join('');
                 }
             }
+
+            // 4. Balance de Caja: Ingresos (Ventas) vs Egresos (Compras de Productos)
+            const fromD = document.getElementById('repFromDate')?.value || '';
+            const toD = document.getElementById('repToDate')?.value || '';
+            const comprasFiltradas = (state.purchasesDB || []).filter(c => {
+                const d = (c.date || '').slice(0, 10);
+                if (fromD && d && d < fromD) return false;
+                if (toD && d && d > toD) return false;
+                return true;
+            });
+            const totalCompras = comprasFiltradas.reduce((sum, c) => sum + (parseFloat(c.total) || 0), 0);
+            const balanceNeto = totalMoney - totalCompras;
+
+            // Descontar las compras del KPI principal "TOTAL DINERO A TENER"
+            if (elMoney) elMoney.textContent = fmt(balanceNeto);
+
+            const elBalInc = document.getElementById('repBalanceIncome');
+            const elBalExp = document.getElementById('repBalanceExpenses');
+            const elBalNet = document.getElementById('repBalanceNet');
+            const elBalStatus = document.getElementById('repBalanceStatus');
+            const elBuyBadge = document.getElementById('repPurchasesCountBadge');
+            const elBuyBody = document.getElementById('repPurchasesBody');
+
+            if (elBalInc) elBalInc.textContent = fmt(totalMoney);
+            if (elBalExp) elBalExp.textContent = fmt(totalCompras);
+            if (elBalNet) {
+                elBalNet.textContent = fmt(balanceNeto);
+                elBalNet.className = `text-xl font-extrabold mt-1 ${balanceNeto < 0 ? 'text-rose-600' : 'text-blue-700'}`;
+            }
+            if (elBalStatus) {
+                elBalStatus.textContent = balanceNeto < 0 ? 'Déficit (Compras mayores a ventas)' : 'Saldo a favor en caja';
+            }
+            if (elBuyBadge) elBuyBadge.textContent = `${comprasFiltradas.length} compra(s)`;
+            if (elBuyBody) {
+                if (!comprasFiltradas.length) {
+                    elBuyBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay compras de productos registradas en este periodo.</td></tr>`;
+                } else {
+                    elBuyBody.innerHTML = comprasFiltradas.map(c => {
+                        const bm = [c.brand, c.model].filter(Boolean).join(' • ') || '-';
+                        return `<tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-4 text-xs text-slate-600"><div class="font-bold text-slate-900">${c.date || '-'}</div><div class="text-[10px] text-slate-400">${c.registeredAt || ''}</div></td>
+                            <td class="py-2.5 px-4 font-bold text-slate-900">${c.detail || '-'}</td>
+                            <td class="py-2.5 px-4 text-xs text-slate-500">${bm}</td>
+                            <td class="py-2.5 px-4 text-center font-extrabold text-slate-900">${c.qty || 0}</td>
+                            <td class="py-2.5 px-4 text-right text-slate-700">${fmt(c.unitPrice)}</td>
+                            <td class="py-2.5 px-4 text-right font-extrabold text-rose-600">-${fmt(c.total)}</td>
+                            <td class="py-2.5 px-4 text-center"><button type="button" onclick="eliminarCompra('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button></td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function eliminarCompra(id) {
+            const idx = (state.purchasesDB || []).findIndex(c => c.id === id);
+            if (idx === -1) return;
+            state.purchasesDB.splice(idx, 1);
+            guardarPersistencia();
+            renderizarCajaYReportes();
+            mostrarToast('Registro de compra eliminado del balance.');
         }
 
         function exportarArqueoCSV() {
