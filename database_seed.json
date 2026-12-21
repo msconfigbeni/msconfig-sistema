@@ -1,109 +1,121 @@
 {
   "productsDB": [
     {
-      "model": "-",
+      "qty": 0,
+      "avail": "En Stock",
+      "color": "Blanco",
+      "unit": "Pza.",
+      "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
+      "brand": "Starlink",
+      "id": "p_1797868692402",
+      "price": 17470,
+      "model": "Mini",
+      "status": "N/A"
+    },
+    {
       "brand": "Maza",
       "price": 200,
       "status": "N/A",
-      "avail": "En Stock",
-      "id": "p_1797865487337",
-      "color": "-",
-      "unit": "Paquete",
+      "model": "-",
+      "detail": "Disco DVD-R en blanco",
       "qty": 0,
-      "detail": "Disco DVD-R en blanco"
+      "unit": "Paquete",
+      "id": "p_1797865487337",
+      "avail": "En Stock",
+      "color": "-"
     },
     {
-      "model": "-",
-      "unit": "Paquete",
-      "price": 189,
-      "status": "N/A",
-      "brand": "Maza",
-      "detail": "Disco CD-R en blanco",
-      "id": "p_1797865972706",
-      "qty": 0,
+      "avail": "En Stock",
       "color": "-",
+      "unit": "Paquete",
+      "detail": "Disco CD-R en blanco",
+      "status": "N/A",
+      "model": "-",
+      "brand": "Maza",
+      "id": "p_1797865972706",
+      "price": 189,
+      "qty": 0
+    },
+    {
+      "qty": 0,
+      "id": "p_1797865983113",
+      "color": "Transparente",
+      "unit": "Paquete",
+      "avail": "En Stock",
+      "detail": "Bolsa de 100 Conectores RJ45",
+      "price": 82,
+      "brand": "Surlink",
+      "model": "Cat 5",
+      "status": "N/A"
+    },
+    {
+      "status": "N/A",
+      "id": "p_1797865279801",
+      "model": "PS-001B",
+      "price": 55,
+      "detail": "Regleta de 6 enchufes",
+      "brand": "Forza",
+      "qty": 1,
+      "unit": "Pza.",
+      "color": "Negro",
       "avail": "En Stock"
     },
     {
-      "color": "Transparente",
-      "avail": "En Stock",
-      "detail": "Bolsa de 100 Conectores RJ45",
-      "qty": 0,
-      "status": "N/A",
-      "id": "p_1797865983113",
-      "price": 82,
-      "unit": "Paquete",
-      "brand": "Surlink",
-      "model": "Cat 5"
-    },
-    {
-      "avail": "En Stock",
-      "color": "Negro",
-      "qty": 1,
-      "detail": "Regleta de 6 enchufes",
-      "id": "p_1797865279801",
-      "brand": "Forza",
-      "status": "N/A",
-      "price": 55,
-      "model": "PS-001B",
-      "unit": "Pza."
-    },
-    {
       "id": "p_1797857468676",
-      "model": "RJ45 - RJ11",
-      "price": 60,
-      "brand": "Generico",
+      "color": "Blanco",
+      "detail": "Tester de Red",
+      "avail": "En Stock",
       "status": "N/A",
       "qty": 3,
       "unit": "Pza.",
-      "color": "Blanco",
-      "avail": "En Stock",
-      "detail": "Tester de Red"
+      "model": "RJ45 - RJ11",
+      "price": 60,
+      "brand": "Generico"
     },
     {
-      "model": "FVR-1012",
       "brand": "Forza",
       "price": 200,
       "status": "N/A",
-      "avail": "En Stock",
-      "unit": "Pza.",
-      "color": "Negro",
-      "id": "p_1797837876659",
+      "model": "FVR-1012",
+      "detail": "Estabilizador",
       "qty": 3,
-      "detail": "Estabilizador"
-    },
-    {
-      "qty": 1,
-      "status": "N/A",
-      "id": "p_1797836193165",
-      "price": 850,
-      "brand": "Amazon",
-      "detail": "Alexa 5ta Gen",
-      "model": "Echo Doc",
-      "color": "Blanca",
+      "unit": "Pza.",
+      "id": "p_1797837876659",
       "avail": "En Stock",
-      "unit": "Pza."
+      "color": "Negro"
     },
     {
+      "avail": "En Stock",
+      "color": "Blanca",
       "qty": 1,
-      "color": "Digital",
+      "detail": "Alexa 5ta Gen",
+      "brand": "Amazon",
+      "status": "N/A",
+      "price": 850,
+      "unit": "Pza.",
+      "model": "Echo Doc",
+      "id": "p_1797836193165"
+    },
+    {
+      "brand": "Kaspersky",
       "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
+      "price": 220,
       "model": "EDR",
       "id": "p1",
-      "price": 220,
-      "brand": "Kaspersky"
+      "qty": 1,
+      "color": "Digital"
     },
     {
-      "avail": "En Stock",
-      "qty": 0,
-      "color": "Negro",
-      "unit": "Unidad",
       "brand": "Genérico",
-      "detail": "Drump para impresora",
       "price": 326,
       "model": "CF219A",
+      "unit": "Unidad",
+      "qty": 0,
+      "status": "N/A",
       "id": "p_1797867602011",
-      "status": "N/A"
+      "detail": "Drump para impresora",
+      "avail": "En Stock",
+      "color": "Negro"
     }
   ],
   "quoteRows": [
@@ -165,130 +177,186 @@
   ],
   "quotesHistory": [
     {
-      "number": "COT-0001",
-      "total": 1123,
-      "clientNit": "144796029",
-      "status": "EMITIDA",
-      "id": "q_1797867856634",
+      "number": "COT-0002",
       "date": "2026-12-21",
+      "id": "q_1797868741178",
+      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "status": "EMITIDA",
+      "total": 17470,
+      "clientNit": "177396029",
+      "items": [
+        {
+          "model": "Mini",
+          "brand": "Starlink",
+          "unit": "Pza.",
+          "price": 17470,
+          "stock": "1 en stock",
+          "maxStock": 1,
+          "qty": 1,
+          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
+          "color": "Blanco"
+        }
+      ],
+      "clientPhone": "-"
+    },
+    {
+      "clientNit": "144796029",
+      "clientName": "Vias Bolivia",
       "clientPhone": "00000000",
       "items": [
         {
-          "qty": 2,
           "unit": "Unidad",
-          "maxStock": 2,
-          "color": "Negro",
-          "detail": "Drump para impresora",
+          "model": "CF219A",
           "price": 326,
           "brand": "Genérico",
-          "model": "CF219A",
-          "stock": "2 en stock"
+          "stock": "2 en stock",
+          "detail": "Drump para impresora",
+          "maxStock": 2,
+          "qty": 2,
+          "color": "Negro"
         },
         {
-          "color": "Transparente",
-          "qty": 1,
-          "maxStock": 1,
-          "detail": "Bolsa de 100 Conectores RJ45",
-          "stock": "1 en stock",
-          "price": 82,
-          "unit": "Paquete",
+          "model": "Cat 5",
           "brand": "Surlink",
-          "model": "Cat 5"
-        },
-        {
-          "maxStock": 1,
-          "qty": 1,
-          "color": "-",
           "unit": "Paquete",
-          "price": 189,
-          "detail": "Disco CD-R en blanco",
-          "brand": "Maza",
-          "model": "-",
-          "stock": "1 en stock"
-        },
-        {
-          "model": "-",
-          "unit": "Paquete",
-          "price": 200,
-          "brand": "Maza",
+          "price": 82,
           "stock": "1 en stock",
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "maxStock": 1,
+          "qty": 1,
+          "color": "Transparente"
+        },
+        {
+          "color": "-",
           "qty": 1,
           "maxStock": 1,
+          "detail": "Disco CD-R en blanco",
+          "stock": "1 en stock",
+          "price": 189,
+          "unit": "Paquete",
+          "brand": "Maza",
+          "model": "-"
+        },
+        {
+          "unit": "Paquete",
+          "color": "-",
+          "model": "-",
           "detail": "Disco DVD-R en blanco",
-          "color": "-"
+          "price": 200,
+          "qty": 1,
+          "brand": "Maza",
+          "maxStock": 1,
+          "stock": "1 en stock"
         }
       ],
-      "clientName": "Vias Bolivia"
+      "id": "q_1797867856634",
+      "total": 1123,
+      "date": "2026-12-21",
+      "status": "EMITIDA",
+      "number": "COT-0001"
     }
   ],
   "salesHistory": [
     {
-      "clientName": "Vias Bolivia",
+      "discount": 0,
       "items": [
         {
-          "color": "Negro",
-          "qty": 2,
-          "price": 326,
-          "brand": "Genérico",
+          "color": "Blanco",
+          "brand": "Starlink",
+          "price": 17470,
+          "unit": "Pza.",
+          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
+          "qty": 1,
+          "model": "Mini"
+        }
+      ],
+      "clientPhone": "-",
+      "status": "CONFIRMADA",
+      "total": 17470,
+      "sourceQuoteNumber": "COT-0003",
+      "paymentMethod": "QR / Transferencia",
+      "registeredAt": "21/12/2026, 11:59:12 a. m.",
+      "date": "2026-12-21",
+      "notes": "",
+      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "sourceQuoteId": "pending_1797868742922",
+      "clientNit": "177396029",
+      "id": "s_1797868752394",
+      "number": "NV-0002"
+    },
+    {
+      "items": [
+        {
           "unit": "Unidad",
+          "model": "CF219A",
+          "price": 326,
+          "qty": 2,
+          "brand": "Genérico",
           "detail": "Drump para impresora",
-          "model": "CF219A"
+          "color": "Negro"
         },
         {
-          "unit": "Paquete",
-          "color": "Transparente",
-          "model": "Cat 5",
-          "brand": "Surlink",
-          "detail": "Bolsa de 100 Conectores RJ45",
           "price": 82,
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "brand": "Surlink",
+          "qty": 1,
+          "model": "Cat 5",
+          "unit": "Paquete",
+          "color": "Transparente"
+        },
+        {
+          "brand": "Maza",
+          "detail": "Disco CD-R en blanco",
+          "price": 189,
+          "model": "-",
+          "color": "-",
+          "unit": "Paquete",
           "qty": 1
         },
         {
-          "brand": "Maza",
-          "price": 189,
-          "model": "-",
-          "detail": "Disco CD-R en blanco",
-          "qty": 1,
           "color": "-",
-          "unit": "Paquete"
-        },
-        {
-          "unit": "Paquete",
-          "color": "-",
-          "model": "-",
           "qty": 1,
           "brand": "Maza",
+          "price": 200,
           "detail": "Disco DVD-R en blanco",
-          "price": 200
+          "unit": "Paquete",
+          "model": "-"
         }
       ],
-      "discount": 0,
-      "total": 1123,
-      "clientNit": "144796029",
-      "number": "NV-0000",
       "id": "s_1797867884842",
       "sourceQuoteNumber": "COT-0001",
-      "registeredAt": "21/12/2026, 11:44:44 a. m.",
-      "sourceQuoteId": "q_1797867856634",
-      "paymentMethod": "QR / Transferencia",
-      "notes": "",
       "clientPhone": "00000000",
+      "paymentMethod": "QR / Transferencia",
+      "number": "NV-0000",
+      "date": "2026-12-21",
+      "registeredAt": "21/12/2026, 11:44:44 a. m.",
+      "total": 1123,
+      "notes": "",
       "status": "CONFIRMADA",
-      "date": "2026-12-21"
+      "discount": 0,
+      "clientName": "Vias Bolivia",
+      "clientNit": "144796029",
+      "sourceQuoteId": "q_1797867856634"
     }
   ],
   "clientsDB": [
     {
-      "phone": "00000000",
-      "id": "c_1797866020946",
+      "name": "Gobierno Autónomo Departamental del Beni",
+      "nit": "177396029",
+      "id": "c_1797868741178",
+      "phone": ""
+    },
+    {
       "name": "Vias Bolivia",
-      "nit": "144796029"
+      "nit": "144796029",
+      "id": "c_1797866020946",
+      "phone": "00000000"
     }
   ],
   "usersDB": [
     {
-      "user": "admin",
-      "pass": "Miequipo09"
+      "pass": "Miequipo09",
+      "user": "admin"
     }
   ],
   "biz": {
@@ -300,10 +368,10 @@
     "facebook": "fb.com/msconfigbeni",
     "instagram": "@msconfigbeni",
     "quotePrefix": "COT-",
-    "quoteNext": 2,
+    "quoteNext": 3,
     "servicePrefix": "SRV-",
     "serviceNext": 0,
     "salePrefix": "NV-",
-    "saleNext": 2
+    "saleNext": 3
   }
 }
