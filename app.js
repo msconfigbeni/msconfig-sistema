@@ -790,7 +790,7 @@ const seedData = {
                     <!-- Encabezado con Logo y Datos de Empresa -->
                     <div class="flex items-start gap-4 pb-4">
                         <div class="w-20 h-16 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden p-1.5">
-                            <img src="${window.location.protocol.startsWith('http') ? 'logopasistema.png' : MSCONFIG_FALLBACK_LOGO}" onerror="this.onerror=null; this.src=MSCONFIG_FALLBACK_LOGO;" alt="${bizName}" class="msconfig-logo-img w-full h-full object-contain">
+                            <img src="${obtenerLogoActualSrc()}" onerror="this.onerror=null; this.src=MSCONFIG_FALLBACK_LOGO;" alt="${bizName}" class="msconfig-logo-img w-full h-full object-contain">
                         </div>
                         <div class="space-y-0.5 text-[11px] text-slate-600 leading-snug">
                             <h2 class="text-xl font-extrabold text-slate-900 leading-tight">${bizName}</h2>
@@ -932,11 +932,7 @@ const seedData = {
         function imprimirPdfActual() {
             const area = document.getElementById('pdfPrintableArea');
             if (!area) return;
-            try {
-                window.print();
-            } catch (e) {
-                mostrarMensaje('Tu navegador o esta vista previa bloqueó la impresora. Abre el archivo en tu PC o GitHub Pages para imprimir.');
-            }
+            window.print();
         }
 
         function cerrarSesionDemo() {
@@ -1242,18 +1238,75 @@ const seedData = {
         renderizarTablaFormulario('quote');
 
         const MSCONFIG_FALLBACK_LOGO = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 70"><rect width="220" height="70" rx="10" fill="#ffffff"/><text x="110" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#0f172a">MS<tspan fill="#0284c7">CONFIG</tspan></text><text x="110" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#64748b">Equipos y Servicios Tecnológicos</text></svg>');
+        const LOGO_STORAGE_KEY = 'msconfig_saved_logo_v1';
+        const EMPTY_LOGO_DATA = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+
+        function obtenerLogoActualSrc() {
+            try {
+                const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+                if (saved === '__NONE__') return EMPTY_LOGO_DATA;
+                if (saved) return saved;
+            } catch (e) {}
+            return window.location.protocol.startsWith('http') ? 'logopasistema.png' : MSCONFIG_FALLBACK_LOGO;
+        }
 
         function aplicarFallbackLogoMSCONFIG() {
+            const src = obtenerLogoActualSrc();
             document.querySelectorAll('.msconfig-logo-img').forEach(img => {
-                if (!window.location.protocol.startsWith('http')) {
-                    img.src = MSCONFIG_FALLBACK_LOGO;
-                } else {
+                img.src = src;
+                if (src !== EMPTY_LOGO_DATA && src !== MSCONFIG_FALLBACK_LOGO) {
                     img.onerror = function () {
                         this.onerror = null;
                         this.src = MSCONFIG_FALLBACK_LOGO;
                     };
                 }
             });
+        }
+
+        function cambiarLogoNegocioDemo(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            const fileNameEl = document.getElementById('bizLogoFileName');
+            if (fileNameEl) fileNameEl.textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target?.result;
+                if (!dataUrl) return;
+                try {
+                    localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    mostrarMensaje('La imagen es muy pesada para guardarse en memoria local.');
+                }
+                document.querySelectorAll('.msconfig-logo-img').forEach(img => {
+                    img.src = dataUrl;
+                });
+                mostrarMensaje(`Logotipo "${file.name}" guardado y actualizado en todos los formularios.`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function restaurarLogoNegocioDemo() {
+            try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
+            const fileNameEl = document.getElementById('bizLogoFileName');
+            if (fileNameEl) fileNameEl.textContent = 'Ningún archivo seleccionado';
+            aplicarFallbackLogoMSCONFIG();
+            mostrarMensaje('Logo MSCONFIG restaurado y guardado.');
+        }
+
+        function quitarLogoNegocioDemo() {
+            try { localStorage.setItem(LOGO_STORAGE_KEY, '__NONE__'); } catch (e) {}
+            const fileNameEl = document.getElementById('bizLogoFileName');
+            if (fileNameEl) fileNameEl.textContent = 'Sin logotipo';
+            aplicarFallbackLogoMSCONFIG();
+            mostrarMensaje('Logotipo quitado y guardado.');
+        }
+
+        function guardarConfiguracionNegocioDemo(event) {
+            event.preventDefault();
+            actualizarDisplaysNumeracion();
+            aplicarFallbackLogoMSCONFIG();
+            mostrarMensaje('Configuración de Mi Negocio y logotipo guardados correctamente.');
         }
 
         aplicarFallbackLogoMSCONFIG();
