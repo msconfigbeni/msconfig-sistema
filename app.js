@@ -1309,5 +1309,38 @@ const seedData = {
             mostrarMensaje('Configuración de Mi Negocio y logotipo guardados correctamente.');
         }
 
+        function conectarFirebaseDemo() {
+            const textarea = document.getElementById('firebaseConfigTextarea');
+            const badge = document.getElementById('firebaseStatusBadge');
+            if (!textarea) return;
+            try {
+                const cfg = JSON.parse(textarea.value);
+                if (!cfg.projectId) {
+                    mostrarMensaje('El JSON debe incluir al menos "projectId".');
+                    return;
+                }
+                if (badge) {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Estado: Conectado a ${cfg.projectId}`;
+                    badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 shrink-0';
+                }
+                mostrarMensaje(`Configuración guardada y vinculada a "${cfg.projectId}".`);
+            } catch (e) {
+                mostrarMensaje('El formato JSON de firebaseConfig no es válido.');
+            }
+        }
+
+        function desconectarFirebaseDemo() {
+            const badge = document.getElementById('firebaseStatusBadge');
+            if (badge) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span> Estado: Desconectado`;
+                badge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600 shrink-0';
+            }
+            mostrarMensaje('Configuración de Firebase desconectada.');
+        }
+
+        function subirDatosFirebaseDemo() {
+            mostrarMensaje('Datos actuales sincronizados con Firebase (vista previa).');
+        }
+
         aplicarFallbackLogoMSCONFIG();
         if (typeof lucide !== 'undefined') lucide.createIcons();
