@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNToyNDozNy4yMjU3MThaIn0sImV4cCI6MTc5Nzg3MDI3OSwiaWF0IjoxNzk3ODY2Njc5LCJhbGciOiJSUzI1NiJ9.K9bQT9BTYNaXP9_dOJshKxVPL2tRUl34-Spd4HYrhsIfCcttyHyQ3jYS0OcuHzgW9SwIj26G63ruy0A-OdvKdWP3OCssE869rBERCo9LyeHZqSvGqjzwTlKJWDop6l4vFuxT0r7H-iGN0AT67tqj_2mwmNM6odPmZPd2f7sjSTPDeVZF61oObtyTSIQx5gm7MgBaoafVaFEIJvvzLrvEZLS5Asoz2b-TLsqP-FLaWo3U0McTqHMK0f6WT54l_XQ4HAccBu3bdM5bE8xTWNMtJTIZFgYZHFx-y3Ya08wTlcxAAjtsHBtpYYTF9lSERh4ypeOqKsxk3xvSj8MjzpwsGg";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T15:24:37.225718Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNTo1MDoxOS40Nzg3MDFaIn0sImV4cCI6MTc5Nzg3MTgyMSwiaWF0IjoxNzk3ODY4MjIxLCJhbGciOiJSUzI1NiJ9.YAfRmVc4ViPsG_r0v4G3jHfZZ_2CfBfdlECJIDWgXtuV5TEWOFvR9Exkhj5WxYcipFpY8958MKrZUlB-1y-ez9nD_iV_gIDAeIAaIh-bEXo_OH-Z5ogW2uvzqaN4y4WE7W5QdSnSDtj8HhoZ6sUMNyl138sHtnhLIXaDQR3jXjs3q36gDQTFkmb-xKHUQlBdUQeGFXgP_9VHv_z3XEKe_Q9iRv6MZU2rbz6slvfCvFwMmA5T-tJlYQwVBw_P7ECfXvkkovz5hBM-HY6t0APBhwe7-NuGx8zpQ7NddrzOH3vT_myXeATZLQzlcfaNGXNCNbZ5PlP_7H8wMYgKcEVNew";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T15:50:19.478701Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -815,6 +815,7 @@
                         actualizarNumeracion();
                         renderHistoriales();
                         renderUsuariosDB();
+                        if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
                     } else {
                         sincronizarEstadoAFirebase();
                     }
@@ -1413,24 +1414,7 @@
             state.quotesHistory.splice(idx, 1);
             guardarPersistencia();
             renderHistoriales();
-            mostrarToast(`Cotización ${num} eliminada del historial.`);
-        }
-        function parsearBloqueFirebase(raw) {
-            if (!raw || !raw.trim()) return null;
-            let text = raw.trim();
-            try {
-                return JSON.parse(text);
-            } catch (e) {
-                try {
-                    const start = text.indexOf('{');
-                    const end = text.lastIndexOf('}');
-                    if (start === -1 || end === -1) return null;
-                    const objStr = text.slice(start, end + 1);
-                    return Function('"use strict";return (' + objStr + ')')();
-                } catch (err) {
-                    return null;
-                }
-            }
+            mostrarToast(`Cotización ${num} eliminada.`);
         }
         function cargarConfigFirebase() {
             const ta = document.getElementById('fbConfigTextarea');
@@ -1456,6 +1440,31 @@
                 }
                 inicializarFirebaseReal(cfg);
             } catch (e) {}
+        }
+        function parsearBloqueFirebase(raw) {
+            if (!raw || typeof raw !== 'string') return null;
+            const trimmed = raw.trim();
+            if (!trimmed) return null;
+            try {
+                return JSON.parse(trimmed);
+            } catch (e) {}
+            const match = trimmed.match(/\{[\s\S]*\}/);
+            if (!match) return null;
+            let objStr = match[0];
+            try {
+                return JSON.parse(objStr);
+            } catch (e) {}
+            try {
+                objStr = objStr
+                    .replace(/\/\/.*$/gm, '')
+                    .replace(/\/\*[\s\S]*?\*\//g, '')
+                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+                    .replace(/'/g, '"')
+                    .replace(/,\s*([}\]])/g, '$1');
+                return JSON.parse(objStr);
+            } catch (e) {
+                return null;
+            }
         }
         function guardarConfigFirebase(e) {
             e.preventDefault();
@@ -1568,19 +1577,19 @@
             const num = (state.biz.salePrefix || 'NV-') + String(state.biz.saleNext).padStart(4, '0');
 
             // Descontar automáticamente del stock en la Base de Datos
-            let productosDescontados = 0;
             itemsCopia.forEach(item => {
                 const nombre = (item.detail || '').trim().toLowerCase();
                 if (!nombre) return;
                 const cantVendida = Math.max(0, parseInt(item.qty, 10) || 0);
-                if (cantVendida <= 0) return;
                 const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
                 if (prod) {
-                    const stockActual = parseInt(prod.qty, 10) || 0;
-                    prod.qty = Math.max(0, stockActual - cantVendida);
-                    productosDescontados++;
+                    prod.qty = Math.max(0, (parseInt(prod.qty, 10) || 0) - cantVendida);
                 }
             });
+
+            const srcQuote = state.pendingSourceQuote || null;
+            state.pendingSourceQuote = null;
+
             state.salesHistory.unshift({
                 id: 's_' + Date.now(),
                 number: num,
@@ -1592,106 +1601,174 @@
                 paymentMethod: payMethod,
                 discount,
                 notes,
-                status: 'CONFIRMADA',
-                sourceQuoteId: state.pendingSourceQuote?.id || '',
-                sourceQuoteNumber: state.pendingSourceQuote?.number || '',
                 items: itemsCopia,
-                total
+                total,
+                status: 'CONFIRMADA',
+                sourceQuoteId: srcQuote ? srcQuote.id : null,
+                sourceQuoteNumber: srcQuote ? srcQuote.number : null
             });
-            state.pendingSourceQuote = null;
-            state.biz.saleNext++;
+
+            state.biz.saleNext = (state.biz.saleNext || 1) + 1;
+            state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
+            const discEl = document.getElementById('saleDiscountInput'); if (discEl) discEl.value = '0';
+            const notesEl = document.getElementById('saleNotes'); if (notesEl) notesEl.value = '';
+
             guardarPersistencia();
             actualizarNumeracion();
+            renderRows('sale');
             renderHistoriales();
             renderInventarioTabla();
-            const msgStock = productosDescontados > 0 ? ` (${productosDescontados} producto(s) descontado(s) de stock)` : '';
-            mostrarToast(`Venta ${num} confirmada${msgStock}. Siguiente: ${(state.biz.salePrefix || 'NV-')}${String(state.biz.saleNext).padStart(4, '0')}`);
-        }
-
-        function editarNotaVenta(id) {
-            const s = (state.salesHistory || []).find(x => x.id === id);
-            if (!s) return;
-            state.editingSaleId = s.id;
-            const numEl = document.getElementById('saleNumberDisplay');
-            if (numEl) numEl.textContent = 'N° ' + (s.number || '') + ' (Editando)';
-            const dateEl = document.getElementById('saleDate');
-            if (dateEl) dateEl.value = s.date || new Date().toISOString().slice(0, 10);
-            const payEl = document.getElementById('salePaymentMethod');
-            if (payEl) payEl.value = s.paymentMethod || 'Efectivo';
-            const nEl = document.getElementById('saleClientName');
-            if (nEl) nEl.value = s.clientName || '';
-            const nitEl = document.getElementById('saleClientNit');
-            if (nitEl) nitEl.value = s.clientNit || '';
-            const phEl = document.getElementById('saleClientPhone');
-            if (phEl) phEl.value = s.clientPhone || '';
-            const discEl = document.getElementById('saleDiscountInput');
-            if (discEl) discEl.value = s.discount || 0;
-            const notesEl = document.getElementById('saleNotes');
-            if (notesEl) notesEl.value = s.notes || '';
-
-            state.saleRows = JSON.parse(JSON.stringify(s.items || []));
-            if (!state.saleRows.length) state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
-            renderRows('sale');
-
-            const btnSave = document.getElementById('btnConfirmSale');
-            if (btnSave) {
-                btnSave.textContent = 'Actualizar Venta';
-                btnSave.className = 'px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow';
-            }
-            document.getElementById('btnCancelSaleEdit')?.classList.remove('hidden');
-            switchTab('sale');
-            document.getElementById('tab-sale')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            mostrarToast(`Editando Nota de Venta ${s.number}.`);
-        }
-
-        function cancelarEdicionVenta(silent = false) {
-            state.editingSaleId = null;
-            const btnSave = document.getElementById('btnConfirmSale');
-            if (btnSave) {
-                btnSave.textContent = 'Confirmar Venta';
-                btnSave.className = 'px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow';
-            }
-            document.getElementById('btnCancelSaleEdit')?.classList.add('hidden');
-            const nEl = document.getElementById('saleClientName'); if (nEl) nEl.value = '';
-            const nitEl = document.getElementById('saleClientNit'); if (nitEl) nitEl.value = '';
-            const phEl = document.getElementById('saleClientPhone'); if (phEl) phEl.value = '';
-            const discEl = document.getElementById('saleDiscountInput'); if (discEl) discEl.value = 0;
-            const notesEl = document.getElementById('saleNotes'); if (notesEl) notesEl.value = '';
-            const dateEl = document.getElementById('saleDate'); if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
-            state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
-            actualizarNumeracion();
-            renderRows('sale');
-            if (!silent) mostrarToast('Edición de nota de venta cancelada.');
-        }
-
-        function toggleHistorialVentas() {
-            const wrap = document.getElementById('salesHistoryTableWrap');
-            const btn = document.getElementById('btnToggleSalesHistory');
-            if (!wrap || !btn) return;
-            const hidden = wrap.classList.toggle('hidden');
-            btn.textContent = hidden ? 'Mostrar' : 'Ocultar';
+            if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            mostrarToast(`Nota de venta ${num} confirmada correctamente.`);
         }
 
         function anularVenta(id) {
             const s = (state.salesHistory || []).find(x => x.id === id);
             if (!s || s.status === 'ANULADA') return;
-            s.status = 'ANULADA';
 
-            // Devolver automáticamente las unidades al stock en la Base de Datos
+            // Restaurar el stock de los productos vendidos en la Base de Datos
             (s.items || []).forEach(item => {
                 const nombre = (item.detail || '').trim().toLowerCase();
                 if (!nombre) return;
-                const cantDevuelta = Math.max(0, parseInt(item.qty, 10) || 0);
-                if (cantDevuelta <= 0) return;
+                const cant = Math.max(0, parseInt(item.qty, 10) || 0);
                 const prod = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === nombre);
                 if (prod) {
-                    prod.qty = (parseInt(prod.qty, 10) || 0) + cantDevuelta;
+                    prod.qty = (parseInt(prod.qty, 10) || 0) + cant;
                 }
             });
 
+            s.status = 'ANULADA';
             guardarPersistencia();
             renderHistoriales();
-            mostrarToast(`Nota de venta ${s.number} marcada como ANULADA y stock restaurado.`);
+            renderInventarioTabla();
+            if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            mostrarToast(`Nota de venta ${s.number || ''} anulada y stock restaurado.`);
+        }
+
+        function verPdf(id) {
+            const q = (state.quotesHistory || []).find(x => x.id === id);
+            if (!q) return;
+            const isService = q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_');
+            document.getElementById('pdfModalTitle').textContent = `Vista Previa PDF — ${q.number}`;
+            const rows = (q.items || []).filter(r => r.detail || r.price > 0);
+            let calcSubtotal = 0;
+            const rowsHtml = rows.map((r, i) => {
+                const qty = parseFloat(r.qty) || 1;
+                const price = parseFloat(r.price) || 0;
+                const sub = qty * price;
+                calcSubtotal += sub;
+                const dbMatch = (state.productsDB || []).find(p => (p.detail || '').trim().toLowerCase() === (r.detail || '').trim().toLowerCase());
+                const brand = r.brand || dbMatch?.brand || '-';
+                const model = r.model || dbMatch?.model || '-';
+                const color = r.color || dbMatch?.color || '-';
+                return `<tr class="border-b border-slate-200 text-[10px] leading-tight">
+                    <td class="py-1.5 px-1.5 text-center text-slate-600">${i + 1}</td>
+                    <td class="py-1.5 px-1.5 font-semibold text-slate-900">${r.detail || '-'}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${brand}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${model}</td>
+                    <td class="py-1.5 px-1.5 text-slate-700">${color}</td>
+                    <td class="py-1.5 px-1.5 text-center text-slate-700">${r.unit || (isService ? 'Servicio' : 'Unidad')}</td>
+                    <td class="py-1.5 px-1.5 text-center font-bold text-slate-900">${qty}</td>
+                    <td class="py-1.5 px-1.5 text-right text-slate-800">${price.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td class="py-1.5 px-1.5 text-right font-bold text-slate-900">${sub.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                </tr>`;
+            }).join('');
+            const discount = parseFloat(q.discount) || 0;
+            const totalFinal = parseFloat(q.total) || Math.max(0, calcSubtotal - discount);
+            const notesText = (q.notes || '').trim() || 'Precios expresados en Bolivianos. Cotización sujeta a disponibilidad de stock.';
+            const badgeLabel = isService ? 'Cotización de Servicios' : 'Cotización';
+            const accentBg = isService ? 'bg-indigo-50 border-indigo-200' : 'bg-blue-50 border-blue-200';
+            const accentBadge = isService ? 'bg-indigo-600' : 'bg-blue-600';
+            const accentHead = isService ? 'bg-indigo-900' : 'bg-slate-900';
+            const accentText = isService ? 'text-indigo-700' : 'text-blue-700';
+
+            document.getElementById('pdfPrintableArea').innerHTML = `
+                <div class="mx-auto w-full max-w-[620px] bg-white text-slate-900 space-y-2.5 p-1">
+                    <div class="flex items-start justify-between gap-2.5 border-b border-slate-900 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-28 h-12 rounded-lg border border-slate-200 p-1 flex items-center justify-center bg-white shrink-0 overflow-hidden">
+                                <img src="${obtenerLogoSrc()}" alt="MSCONFIG" class="msconfig-logo-img max-w-full max-h-full w-auto h-auto object-contain block" onerror="this.onerror=null;this.src=MSCONFIG_FALLBACK_LOGO;">
+                            </div>
+                            <div class="text-[9.5px] text-slate-600 leading-tight space-y-0.5">
+                                <div class="text-sm font-extrabold text-slate-900 tracking-tight leading-none">${state.biz.name}</div>
+                                <div class="text-sky-600 font-semibold">${state.biz.slogan || 'Equipos y Servicios Tecnológicos'}</div>
+                                <div class="flex flex-wrap items-center gap-x-2">
+                                    <span>NIT: <strong>${state.biz.nit}</strong></span>
+                                    <span>${state.biz.email || 'msconfigbeni@gmail.com'}</span>
+                                </div>
+                                <div>Tel: <strong>${state.biz.phone}</strong></div>
+                                <div>Dir: ${state.biz.address || 'Zona Sitraluz, Calle #3 S/N, Trinidad - Beni'}</div>
+                                <div class="flex flex-wrap items-center gap-x-2.5 pt-0.5 text-[9px] font-semibold">
+                                    <span class="inline-flex items-center gap-1 text-blue-600"><svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>${state.biz.facebook || 'fb.com/msconfigbeni'}</span>
+                                    <span class="inline-flex items-center gap-1 text-pink-600"><svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>${state.biz.instagram || '@msconfigbeni'}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="${accentBg} border rounded-lg px-3 py-1.5 text-right min-w-[145px] shrink-0">
+                            <span class="inline-block ${accentBadge} text-white text-[8.5px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">${badgeLabel}</span>
+                            <div class="text-xs font-extrabold text-slate-900 mt-0.5">N° ${q.number}</div>
+                            <div class="text-[9.5px] text-slate-600">Fecha: <strong class="text-slate-900">${q.date || '-'}</strong></div>
+                            <div class="text-[9.5px] text-slate-600">Validez: <strong class="text-slate-900">${q.validity || '15 días'}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 text-[9.5px]">
+                        <div><span class="text-slate-500 block">Cliente / Razón Social:</span><strong class="text-slate-900 text-[10px]">${q.clientName || 'Cliente General'}</strong></div>
+                        <div><span class="text-slate-500 block">NIT / CI:</span><strong class="text-slate-900 text-[10px]">${q.clientNit || 'S/N'}</strong></div>
+                        <div><span class="text-slate-500 block">Celular / Contacto:</span><strong class="text-slate-900 text-[10px]">${q.clientPhone || '-'}</strong></div>
+                    </div>
+
+                    <div class="rounded-lg overflow-hidden border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="${accentHead} text-white text-[8.5px] uppercase tracking-wider">
+                                    <th class="py-1.5 px-1 text-center">NRO.</th>
+                                    <th class="py-1.5 px-1">Nombre / Detalle</th>
+                                    <th class="py-1.5 px-1">Marca</th>
+                                    <th class="py-1.5 px-1">Modelo</th>
+                                    <th class="py-1.5 px-1">Color</th>
+                                    <th class="py-1.5 px-1 text-center">Unidad</th>
+                                    <th class="py-1.5 px-1 text-center">Cant.</th>
+                                    <th class="py-1.5 px-1 text-right">P. Unit.</th>
+                                    <th class="py-1.5 px-1 text-right">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-2.5 pt-0.5 items-stretch">
+                        <div class="col-span-7 flex flex-col justify-between">
+                            <div class="text-[8.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Observaciones y Condiciones</div>
+                            <div class="flex-1 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[9px] text-slate-600 leading-snug">
+                                ${notesText}
+                            </div>
+                        </div>
+                        <div class="col-span-5 rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5 text-[9.5px] space-y-0.5 flex flex-col justify-center">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Subtotal:</span>
+                                <strong class="text-slate-900">${fmt(calcSubtotal)}</strong>
+                            </div>
+                            <div class="flex justify-between text-slate-600 border-b border-slate-200 pb-0.5">
+                                <span>Descuento:</span>
+                                <strong class="text-slate-900">${fmt(discount)}</strong>
+                            </div>
+                            <div class="flex justify-between items-center pt-0.5">
+                                <span class="font-extrabold text-slate-900 uppercase text-[9px]">Total Cotización:</span>
+                                <span class="text-xs font-extrabold ${accentText}">${fmt(totalFinal)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1.5 border-t border-slate-200 text-center text-[9px] text-slate-400">
+                        ${state.biz.name} • ${state.biz.phone} • ${state.biz.email || 'msconfigbeni@gmail.com'} • Trinidad - Beni
+                    </div>
+                    <div class="text-center text-[8.5px] text-slate-400 pt-0.5">
+                        Documento generado desde el sistema de Msconfig: Soluciones y Servicios | ${new Date().toLocaleString('es-BO')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('pdfModal').classList.remove('hidden');
         }
 
         function verPdfVenta(id) {
@@ -1903,6 +1980,7 @@
                             <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
                             <td class="py-2.5 px-3 text-center">
                                 <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="verPdf('${q.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">PDF</button>
                                     <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
                                     <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
                                 </div>
@@ -2288,12 +2366,270 @@
                     actualizarNumeracion();
                     renderHistoriales();
                     renderInventarioTabla();
+                    if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
                     mostrarToast('Respaldo JSON importado correctamente.');
                 } catch (err) {
                     mostrarToast('Archivo JSON inválido.');
                 }
             };
             reader.readAsText(file);
+        }
+
+        let repPeriodoActual = 'all';
+        let repVistaActual = 'money';
+        let repEfectivoEsperado = 0;
+
+        function setPeriodoCaja(periodo) {
+            repPeriodoActual = periodo || 'all';
+            document.querySelectorAll('.rep-period-btn').forEach(btn => {
+                btn.className = 'rep-period-btn px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition';
+            });
+            const active = document.getElementById(`repPeriod-${repPeriodoActual}`);
+            if (active) {
+                active.className = 'rep-period-btn px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold transition';
+            }
+            const fromEl = document.getElementById('repFromDate');
+            const toEl = document.getElementById('repToDate');
+            const hoy = new Date();
+            const isoHoy = hoy.toISOString().slice(0, 10);
+            if (repPeriodoActual === 'all') {
+                if (fromEl) fromEl.value = '';
+                if (toEl) toEl.value = '';
+            } else if (repPeriodoActual === 'today') {
+                if (fromEl) fromEl.value = isoHoy;
+                if (toEl) toEl.value = isoHoy;
+            } else if (repPeriodoActual === '7d') {
+                const d7 = new Date(hoy.getTime() - 6 * 86400000).toISOString().slice(0, 10);
+                if (fromEl) fromEl.value = d7;
+                if (toEl) toEl.value = isoHoy;
+            } else if (repPeriodoActual === 'month') {
+                const mStart = new Date(hoy.getFullYear(), hoy.getMonth(), 1).toISOString().slice(0, 10);
+                if (fromEl) fromEl.value = mStart;
+                if (toEl) toEl.value = isoHoy;
+            }
+            renderizarCajaYReportes();
+        }
+
+        function cambiarVistaCaja(vista) {
+            repVistaActual = vista || 'money';
+            document.querySelectorAll('.rep-view-btn').forEach(btn => {
+                btn.className = 'rep-view-btn px-2.5 py-1 rounded-lg text-emerald-100 hover:bg-emerald-700/60 font-semibold';
+            });
+            const active = document.getElementById(`repView-${repVistaActual}`);
+            if (active) {
+                active.className = 'rep-view-btn px-2.5 py-1 rounded-lg bg-white text-emerald-900 font-bold';
+            }
+            renderizarCajaYReportes();
+        }
+
+        function obtenerVentasFiltradasCaja() {
+            const clientQ = (document.getElementById('repClientFilter')?.value || '').toLowerCase().trim();
+            const fromD = document.getElementById('repFromDate')?.value || '';
+            const toD = document.getElementById('repToDate')?.value || '';
+            const payF = document.getElementById('repPaymentFilter')?.value || 'ALL';
+
+            const all = state.salesHistory || [];
+            const confirmadas = [];
+            let anuladasCount = 0;
+
+            all.forEach(s => {
+                const status = s.status || 'CONFIRMADA';
+                const d = (s.date || '').slice(0, 10);
+                if (fromD && d && d < fromD) return;
+                if (toD && d && d > toD) return;
+                if (clientQ) {
+                    const hay = `${s.clientName || ''} ${s.clientNit || ''} ${s.number || ''}`.toLowerCase();
+                    if (!hay.includes(clientQ)) return;
+                }
+                const pm = s.paymentMethod || 'Efectivo';
+                if (payF !== 'ALL' && pm !== payF) return;
+
+                if (status === 'ANULADA') {
+                    anuladasCount++;
+                } else {
+                    confirmadas.push(s);
+                }
+            });
+            return { confirmadas, anuladasCount };
+        }
+
+        function actualizarVerificadorEfectivo() {
+            const counted = parseFloat(document.getElementById('repCashCounted')?.value) || 0;
+            const box = document.getElementById('repCashDiffBox');
+            if (!box) return;
+            const diff = counted - repEfectivoEsperado;
+            if (Math.abs(diff) < 0.01) {
+                box.className = 'px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-700 mt-3 sm:mt-0';
+                box.textContent = `¡Cuadre exacto! Efectivo esperado: ${fmt(repEfectivoEsperado)}`;
+            } else if (diff > 0) {
+                box.className = 'px-3.5 py-2 rounded-lg bg-blue-50 border border-blue-300 text-xs font-bold text-blue-700 mt-3 sm:mt-0';
+                box.textContent = `Sobrante de ${fmt(diff)} (Esperado: ${fmt(repEfectivoEsperado)})`;
+            } else {
+                box.className = 'px-3.5 py-2 rounded-lg bg-rose-50 border border-rose-300 text-xs font-bold text-rose-700 mt-3 sm:mt-0';
+                box.textContent = `Faltante de ${fmt(Math.abs(diff))} (Esperado: ${fmt(repEfectivoEsperado)})`;
+            }
+        }
+
+        function renderizarCajaYReportes() {
+            const { confirmadas, anuladasCount } = obtenerVentasFiltradasCaja();
+
+            let totalMoney = 0;
+            let totalUnits = 0;
+            let totalDiscounts = 0;
+            let totalGross = 0;
+
+            const payTotals = {
+                'Efectivo': { money: 0, count: 0 },
+                'QR / Transferencia': { money: 0, count: 0 },
+                'Tarjeta': { money: 0, count: 0 },
+                'Crédito': { money: 0, count: 0 }
+            };
+
+            const prodMap = {};
+
+            confirmadas.forEach(s => {
+                const disc = parseFloat(s.discount) || 0;
+                const items = s.items || [];
+                let saleGross = 0;
+                items.forEach(it => {
+                    const q = parseFloat(it.qty) || 0;
+                    const p = parseFloat(it.price) || 0;
+                    const sub = q * p;
+                    saleGross += sub;
+                    totalUnits += q;
+
+                    const key = (it.detail || 'Sin detalle').trim().toLowerCase();
+                    if (!prodMap[key]) {
+                        const dbMatch = (state.productsDB || []).find(pd => (pd.detail || '').trim().toLowerCase() === key);
+                        prodMap[key] = {
+                            name: it.detail || 'Sin detalle',
+                            brandModel: [it.brand || dbMatch?.brand, it.model || dbMatch?.model].filter(Boolean).join(' • ') || '-',
+                            clients: new Set(),
+                            ops: 0,
+                            qty: 0,
+                            total: 0
+                        };
+                    }
+                    prodMap[key].clients.add(s.clientName || 'Cliente General');
+                    prodMap[key].ops += 1;
+                    prodMap[key].qty += q;
+                    prodMap[key].total += sub;
+                });
+
+                const saleNet = parseFloat(s.total);
+                const finalNet = isNaN(saleNet) ? Math.max(0, saleGross - disc) : saleNet;
+                totalMoney += finalNet;
+                totalDiscounts += disc;
+                totalGross += saleGross;
+
+                const pm = payTotals[s.paymentMethod] ? s.paymentMethod : 'Efectivo';
+                payTotals[pm].money += finalNet;
+                payTotals[pm].count += 1;
+            });
+
+            repEfectivoEsperado = payTotals['Efectivo'].money;
+
+            // 1. KPIs
+            const elMoney = document.getElementById('repMoneyTotal');
+            const elSales = document.getElementById('repSalesTotal');
+            const elSalesSub = document.getElementById('repSalesSub');
+            const elUnits = document.getElementById('repUnitsTotal');
+            const elUnitsSub = document.getElementById('repUnitsSub');
+            const elDisc = document.getElementById('repDiscountsTotal');
+            const elGross = document.getElementById('repSubtotalGross');
+
+            const ticketProm = confirmadas.length > 0 ? totalMoney / confirmadas.length : 0;
+            if (elMoney) elMoney.textContent = fmt(totalMoney);
+            if (elSales) elSales.textContent = confirmadas.length;
+            if (elSalesSub) elSalesSub.textContent = `${anuladasCount} venta(s) anulada(s) excluida(s)`;
+            if (elUnits) elUnits.textContent = totalUnits;
+            if (elUnitsSub) elUnitsSub.textContent = `Ticket promedio: ${fmt(ticketProm)}`;
+            if (elDisc) elDisc.textContent = fmt(totalDiscounts);
+            if (elGross) elGross.textContent = `Subtotal bruto: ${fmt(totalGross)}`;
+
+            // 2. Desglose por método de pago
+            const payWrap = document.getElementById('repPaymentBreakdown');
+            if (payWrap) {
+                const cards = [
+                    { key: 'Efectivo', label: 'Efectivo', desc: 'Dinero físico en gaveta / caja', badge: 'bg-emerald-100 text-emerald-700', border: 'border-emerald-200' },
+                    { key: 'QR / Transferencia', label: 'QR / Transferencia', desc: 'Saldo en cuenta bancaria / QR', badge: 'bg-blue-100 text-blue-700', border: 'border-blue-200' },
+                    { key: 'Tarjeta', label: 'Tarjeta', desc: 'Comprobantes POS / Débito-Crédito', badge: 'bg-indigo-100 text-indigo-700', border: 'border-indigo-200' },
+                    { key: 'Crédito', label: 'Crédito', desc: 'Cuentas por cobrar a clientes', badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200' }
+                ];
+                payWrap.innerHTML = cards.map(c => {
+                    const data = payTotals[c.key];
+                    const pct = totalMoney > 0 ? Math.round((data.money / totalMoney) * 100) : 0;
+                    return `<div class="rounded-xl border ${c.border} bg-white p-4 space-y-1.5 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.badge}">${c.label}</span>
+                            <span class="text-[11px] font-semibold text-slate-500">${data.count} venta(s) • ${pct}%</span>
+                        </div>
+                        <div class="text-xl font-extrabold text-slate-900">${fmt(data.money)}</div>
+                        <div class="text-[10px] text-slate-400">${c.desc}</div>
+                    </div>`;
+                }).join('');
+            }
+            actualizarVerificadorEfectivo();
+
+            // 3. Resumen consolidado por producto vendido
+            const prodList = Object.values(prodMap).sort((a, b) => b.total - a.total);
+            const prodBadge = document.getElementById('repProdCountBadge');
+            const prodBody = document.getElementById('repProdSummaryBody');
+            if (prodBadge) prodBadge.textContent = `${prodList.length} producto(s)`;
+            if (prodBody) {
+                if (!prodList.length) {
+                    prodBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay ventas confirmadas en este periodo.</td></tr>`;
+                } else {
+                    prodBody.innerHTML = prodList.map(p => {
+                        const clientsTxt = Array.from(p.clients || []).join(', ') || 'Cliente General';
+                        return `<tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-4 font-bold text-slate-900">${p.name}</td>
+                        <td class="py-2.5 px-4 text-slate-500 text-xs">${p.brandModel}</td>
+                        <td class="py-2.5 px-4 text-slate-700 text-xs font-semibold">${clientsTxt}</td>
+                        <td class="py-2.5 px-4 text-center text-slate-600">${p.ops}</td>
+                        <td class="py-2.5 px-4 text-center font-extrabold text-slate-900">${p.qty}</td>
+                        <td class="py-2.5 px-4 text-right font-extrabold text-emerald-700">${fmt(p.total)}</td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
+        }
+
+        function exportarArqueoCSV() {
+            const { confirmadas } = obtenerVentasFiltradasCaja();
+            const rows = [['N° Venta', 'Fecha', 'Cliente', 'NIT/CI', 'Método Pago', 'Total']];
+            confirmadas.forEach(s => {
+                rows.push([s.number || '', s.date || '', `"${(s.clientName || '').replace(/"/g, '""')}"`, s.clientNit || '', s.paymentMethod || 'Efectivo', s.total || 0]);
+            });
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'arqueo_caja_msconfig.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            mostrarToast('Arqueo CSV exportado.');
+        }
+
+        function exportarVentasCSV() {
+            exportarArqueoCSV();
+        }
+
+        function exportarExcelCSV() {
+            const rows = [['Producto', 'Marca', 'Modelo', 'Color', 'Unidad', 'Stock', 'Disponibilidad', 'Estado', 'Precio']];
+            (state.productsDB || []).forEach(p => {
+                rows.push([`"${(p.detail || '').replace(/"/g, '""')}"`, p.brand || '', p.model || '', p.color || '', p.unit || 'Unidad', p.qty || 0, p.avail || 'En Stock', p.status || 'N/A', p.price || 0]);
+            });
+            const csv = rows.map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'inventario_msconfig.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            mostrarToast('Inventario CSV exportado.');
         }
 
         window.onload = function() {
@@ -2312,6 +2648,7 @@
             renderSlidesEditor();
             renderUsuariosDB();
             renderInventarioTabla();
+            renderizarCajaYReportes();
             cargarConfigFirebase();
             actualizarSlide();
             if (window.lucide) lucide.createIcons();

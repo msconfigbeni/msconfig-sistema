@@ -1,109 +1,109 @@
 {
   "productsDB": [
     {
-      "color": "-",
-      "avail": "En Stock",
-      "detail": "Disco DVD-R en blanco",
-      "id": "p_1797865487337",
+      "model": "-",
+      "brand": "Maza",
       "price": 200,
-      "model": "-",
-      "qty": 0,
-      "unit": "Paquete",
-      "brand": "Maza",
-      "status": "N/A"
-    },
-    {
-      "color": "-",
-      "avail": "En Stock",
-      "detail": "Disco CD-R en blanco",
-      "model": "-",
-      "price": 189,
-      "id": "p_1797865972706",
-      "unit": "Paquete",
-      "brand": "Maza",
-      "qty": 0,
-      "status": "N/A"
-    },
-    {
-      "brand": "Surlink",
-      "unit": "Paquete",
       "status": "N/A",
-      "id": "p_1797865983113",
-      "model": "Cat 5",
-      "price": 82,
-      "detail": "Bolsa de 100 Conectores RJ45",
-      "color": "Transparente",
+      "avail": "En Stock",
+      "id": "p_1797865487337",
+      "color": "-",
+      "unit": "Paquete",
       "qty": 0,
+      "detail": "Disco DVD-R en blanco"
+    },
+    {
+      "model": "-",
+      "unit": "Paquete",
+      "price": 189,
+      "status": "N/A",
+      "brand": "Maza",
+      "detail": "Disco CD-R en blanco",
+      "id": "p_1797865972706",
+      "qty": 0,
+      "color": "-",
       "avail": "En Stock"
     },
     {
-      "status": "N/A",
-      "qty": 1,
-      "brand": "Forza",
-      "detail": "Regleta de 6 enchufes",
+      "color": "Transparente",
       "avail": "En Stock",
-      "color": "Negro",
-      "id": "p_1797865279801",
-      "model": "PS-001B",
-      "unit": "Pza.",
-      "price": 55
+      "detail": "Bolsa de 100 Conectores RJ45",
+      "qty": 0,
+      "status": "N/A",
+      "id": "p_1797865983113",
+      "price": 82,
+      "unit": "Paquete",
+      "brand": "Surlink",
+      "model": "Cat 5"
     },
     {
-      "detail": "Tester de Red",
-      "brand": "Generico",
+      "avail": "En Stock",
+      "color": "Negro",
+      "qty": 1,
+      "detail": "Regleta de 6 enchufes",
+      "id": "p_1797865279801",
+      "brand": "Forza",
+      "status": "N/A",
+      "price": 55,
+      "model": "PS-001B",
+      "unit": "Pza."
+    },
+    {
       "id": "p_1797857468676",
+      "model": "RJ45 - RJ11",
+      "price": 60,
+      "brand": "Generico",
+      "status": "N/A",
       "qty": 3,
       "unit": "Pza.",
-      "price": 60,
-      "status": "N/A",
-      "model": "RJ45 - RJ11",
+      "color": "Blanco",
       "avail": "En Stock",
-      "color": "Blanco"
+      "detail": "Tester de Red"
     },
     {
       "model": "FVR-1012",
+      "brand": "Forza",
       "price": 200,
-      "unit": "Pza.",
+      "status": "N/A",
       "avail": "En Stock",
-      "detail": "Estabilizador",
-      "qty": 3,
+      "unit": "Pza.",
       "color": "Negro",
       "id": "p_1797837876659",
-      "brand": "Forza",
-      "status": "N/A"
+      "qty": 3,
+      "detail": "Estabilizador"
     },
     {
-      "unit": "Pza.",
-      "model": "Echo Doc",
-      "price": 850,
-      "color": "Blanca",
-      "detail": "Alexa 5ta Gen",
-      "avail": "En Stock",
-      "id": "p_1797836193165",
-      "brand": "Amazon",
-      "status": "N/A",
-      "qty": 1
-    },
-    {
-      "color": "Digital",
-      "id": "p1",
       "qty": 1,
-      "price": 220,
+      "status": "N/A",
+      "id": "p_1797836193165",
+      "price": 850,
+      "brand": "Amazon",
+      "detail": "Alexa 5ta Gen",
+      "model": "Echo Doc",
+      "color": "Blanca",
+      "avail": "En Stock",
+      "unit": "Pza."
+    },
+    {
+      "qty": 1,
+      "color": "Digital",
       "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
       "model": "EDR",
+      "id": "p1",
+      "price": 220,
       "brand": "Kaspersky"
     },
     {
-      "id": "p_1797865853497",
-      "price": 320,
-      "model": "CF219A",
-      "qty": 0,
       "avail": "En Stock",
-      "status": "N/A",
+      "qty": 0,
       "color": "Negro",
       "unit": "Unidad",
       "brand": "Genérico",
-      "detail": "Drump para impresora"
+      "detail": "Drump para impresora",
+      "price": 326,
+      "model": "CF219A",
+      "id": "p_1797867602011",
+      "status": "N/A"
     }
   ],
   "quoteRows": [
@@ -150,10 +150,10 @@
   ],
   "saleRows": [
     {
-      "detail": "",
+      "detail": "Alexa 5ta Gen",
       "unit": "Unidad",
       "qty": 1,
-      "price": 0
+      "price": 800
     }
   ],
   "serviceRows": [
@@ -165,124 +165,123 @@
   ],
   "quotesHistory": [
     {
-      "date": "2026-12-21",
+      "number": "COT-0001",
+      "total": 1123,
+      "clientNit": "144796029",
       "status": "EMITIDA",
+      "id": "q_1797867856634",
+      "date": "2026-12-21",
+      "clientPhone": "00000000",
       "items": [
         {
-          "detail": "Drump para impresora",
           "qty": 2,
-          "stock": "2 en stock",
-          "brand": "Genérico",
+          "unit": "Unidad",
           "maxStock": 2,
           "color": "Negro",
-          "price": 320,
+          "detail": "Drump para impresora",
+          "price": 326,
+          "brand": "Genérico",
           "model": "CF219A",
-          "unit": "Unidad"
+          "stock": "2 en stock"
         },
         {
           "color": "Transparente",
+          "qty": 1,
           "maxStock": 1,
-          "model": "Cat 5",
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "stock": "1 en stock",
           "price": 82,
           "unit": "Paquete",
-          "qty": 1,
           "brand": "Surlink",
-          "detail": "Bolsa de 100 Conectores RJ45",
+          "model": "Cat 5"
+        },
+        {
+          "maxStock": 1,
+          "qty": 1,
+          "color": "-",
+          "unit": "Paquete",
+          "price": 189,
+          "detail": "Disco CD-R en blanco",
+          "brand": "Maza",
+          "model": "-",
           "stock": "1 en stock"
         },
         {
-          "qty": 1,
-          "price": 189,
           "model": "-",
-          "color": "-",
           "unit": "Paquete",
-          "detail": "Disco CD-R en blanco",
-          "maxStock": 1,
-          "stock": "1 en stock",
-          "brand": "Maza"
-        },
-        {
-          "maxStock": 1,
-          "qty": 1,
-          "color": "-",
-          "detail": "Disco DVD-R en blanco",
           "price": 200,
-          "model": "-",
+          "brand": "Maza",
           "stock": "1 en stock",
-          "unit": "Paquete",
-          "brand": "Maza"
+          "qty": 1,
+          "maxStock": 1,
+          "detail": "Disco DVD-R en blanco",
+          "color": "-"
         }
       ],
-      "clientName": "Vias Bolivia",
-      "id": "q_1797866020946",
-      "total": 1111,
-      "number": "COT-0001",
-      "clientNit": "144796029",
-      "clientPhone": "00000000"
+      "clientName": "Vias Bolivia"
     }
   ],
   "salesHistory": [
     {
-      "id": "s_1797866315666",
       "clientName": "Vias Bolivia",
-      "clientPhone": "00000000",
-      "number": "NV-0000",
-      "registeredAt": "21/12/2026, 11:18:35 a. m.",
-      "status": "CONFIRMADA",
-      "clientNit": "144796029",
-      "total": 1111,
-      "paymentMethod": "QR / Transferencia",
       "items": [
         {
-          "brand": "Genérico",
-          "qty": 2,
-          "price": 320,
-          "unit": "Unidad",
-          "model": "CF219A",
           "color": "Negro",
-          "detail": "Drump para impresora"
+          "qty": 2,
+          "price": 326,
+          "brand": "Genérico",
+          "unit": "Unidad",
+          "detail": "Drump para impresora",
+          "model": "CF219A"
         },
         {
-          "detail": "Bolsa de 100 Conectores RJ45",
+          "unit": "Paquete",
           "color": "Transparente",
           "model": "Cat 5",
-          "unit": "Paquete",
-          "price": 82,
           "brand": "Surlink",
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "price": 82,
           "qty": 1
+        },
+        {
+          "brand": "Maza",
+          "price": 189,
+          "model": "-",
+          "detail": "Disco CD-R en blanco",
+          "qty": 1,
+          "color": "-",
+          "unit": "Paquete"
         },
         {
           "unit": "Paquete",
           "color": "-",
+          "model": "-",
           "qty": 1,
           "brand": "Maza",
-          "detail": "Disco CD-R en blanco",
-          "model": "-",
-          "price": 189
-        },
-        {
-          "unit": "Paquete",
-          "brand": "Maza",
-          "model": "-",
           "detail": "Disco DVD-R en blanco",
-          "price": 200,
-          "color": "-",
-          "qty": 1
+          "price": 200
         }
       ],
-      "date": "2026-12-21",
-      "sourceQuoteNumber": "COT-0001",
       "discount": 0,
-      "sourceQuoteId": "q_1797866020946",
+      "total": 1123,
+      "clientNit": "144796029",
+      "number": "NV-0000",
+      "id": "s_1797867884842",
+      "sourceQuoteNumber": "COT-0001",
+      "registeredAt": "21/12/2026, 11:44:44 a. m.",
+      "sourceQuoteId": "q_1797867856634",
+      "paymentMethod": "QR / Transferencia",
       "notes": "",
-      "updatedAt": "21/12/2026, 11:25:32 a. m."
+      "clientPhone": "00000000",
+      "status": "CONFIRMADA",
+      "date": "2026-12-21"
     }
   ],
   "clientsDB": [
     {
       "phone": "00000000",
-      "name": "Vias Bolivia",
       "id": "c_1797866020946",
+      "name": "Vias Bolivia",
       "nit": "144796029"
     }
   ],
@@ -305,7 +304,6 @@
     "servicePrefix": "SRV-",
     "serviceNext": 0,
     "salePrefix": "NV-",
-    "saleNext": 1
-  },
-  "editingSaleId": null
+    "saleNext": 2
+  }
 }
