@@ -1,313 +1,313 @@
 {
   "productsDB": [
     {
-      "avail": "En Stock",
-      "id": "p_1797893667132",
-      "model": "Generico",
-      "qty": 0,
+      "brand": "Generico",
+      "unit": "Pza.",
       "color": "Plomo",
       "status": "N/A",
-      "price": 215,
       "detail": "ADAPTADOR USB-C & USB 3.0 A ETHERNET GIGABIT",
-      "brand": "Generico",
-      "unit": "Pza."
-    },
-    {
-      "unit": "Pza.",
-      "brand": "HP",
-      "detail": "Mouse cableado",
-      "price": 85,
-      "color": "Negro",
-      "status": "N/A",
-      "model": "-",
-      "qty": 0,
-      "id": "p_1797893783795",
-      "avail": "En Stock"
-    },
-    {
-      "model": "KA198+M519",
-      "unit": "Pza.",
-      "detail": "Combo teclado y mouse Cableado",
-      "color": "Negro",
+      "model": "Generico",
       "avail": "En Stock",
+      "price": 215,
+      "qty": 0,
+      "id": "p_1797893667132"
+    },
+    {
+      "id": "p_1797893783795",
+      "model": "-",
+      "avail": "En Stock",
+      "price": 85,
+      "status": "N/A",
+      "detail": "Mouse cableado",
+      "unit": "Pza.",
+      "qty": 0,
+      "brand": "HP",
+      "color": "Negro"
+    },
+    {
+      "brand": "Delux",
+      "unit": "Pza.",
+      "color": "Negro",
       "id": "p_1797893887516",
       "status": "N/A",
+      "detail": "Combo teclado y mouse Cableado",
+      "model": "KA198+M519",
       "qty": 0,
-      "brand": "Delux",
-      "price": 265
+      "price": 265,
+      "avail": "En Stock"
     },
     {
-      "qty": 0,
       "detail": "Disco SSD 512 GB",
-      "price": 1350,
-      "brand": "Macrovip",
-      "unit": "Pza.",
       "status": "N/A",
-      "color": "Negro",
-      "model": "MMV",
+      "id": "p_1797893282180",
+      "qty": 0,
       "avail": "En Stock",
-      "id": "p_1797893282180"
+      "price": 1350,
+      "model": "MMV",
+      "color": "Negro",
+      "unit": "Pza.",
+      "brand": "Macrovip"
     },
     {
-      "qty": 0,
+      "id": "p_1797893108476",
+      "brand": "Western Digital",
+      "unit": "Pza.",
       "color": "Plomo",
       "model": "-",
-      "status": "N/A",
-      "avail": "En Stock",
-      "unit": "Pza.",
-      "detail": "Disco duro 1TB mecanico",
-      "id": "p_1797893108476",
-      "price": 999,
-      "brand": "Western Digital"
-    },
-    {
-      "status": "N/A",
-      "unit": "Pza.",
-      "brand": "EPSON",
-      "price": 3278,
       "qty": 0,
-      "color": "Negro",
-      "model": "L3310",
       "avail": "En Stock",
+      "price": 999,
+      "status": "N/A",
+      "detail": "Disco duro 1TB mecanico"
+    },
+    {
+      "id": "p_1797893058644",
       "detail": "Impresora Multifuncional",
-      "id": "p_1797893058644"
-    },
-    {
-      "detail": "Protector de teclado para laptop 15\"",
-      "qty": 2,
-      "color": "Transparente",
-      "model": "-",
-      "avail": "En Stock",
-      "unit": "Pza.",
-      "id": "p_1797892907060",
-      "price": 70,
       "status": "N/A",
-      "brand": "Generica"
-    },
-    {
-      "price": 340,
-      "brand": "Sanci",
-      "qty": 2,
-      "detail": "Camara Wifi Doble lente para exterior",
-      "id": "p_1797892856747",
+      "qty": 0,
+      "price": 3278,
       "avail": "En Stock",
-      "status": "N/A",
+      "model": "L3310",
       "color": "Negro",
-      "model": "SC-CA1031",
-      "unit": "Pza."
+      "unit": "Pza.",
+      "brand": "EPSON"
     },
     {
-      "brand": "Delux",
+      "id": "p_1797892907060",
+      "qty": 2,
+      "detail": "Protector de teclado para laptop 15\"",
+      "color": "Transparente",
+      "status": "N/A",
+      "brand": "Generica",
+      "avail": "En Stock",
+      "price": 70,
+      "unit": "Pza.",
+      "model": "-"
+    },
+    {
+      "qty": 1,
+      "price": 340,
+      "avail": "En Stock",
+      "model": "SC-CA1031",
+      "detail": "Camara Wifi Doble lente para exterior",
+      "status": "N/A",
+      "id": "p_1797892856747",
+      "color": "Negro",
+      "unit": "Pza.",
+      "brand": "Sanci"
+    },
+    {
+      "model": "M351",
       "status": "N/A",
       "price": 1,
-      "qty": 80,
       "avail": "En Stock",
-      "unit": "Pza.",
-      "color": "Negro",
-      "model": "M351",
       "detail": "Mouse Cableado",
-      "id": "p_1797892674588"
+      "unit": "Pza.",
+      "id": "p_1797892674588",
+      "qty": 80,
+      "brand": "Delux",
+      "color": "Negro"
     },
     {
-      "unit": "Pza.",
-      "model": "WKM-85SP",
-      "detail": "Combo Teclado + Mouse Cableado",
       "color": "Negro",
+      "brand": "Warmax",
+      "unit": "Pza.",
+      "detail": "Combo Teclado + Mouse Cableado",
+      "status": "N/A",
+      "qty": 2,
+      "price": 125,
       "avail": "En Stock",
       "id": "p_1797892619595",
-      "status": "N/A",
-      "qty": 2,
-      "brand": "Warmax",
-      "price": 125
+      "model": "WKM-85SP"
     },
     {
-      "status": "N/A",
-      "unit": "Pza.",
-      "price": 200,
-      "qty": 1,
-      "id": "p_1797892578292",
-      "brand": "Delux",
-      "model": "SK800+M139",
       "color": "Negro",
+      "brand": "Delux",
+      "qty": 1,
+      "unit": "Pza.",
       "detail": "Combo Teclado + Mouse Inalambrico",
-      "avail": "En Stock"
+      "status": "N/A",
+      "avail": "En Stock",
+      "price": 200,
+      "model": "SK800+M139",
+      "id": "p_1797892578292"
     },
     {
-      "brand": "Delux",
-      "status": "N/A",
       "price": 180,
       "avail": "En Stock",
-      "id": "p_1797892544196",
-      "qty": 1,
-      "unit": "Pza.",
-      "color": "Negro",
       "model": "KA198+M519",
-      "detail": "Combo Teclado + Mouse Cableado"
+      "unit": "Pza.",
+      "qty": 1,
+      "color": "Negro",
+      "detail": "Combo Teclado + Mouse Cableado",
+      "brand": "Delux",
+      "status": "N/A",
+      "id": "p_1797892544196"
     },
     {
-      "price": 160,
-      "brand": "Xiaomi",
-      "qty": 2,
-      "detail": "Tarjeta SD 64 GB",
-      "id": "p_1797892440300",
-      "status": "N/A",
-      "avail": "En Stock",
       "unit": "Pza.",
       "model": "-",
-      "color": "Blanca"
+      "price": 160,
+      "avail": "En Stock",
+      "brand": "Xiaomi",
+      "status": "N/A",
+      "color": "Blanca",
+      "detail": "Tarjeta SD 64 GB",
+      "qty": 2,
+      "id": "p_1797892440300"
     },
     {
-      "avail": "En Stock",
+      "unit": "Pza.",
       "model": "DH-TC31",
+      "avail": "En Stock",
+      "price": 200,
+      "brand": "Dahua",
       "color": "Plomo",
       "status": "N/A",
-      "id": "p_1797892392587",
-      "unit": "Pza.",
-      "brand": "Dahua",
-      "price": 200,
       "detail": "Adaptador Tipo C a Ethernet RJ45",
-      "qty": 2
-    },
-    {
       "qty": 2,
+      "id": "p_1797892392587"
+    },
+    {
       "color": "Azul",
-      "model": "N5684R",
-      "status": "N/A",
+      "qty": 2,
+      "brand": "Surlink",
+      "id": "p_1797892259652",
       "unit": "Pza.",
       "avail": "En Stock",
-      "detail": "Alicate de red",
       "price": 90,
-      "brand": "Surlink",
-      "id": "p_1797892259652"
-    },
-    {
-      "price": 170,
-      "id": "p_1797869935259",
-      "status": "N/A",
-      "brand": "Generico",
-      "qty": 1,
-      "avail": "En Stock",
-      "unit": "Pza.",
-      "detail": "Adaptador Hub de 4 Puertos USB",
-      "model": "USB 3.0",
-      "color": "Plomo"
-    },
-    {
-      "status": "N/A",
-      "id": "p_1797868692402",
-      "price": 17470,
-      "unit": "Pza.",
-      "qty": 0,
-      "brand": "Starlink",
-      "model": "Mini",
-      "color": "Blanco",
-      "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
-      "avail": "En Stock"
-    },
-    {
-      "unit": "Paquete",
-      "model": "-",
-      "detail": "Disco DVD-R en blanco",
-      "color": "-",
-      "avail": "En Stock",
-      "id": "p_1797865487337",
-      "qty": 0,
-      "status": "N/A",
-      "brand": "Maza",
-      "price": 200
-    },
-    {
-      "price": 189,
-      "status": "N/A",
-      "id": "p_1797865972706",
-      "brand": "Maza",
-      "qty": 0,
-      "avail": "En Stock",
-      "unit": "Paquete",
-      "model": "-",
-      "detail": "Disco CD-R en blanco",
-      "color": "-"
-    },
-    {
-      "avail": "En Stock",
-      "detail": "Bolsa de 100 Conectores RJ45",
-      "color": "Transparente",
-      "model": "Cat 5",
-      "brand": "Surlink",
-      "id": "p_1797865983113",
-      "qty": 0,
-      "unit": "Paquete",
-      "price": 82,
+      "model": "N5684R",
+      "detail": "Alicate de red",
       "status": "N/A"
     },
     {
-      "brand": "Forza",
-      "price": 55,
-      "detail": "Regleta de 6 enchufes",
-      "avail": "En Stock",
-      "status": "N/A",
-      "id": "p_1797865279801",
-      "qty": 1,
       "unit": "Pza.",
-      "color": "Negro",
-      "model": "PS-001B"
+      "model": "USB 3.0",
+      "status": "N/A",
+      "avail": "En Stock",
+      "price": 170,
+      "detail": "Adaptador Hub de 4 Puertos USB",
+      "brand": "Generico",
+      "color": "Plomo",
+      "id": "p_1797869935259",
+      "qty": 1
+    },
+    {
+      "color": "Blanco",
+      "qty": 0,
+      "brand": "Starlink",
+      "price": 17470,
+      "avail": "En Stock",
+      "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
+      "unit": "Pza.",
+      "status": "N/A",
+      "model": "Mini",
+      "id": "p_1797868692402"
+    },
+    {
+      "qty": 0,
+      "avail": "En Stock",
+      "price": 200,
+      "model": "-",
+      "detail": "Disco DVD-R en blanco",
+      "status": "N/A",
+      "color": "-",
+      "id": "p_1797865487337",
+      "unit": "Paquete",
+      "brand": "Maza"
+    },
+    {
+      "model": "-",
+      "avail": "En Stock",
+      "price": 189,
+      "unit": "Paquete",
+      "status": "N/A",
+      "detail": "Disco CD-R en blanco",
+      "id": "p_1797865972706",
+      "brand": "Maza",
+      "color": "-",
+      "qty": 0
+    },
+    {
+      "id": "p_1797865983113",
+      "qty": 0,
+      "price": 82,
+      "avail": "En Stock",
+      "model": "Cat 5",
+      "detail": "Bolsa de 100 Conectores RJ45",
+      "status": "N/A",
+      "color": "Transparente",
+      "unit": "Paquete",
+      "brand": "Surlink"
+    },
+    {
+      "model": "PS-001B",
+      "id": "p_1797865279801",
+      "unit": "Pza.",
+      "status": "N/A",
+      "detail": "Regleta de 6 enchufes",
+      "price": 55,
+      "avail": "En Stock",
+      "brand": "Forza",
+      "qty": 1,
+      "color": "Negro"
     },
     {
       "qty": 3,
+      "id": "p_1797857468676",
       "detail": "Tester de Red",
-      "price": 60,
-      "brand": "Generico",
-      "unit": "Pza.",
       "status": "N/A",
       "color": "Blanco",
+      "brand": "Generico",
+      "price": 60,
+      "avail": "En Stock",
       "model": "RJ45 - RJ11",
-      "id": "p_1797857468676",
-      "avail": "En Stock"
+      "unit": "Pza."
     },
     {
-      "avail": "En Stock",
-      "id": "p_1797892020212",
-      "detail": "Estabilizador",
-      "model": "FVR-1012",
-      "color": "Negro",
-      "brand": "Forza",
-      "unit": "Pza.",
-      "price": 200,
       "qty": 2,
+      "avail": "En Stock",
+      "price": 200,
+      "model": "FVR-1012",
+      "id": "p_1797892020212",
+      "unit": "Pza.",
+      "color": "Negro",
+      "detail": "Estabilizador",
+      "brand": "Forza",
       "status": "N/A"
     },
     {
-      "detail": "Alexa 5ta Gen",
-      "id": "p_1797836193165",
-      "model": "Echo Doc",
       "color": "Blanca",
-      "unit": "Pza.",
-      "avail": "En Stock",
+      "brand": "Amazon",
       "qty": 0,
-      "price": 850,
+      "unit": "Pza.",
+      "detail": "Alexa 5ta Gen",
       "status": "N/A",
-      "brand": "Amazon"
+      "avail": "En Stock",
+      "price": 850,
+      "model": "Echo Doc",
+      "id": "p_1797836193165"
     },
     {
-      "color": "Digital",
       "model": "EDR",
       "qty": 1,
       "brand": "Kaspersky",
-      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año",
+      "price": 220,
+      "color": "Digital",
       "id": "p1",
-      "price": 220
+      "detail": "Antivirus Kaspersky Next EDR Foundations 1 año"
     },
     {
-      "unit": "Unidad",
       "id": "p_1797867602011",
+      "status": "N/A",
       "brand": "Genérico",
       "detail": "Drump para impresora",
-      "price": 326,
-      "model": "CF219A",
-      "status": "N/A",
       "color": "Negro",
+      "qty": 0,
+      "unit": "Unidad",
+      "model": "CF219A",
       "avail": "En Stock",
-      "qty": 0
+      "price": 326
     }
   ],
   "quoteRows": [
@@ -369,722 +369,754 @@
   ],
   "quotesHistory": [
     {
-      "clientNit": "4561231",
       "items": [
         {
           "maxStock": 2,
           "model": "SC-CA1031",
-          "unit": "Pza.",
-          "color": "Negro",
-          "stock": "2 en stock",
-          "detail": "Camara Wifi Doble lente para exterior",
-          "brand": "Sanci",
           "price": 340,
-          "qty": 1
-        }
-      ],
-      "total": 340,
-      "number": "COT-0007",
-      "status": "EMITIDA",
-      "clientPhone": "7777744",
-      "clientName": "Carlos Alfonso Sandoval Vargas",
-      "date": "2026-12-21",
-      "id": "q_1797895316956"
-    },
-    {
-      "clientPhone": "72818230",
-      "id": "q_1797895057756",
-      "items": [
-        {
+          "qty": 1,
           "detail": "Camara Wifi Doble lente para exterior",
-          "color": "Negro",
-          "model": "SC-CA1031",
-          "stock": "3 en stock",
-          "qty": 1,
-          "brand": "Sanci",
-          "unit": "Pza.",
-          "maxStock": 3,
-          "price": 340
-        }
-      ],
-      "total": 340,
-      "status": "EMITIDA",
-      "clientName": "Juan Pablo Yabeta Maldonado",
-      "number": "COT-0006",
-      "date": "2026-12-21",
-      "clientNit": "1774585"
-    },
-    {
-      "date": "2026-12-21",
-      "status": "EMITIDA",
-      "items": [
-        {
-          "stock": "1 en stock",
-          "model": "MMV",
-          "qty": 1,
-          "color": "Negro",
-          "price": 1350,
-          "detail": "Disco SSD 512 GB",
-          "brand": "Macrovip",
-          "unit": "Pza.",
-          "maxStock": 1
-        }
-      ],
-      "total": 1350,
-      "number": "COT-0005",
-      "clientNit": "4197786",
-      "clientName": "Roger Edmundo Rea Vaca",
-      "clientPhone": "72815294",
-      "id": "q_1797894641084"
-    },
-    {
-      "status": "EMITIDA",
-      "date": "2026-12-21",
-      "number": "COT-0004",
-      "clientNit": "177396029",
-      "id": "q_1797893924051",
-      "clientName": "Gobierno Autónomo Departamental del Beni",
-      "clientPhone": "-",
-      "items": [
-        {
-          "brand": "EPSON",
-          "maxStock": 2,
-          "price": 3278,
-          "qty": 2,
-          "unit": "Pza.",
-          "color": "Negro",
-          "model": "L3310",
-          "detail": "Impresora Multifuncional",
-          "stock": "2 en stock"
-        },
-        {
-          "maxStock": 2,
-          "brand": "Western Digital",
-          "price": 999,
-          "detail": "Disco duro 1TB mecanico",
-          "unit": "Pza.",
-          "model": "-",
-          "color": "Plomo",
-          "qty": 2,
-          "stock": "2 en stock"
-        },
-        {
-          "qty": 2,
-          "detail": "Disco SSD 512 GB",
-          "stock": "3 en stock",
-          "color": "Negro",
-          "model": "MMV",
-          "maxStock": 3,
-          "price": 1350,
-          "brand": "Macrovip",
-          "unit": "Pza."
-        },
-        {
-          "qty": 2,
-          "maxStock": 2,
-          "price": 265,
-          "brand": "Delux",
           "unit": "Pza.",
           "stock": "2 en stock",
-          "color": "Negro",
-          "model": "KA198+M519",
-          "detail": "Combo teclado y mouse Cableado"
-        },
-        {
-          "model": "-",
-          "color": "Negro",
-          "detail": "Mouse cableado",
-          "unit": "Pza.",
-          "stock": "3 en stock",
-          "maxStock": 3,
-          "brand": "HP",
-          "qty": 3,
-          "price": 85
-        },
-        {
-          "detail": "ADAPTADOR USB-C & USB 3.0 A ETHERNET GIGABIT",
-          "stock": "1 en stock",
-          "qty": 1,
-          "model": "Generico",
-          "color": "Plomo",
-          "price": 215,
-          "brand": "Generico",
-          "unit": "Pza.",
-          "maxStock": 1
-        }
-      ],
-      "total": 12254
-    },
-    {
-      "total": 850,
-      "items": [
-        {
-          "brand": "Amazon",
-          "maxStock": 1,
-          "price": 850,
-          "detail": "Alexa 5ta Gen",
-          "qty": 1,
-          "unit": "Pza.",
-          "color": "Blanca",
-          "model": "Echo Doc",
-          "stock": "1 en stock"
-        }
-      ],
-      "date": "2026-12-21",
-      "clientNit": "76488854",
-      "clientPhone": "-",
-      "clientName": "Pedro Montero Saavedra",
-      "status": "EMITIDA",
-      "id": "q_1797892068260",
-      "number": "COT-0003"
-    },
-    {
-      "id": "q_1797868741178",
-      "number": "COT-0002",
-      "clientName": "Gobierno Autónomo Departamental del Beni",
-      "status": "EMITIDA",
-      "clientPhone": "-",
-      "items": [
-        {
-          "stock": "1 en stock",
-          "model": "Mini",
-          "color": "Blanco",
-          "unit": "Pza.",
-          "qty": 1,
-          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
-          "maxStock": 1,
-          "price": 17470,
-          "brand": "Starlink"
-        }
-      ],
-      "total": 17470,
-      "clientNit": "177396029",
-      "date": "2026-12-21"
-    },
-    {
-      "number": "COT-0001",
-      "clientPhone": "00000000",
-      "status": "EMITIDA",
-      "id": "q_1797867856634",
-      "clientNit": "144796029",
-      "date": "2026-12-21",
-      "items": [
-        {
-          "price": 326,
-          "unit": "Unidad",
-          "qty": 2,
-          "brand": "Genérico",
-          "stock": "2 en stock",
-          "model": "CF219A",
-          "color": "Negro",
-          "maxStock": 2,
-          "detail": "Drump para impresora"
-        },
-        {
-          "qty": 1,
-          "price": 82,
-          "brand": "Surlink",
-          "maxStock": 1,
-          "unit": "Paquete",
-          "stock": "1 en stock",
-          "color": "Transparente",
-          "model": "Cat 5",
-          "detail": "Bolsa de 100 Conectores RJ45"
-        },
-        {
-          "stock": "1 en stock",
-          "qty": 1,
-          "model": "-",
-          "maxStock": 1,
-          "color": "-",
-          "price": 189,
-          "detail": "Disco CD-R en blanco",
-          "brand": "Maza",
-          "unit": "Paquete"
-        },
-        {
-          "color": "-",
-          "model": "-",
-          "maxStock": 1,
-          "unit": "Paquete",
-          "stock": "1 en stock",
-          "detail": "Disco DVD-R en blanco",
-          "qty": 1,
-          "brand": "Maza",
-          "price": 200
-        }
-      ],
-      "total": 1123,
-      "clientName": "Vias Bolivia"
-    }
-  ],
-  "salesHistory": [
-    {
-      "date": "2026-12-21",
-      "pendingAmount": 340,
-      "clientName": "Juan Pablo Yabeta Maldonado",
-      "clientNit": "1774585",
-      "id": "s_1797895099228",
-      "sourceQuoteNumber": "COT-0007",
-      "clientPhone": "72818230",
-      "notes": "",
-      "sourceQuoteId": "pending_1797895067412",
-      "payType": "PARCIAL",
-      "dueDate": "2026-12-22",
-      "paymentMethod": "Efectivo",
-      "registeredAt": "21/12/2026, 7:18:19 p. m.",
-      "paidAmount": 0,
-      "status": "CONFIRMADA",
-      "number": "NV-0006",
-      "discount": 0,
-      "paymentStatus": "PENDIENTE",
-      "items": [
-        {
-          "color": "Negro",
-          "detail": "Camara Wifi Doble lente para exterior",
-          "model": "SC-CA1031",
-          "qty": 1,
-          "unit": "Pza.",
           "brand": "Sanci",
-          "price": 340
-        }
-      ],
-      "total": 340
-    },
-    {
-      "date": "2026-12-21",
-      "notes": "",
-      "clientPhone": "72815294",
-      "sourceQuoteId": "pending_1797894642140",
-      "status": "CONFIRMADA",
-      "paymentMethod": "QR / Transferencia",
-      "number": "NV-0005",
-      "sourceQuoteNumber": "COT-0006",
-      "discount": 0,
-      "total": 1350,
-      "items": [
-        {
-          "unit": "Pza.",
-          "brand": "Macrovip",
-          "price": 1350,
-          "detail": "Disco SSD 512 GB",
-          "model": "MMV",
-          "qty": 1,
           "color": "Negro"
         }
       ],
-      "clientName": "Roger Edmundo Rea Vaca",
-      "id": "s_1797894649924",
-      "clientNit": "4197786",
-      "registeredAt": "21/12/2026, 7:10:49 p. m."
+      "clientName": "Carlos Alfonso Sandoval Vargas",
+      "number": "COT-0007",
+      "clientPhone": "7777744",
+      "clientNit": "4561231",
+      "id": "q_1797895316956",
+      "date": "2026-12-21",
+      "status": "EMITIDA",
+      "total": 340
     },
     {
-      "registeredAt": "21/12/2026, 6:58:55 p. m.",
-      "clientNit": "177396029",
-      "paymentMethod": "QR / Transferencia",
-      "notes": "",
-      "date": "2026-12-21",
-      "sourceQuoteId": "pending_1797893925331",
-      "status": "CONFIRMADA",
-      "updatedAt": "21/12/2026, 7:12:02 p. m.",
-      "number": "NV-0004",
-      "pendingAmount": 0,
-      "sourceQuoteNumber": "COT-0005",
-      "discount": 0,
-      "clientPhone": "-",
-      "clientName": "Gobierno Autónomo Departamental del Beni",
-      "id": "s_1797893935484",
-      "dueDate": "",
+      "number": "COT-0006",
+      "clientName": "Juan Pablo Yabeta Maldonado",
+      "clientPhone": "72818230",
+      "total": 340,
+      "id": "q_1797895057756",
       "items": [
         {
-          "color": "Negro",
-          "model": "L3310",
-          "detail": "Impresora Multifuncional",
-          "qty": 2,
+          "model": "SC-CA1031",
           "unit": "Pza.",
+          "price": 340,
+          "maxStock": 3,
+          "stock": "3 en stock",
+          "brand": "Sanci",
+          "color": "Negro",
+          "detail": "Camara Wifi Doble lente para exterior",
+          "qty": 1
+        }
+      ],
+      "status": "EMITIDA",
+      "clientNit": "1774585",
+      "date": "2026-12-21"
+    },
+    {
+      "items": [
+        {
+          "stock": "1 en stock",
+          "detail": "Disco SSD 512 GB",
+          "brand": "Macrovip",
+          "color": "Negro",
+          "unit": "Pza.",
+          "qty": 1,
+          "model": "MMV",
+          "maxStock": 1,
+          "price": 1350
+        }
+      ],
+      "id": "q_1797894641084",
+      "status": "EMITIDA",
+      "date": "2026-12-21",
+      "total": 1350,
+      "clientName": "Roger Edmundo Rea Vaca",
+      "clientPhone": "72815294",
+      "clientNit": "4197786",
+      "number": "COT-0005"
+    },
+    {
+      "number": "COT-0004",
+      "clientNit": "177396029",
+      "total": 12254,
+      "id": "q_1797893924051",
+      "clientPhone": "-",
+      "date": "2026-12-21",
+      "items": [
+        {
           "brand": "EPSON",
+          "detail": "Impresora Multifuncional",
+          "stock": "2 en stock",
+          "color": "Negro",
+          "unit": "Pza.",
+          "maxStock": 2,
+          "model": "L3310",
+          "qty": 2,
           "price": 3278
         },
         {
-          "detail": "Disco duro 1TB mecanico",
-          "model": "-",
-          "color": "Plomo",
-          "unit": "Pza.",
-          "price": 999,
           "qty": 2,
-          "brand": "Western Digital"
+          "detail": "Disco duro 1TB mecanico",
+          "color": "Plomo",
+          "stock": "2 en stock",
+          "brand": "Western Digital",
+          "maxStock": 2,
+          "price": 999,
+          "model": "-",
+          "unit": "Pza."
         },
         {
           "model": "MMV",
           "unit": "Pza.",
-          "color": "Negro",
-          "brand": "Macrovip",
-          "detail": "Disco SSD 512 GB",
           "price": 1350,
+          "maxStock": 3,
+          "brand": "Macrovip",
+          "stock": "3 en stock",
+          "color": "Negro",
+          "detail": "Disco SSD 512 GB",
           "qty": 2
         },
         {
           "color": "Negro",
-          "model": "KA198+M519",
-          "detail": "Combo teclado y mouse Cableado",
+          "brand": "Delux",
+          "stock": "2 en stock",
           "qty": 2,
           "unit": "Pza.",
-          "brand": "Delux",
-          "price": 265
+          "detail": "Combo teclado y mouse Cableado",
+          "price": 265,
+          "model": "KA198+M519",
+          "maxStock": 2
         },
         {
-          "unit": "Pza.",
+          "stock": "3 en stock",
           "brand": "HP",
-          "price": 85,
-          "detail": "Mouse cableado",
+          "unit": "Pza.",
+          "color": "Negro",
           "model": "-",
+          "maxStock": 3,
           "qty": 3,
+          "price": 85,
+          "detail": "Mouse cableado"
+        },
+        {
+          "brand": "Generico",
+          "unit": "Pza.",
+          "stock": "1 en stock",
+          "color": "Plomo",
+          "maxStock": 1,
+          "model": "Generico",
+          "price": 215,
+          "qty": 1,
+          "detail": "ADAPTADOR USB-C & USB 3.0 A ETHERNET GIGABIT"
+        }
+      ],
+      "status": "EMITIDA",
+      "clientName": "Gobierno Autónomo Departamental del Beni"
+    },
+    {
+      "status": "EMITIDA",
+      "total": 850,
+      "clientNit": "76488854",
+      "date": "2026-12-21",
+      "clientPhone": "-",
+      "id": "q_1797892068260",
+      "clientName": "Pedro Montero Saavedra",
+      "number": "COT-0003",
+      "items": [
+        {
+          "detail": "Alexa 5ta Gen",
+          "maxStock": 1,
+          "price": 850,
+          "model": "Echo Doc",
+          "qty": 1,
+          "color": "Blanca",
+          "unit": "Pza.",
+          "brand": "Amazon",
+          "stock": "1 en stock"
+        }
+      ]
+    },
+    {
+      "number": "COT-0002",
+      "items": [
+        {
+          "model": "Mini",
+          "unit": "Pza.",
+          "price": 17470,
+          "maxStock": 1,
+          "stock": "1 en stock",
+          "brand": "Starlink",
+          "qty": 1,
+          "color": "Blanco",
+          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas"
+        }
+      ],
+      "date": "2026-12-21",
+      "clientPhone": "-",
+      "clientNit": "177396029",
+      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "total": 17470,
+      "status": "EMITIDA",
+      "id": "q_1797868741178"
+    },
+    {
+      "items": [
+        {
+          "model": "CF219A",
+          "price": 326,
+          "unit": "Unidad",
+          "maxStock": 2,
+          "stock": "2 en stock",
+          "brand": "Genérico",
+          "qty": 2,
+          "color": "Negro",
+          "detail": "Drump para impresora"
+        },
+        {
+          "color": "Transparente",
+          "detail": "Bolsa de 100 Conectores RJ45",
+          "qty": 1,
+          "brand": "Surlink",
+          "stock": "1 en stock",
+          "price": 82,
+          "maxStock": 1,
+          "unit": "Paquete",
+          "model": "Cat 5"
+        },
+        {
+          "model": "-",
+          "unit": "Paquete",
+          "price": 189,
+          "brand": "Maza",
+          "stock": "1 en stock",
+          "color": "-",
+          "detail": "Disco CD-R en blanco",
+          "maxStock": 1,
+          "qty": 1
+        },
+        {
+          "stock": "1 en stock",
+          "brand": "Maza",
+          "color": "-",
+          "qty": 1,
+          "unit": "Paquete",
+          "model": "-",
+          "maxStock": 1,
+          "detail": "Disco DVD-R en blanco",
+          "price": 200
+        }
+      ],
+      "clientPhone": "00000000",
+      "status": "EMITIDA",
+      "id": "q_1797867856634",
+      "clientName": "Vias Bolivia",
+      "clientNit": "144796029",
+      "date": "2026-12-21",
+      "number": "COT-0001",
+      "total": 1123
+    }
+  ],
+  "salesHistory": [
+    {
+      "sourceQuoteId": "q_1797895316956",
+      "status": "CONFIRMADA",
+      "total": 340,
+      "paidAmount": 0,
+      "dueDate": "2027-01-21",
+      "clientName": "Carlos Alfonso Sandoval Vargas",
+      "paymentStatus": "PENDIENTE",
+      "clientNit": "4561231",
+      "date": "2026-12-22",
+      "sourceQuoteNumber": "COT-0007",
+      "paymentMethod": "Efectivo",
+      "items": [
+        {
+          "unit": "Pza.",
+          "qty": 1,
+          "model": "SC-CA1031",
+          "brand": "Sanci",
+          "detail": "Camara Wifi Doble lente para exterior",
+          "price": 340,
+          "color": "Negro"
+        }
+      ],
+      "discount": 0,
+      "number": "NV-0007",
+      "registeredAt": "22/12/2026, 12:04:34 a. m.",
+      "clientPhone": "7777744",
+      "pendingAmount": 340,
+      "id": "s_1797912274111",
+      "notes": "",
+      "payType": "PARCIAL"
+    },
+    {
+      "registeredAt": "21/12/2026, 7:18:19 p. m.",
+      "sourceQuoteId": "pending_1797895067412",
+      "payType": "PARCIAL",
+      "clientNit": "1774585",
+      "items": [
+        {
+          "unit": "Pza.",
+          "brand": "Sanci",
+          "detail": "Camara Wifi Doble lente para exterior",
+          "qty": 1,
+          "model": "SC-CA1031",
+          "price": 340,
+          "color": "Negro"
+        }
+      ],
+      "paymentStatus": "PENDIENTE",
+      "total": 340,
+      "paymentMethod": "Efectivo",
+      "discount": 0,
+      "date": "2026-12-21",
+      "pendingAmount": 340,
+      "id": "s_1797895099228",
+      "notes": "",
+      "status": "CONFIRMADA",
+      "clientPhone": "72818230",
+      "paidAmount": 0,
+      "dueDate": "2026-12-22",
+      "number": "NV-0006",
+      "clientName": "Juan Pablo Yabeta Maldonado",
+      "sourceQuoteNumber": "COT-0007"
+    },
+    {
+      "sourceQuoteId": "pending_1797894642140",
+      "discount": 0,
+      "notes": "",
+      "paymentMethod": "QR / Transferencia",
+      "date": "2026-12-21",
+      "clientNit": "4197786",
+      "items": [
+        {
+          "color": "Negro",
+          "price": 1350,
+          "detail": "Disco SSD 512 GB",
+          "unit": "Pza.",
+          "brand": "Macrovip",
+          "qty": 1,
+          "model": "MMV"
+        }
+      ],
+      "sourceQuoteNumber": "COT-0006",
+      "clientName": "Roger Edmundo Rea Vaca",
+      "status": "CONFIRMADA",
+      "clientPhone": "72815294",
+      "registeredAt": "21/12/2026, 7:10:49 p. m.",
+      "id": "s_1797894649924",
+      "number": "NV-0005",
+      "total": 1350
+    },
+    {
+      "registeredAt": "21/12/2026, 6:58:55 p. m.",
+      "dueDate": "",
+      "clientPhone": "-",
+      "clientNit": "177396029",
+      "paymentMethod": "QR / Transferencia",
+      "notes": "",
+      "number": "NV-0004",
+      "sourceQuoteId": "pending_1797893925331",
+      "status": "CONFIRMADA",
+      "paymentStatus": "PAGADO COMPLETO",
+      "updatedAt": "21/12/2026, 7:12:02 p. m.",
+      "discount": 0,
+      "date": "2026-12-21",
+      "id": "s_1797893935484",
+      "items": [
+        {
+          "qty": 2,
+          "detail": "Impresora Multifuncional",
+          "unit": "Pza.",
+          "model": "L3310",
+          "brand": "EPSON",
+          "color": "Negro",
+          "price": 3278
+        },
+        {
+          "detail": "Disco duro 1TB mecanico",
+          "price": 999,
+          "unit": "Pza.",
+          "color": "Plomo",
+          "qty": 2,
+          "brand": "Western Digital",
+          "model": "-"
+        },
+        {
+          "qty": 2,
+          "unit": "Pza.",
+          "model": "MMV",
+          "brand": "Macrovip",
+          "detail": "Disco SSD 512 GB",
+          "price": 1350,
           "color": "Negro"
         },
         {
+          "detail": "Combo teclado y mouse Cableado",
+          "qty": 2,
+          "unit": "Pza.",
+          "model": "KA198+M519",
+          "brand": "Delux",
+          "color": "Negro",
+          "price": 265
+        },
+        {
+          "qty": 3,
+          "price": 85,
+          "color": "Negro",
+          "model": "-",
+          "detail": "Mouse cableado",
+          "brand": "HP",
+          "unit": "Pza."
+        },
+        {
           "price": 215,
-          "brand": "Generico",
-          "qty": 1,
           "color": "Plomo",
           "detail": "ADAPTADOR USB-C & USB 3.0 A ETHERNET GIGABIT",
+          "brand": "Generico",
           "model": "Generico",
-          "unit": "Pza."
+          "unit": "Pza.",
+          "qty": 1
         }
       ],
       "total": 12254,
+      "pendingAmount": 0,
+      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "sourceQuoteNumber": "COT-0005",
       "payType": "COMPLETO",
-      "paymentStatus": "PAGADO COMPLETO",
       "paidAmount": 12254
     },
     {
-      "sourceQuoteId": "pending_1797892069683",
-      "notes": "",
-      "date": "2026-12-21",
-      "paymentMethod": "Efectivo",
-      "discount": 0,
-      "pendingAmount": 850,
-      "paymentStatus": "PENDIENTE",
-      "id": "s_1797892074460",
       "status": "CONFIRMADA",
-      "registeredAt": "21/12/2026, 6:27:54 p. m.",
       "clientName": "Pedro Montero Saavedra",
+      "payType": "PARCIAL",
+      "total": 850,
+      "paidAmount": 0,
+      "updatedAt": "21/12/2026, 11:50:50 p. m.",
+      "pendingAmount": 850,
       "number": "NV-0003",
+      "registeredAt": "21/12/2026, 6:27:54 p. m.",
       "items": [
         {
-          "price": 850,
-          "brand": "Amazon",
           "qty": 1,
-          "detail": "Alexa 5ta Gen",
           "color": "Blanca",
-          "unit": "Pza.",
-          "model": "Echo Doc"
+          "price": 850,
+          "detail": "Alexa 5ta Gen",
+          "model": "Echo Doc",
+          "brand": "Amazon",
+          "unit": "Pza."
         }
       ],
-      "total": 850,
+      "id": "s_1797892074460",
+      "paymentStatus": "PENDIENTE",
+      "date": "2026-12-21",
+      "sourceQuoteId": "pending_1797892069683",
       "clientNit": "76488854",
+      "paymentMethod": "Efectivo",
       "sourceQuoteNumber": "COT-0004",
-      "paidAmount": 0,
-      "dueDate": "2027-01-20",
-      "updatedAt": "21/12/2026, 11:50:50 p. m.",
-      "payType": "PARCIAL",
-      "clientPhone": "-"
+      "clientPhone": "-",
+      "discount": 0,
+      "notes": "",
+      "dueDate": "2027-01-20"
     },
     {
       "date": "2026-12-21",
-      "clientPhone": "-",
-      "id": "s_1797868752394",
-      "status": "CONFIRMADA",
-      "sourceQuoteId": "pending_1797868742922",
-      "number": "NV-0002",
       "paymentMethod": "QR / Transferencia",
-      "discount": 0,
-      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "sourceQuoteNumber": "COT-0003",
+      "id": "s_1797868752394",
       "items": [
         {
+          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
+          "color": "Blanco",
           "price": 17470,
-          "brand": "Starlink",
           "qty": 1,
           "unit": "Pza.",
-          "model": "Mini",
-          "detail": "Kit Antena P/ conectividad Satelital Portatl (Plan ilimitado 6 meses) + Adaptador de cigarrera, Power Bank de 1000Mha , soporte parabrisas",
-          "color": "Blanco"
+          "brand": "Starlink",
+          "model": "Mini"
         }
       ],
       "total": 17470,
+      "sourceQuoteId": "pending_1797868742922",
       "registeredAt": "21/12/2026, 11:59:12 a. m.",
       "notes": "",
-      "sourceQuoteNumber": "COT-0003",
+      "clientPhone": "-",
+      "status": "CONFIRMADA",
+      "clientName": "Gobierno Autónomo Departamental del Beni",
+      "number": "NV-0002",
+      "discount": 0,
       "clientNit": "177396029"
     },
     {
-      "paymentMethod": "QR / Transferencia",
+      "registeredAt": "21/12/2026, 11:44:44 a. m.",
+      "clientPhone": "00000000",
       "clientNit": "144796029",
-      "notes": "",
-      "sourceQuoteId": "q_1797867856634",
       "discount": 0,
-      "clientName": "Vias Bolivia",
-      "id": "s_1797867884842",
+      "notes": "",
       "sourceQuoteNumber": "COT-0001",
       "date": "2026-12-21",
+      "sourceQuoteId": "q_1797867856634",
+      "status": "CONFIRMADA",
+      "total": 1123,
       "items": [
         {
-          "detail": "Drump para impresora",
-          "color": "Negro",
-          "model": "CF219A",
           "qty": 2,
           "price": 326,
+          "color": "Negro",
+          "detail": "Drump para impresora",
+          "model": "CF219A",
           "brand": "Genérico",
           "unit": "Unidad"
         },
         {
-          "model": "Cat 5",
           "color": "Transparente",
+          "price": 82,
           "detail": "Bolsa de 100 Conectores RJ45",
-          "unit": "Paquete",
+          "model": "Cat 5",
+          "qty": 1,
           "brand": "Surlink",
-          "qty": 1,
-          "price": 82
+          "unit": "Paquete"
         },
         {
-          "price": 189,
           "qty": 1,
-          "brand": "Maza",
           "detail": "Disco CD-R en blanco",
-          "unit": "Paquete",
+          "price": 189,
           "color": "-",
-          "model": "-"
+          "model": "-",
+          "brand": "Maza",
+          "unit": "Paquete"
         },
         {
-          "model": "-",
           "detail": "Disco DVD-R en blanco",
+          "qty": 1,
           "color": "-",
-          "unit": "Paquete",
-          "brand": "Maza",
           "price": 200,
-          "qty": 1
+          "model": "-",
+          "unit": "Paquete",
+          "brand": "Maza"
         }
       ],
-      "total": 1123,
-      "registeredAt": "21/12/2026, 11:44:44 a. m.",
-      "clientPhone": "00000000",
-      "status": "CONFIRMADA",
-      "number": "NV-0000"
+      "paymentMethod": "QR / Transferencia",
+      "number": "NV-0000",
+      "clientName": "Vias Bolivia",
+      "id": "s_1797867884842"
     }
   ],
   "purchasesDB": [
     {
-      "date": "2026-12-21",
-      "registeredAt": "21/12/2026, 6:54:27 p. m.",
       "brand": "Generico",
-      "unitPrice": 215,
+      "registeredAt": "21/12/2026, 6:54:27 p. m.",
+      "date": "2026-12-21",
+      "total": 215,
       "qty": 1,
+      "id": "buy_1797893667132",
       "model": "Generico",
       "detail": "ADAPTADOR USB-C & USB 3.0 A ETHERNET GIGABIT",
-      "total": 215,
-      "id": "buy_1797893667132"
+      "unitPrice": 215
     },
     {
-      "qty": 85,
-      "unitPrice": 3,
-      "registeredAt": "21/12/2026, 6:53:27 p. m.",
-      "date": "2026-12-21",
-      "brand": "HP",
-      "model": "-",
-      "detail": "Mouse cableado",
       "total": 255,
-      "id": "buy_1797893607668"
+      "date": "2026-12-21",
+      "id": "buy_1797893607668",
+      "qty": 85,
+      "model": "-",
+      "registeredAt": "21/12/2026, 6:53:27 p. m.",
+      "detail": "Mouse cableado",
+      "unitPrice": 3,
+      "brand": "HP"
+    },
+    {
+      "id": "buy_1797893441468",
+      "date": "2026-12-21",
+      "registeredAt": "21/12/2026, 6:50:41 p. m.",
+      "brand": "Delux",
+      "qty": 2,
+      "total": 512,
+      "model": "KA198+M519",
+      "detail": "Combo teclado y mouse Cableado",
+      "unitPrice": 256
+    },
+    {
+      "model": "MMV",
+      "id": "buy_1797893282180",
+      "detail": "Disco SSD 512 GB",
+      "total": 4050,
+      "brand": "Macrovip",
+      "unitPrice": 1350,
+      "qty": 3,
+      "date": "2026-12-21",
+      "registeredAt": "21/12/2026, 6:48:02 p. m."
+    },
+    {
+      "registeredAt": "21/12/2026, 6:45:08 p. m.",
+      "brand": "Western Digital",
+      "unitPrice": 999,
+      "date": "2026-12-21",
+      "total": 1998,
+      "id": "buy_1797893108476",
+      "qty": 2,
+      "model": "-",
+      "detail": "Disco duro 1TB mecanico"
+    },
+    {
+      "brand": "EPSON",
+      "date": "2026-12-21",
+      "total": 6556,
+      "id": "buy_1797893058644",
+      "unitPrice": 3278,
+      "registeredAt": "21/12/2026, 6:44:18 p. m.",
+      "qty": 2,
+      "detail": "Impresora Multifuncional",
+      "model": "L3310"
+    },
+    {
+      "model": "-",
+      "total": 140,
+      "qty": 2,
+      "detail": "Protector de teclado para laptop 15\"",
+      "unitPrice": 70,
+      "date": "2026-12-21",
+      "id": "buy_1797892907060",
+      "brand": "Generica",
+      "registeredAt": "21/12/2026, 6:41:47 p. m."
+    },
+    {
+      "unitPrice": 340,
+      "id": "buy_1797892856747",
+      "date": "2026-12-21",
+      "brand": "Sanci",
+      "registeredAt": "21/12/2026, 6:40:56 p. m.",
+      "qty": 3,
+      "total": 1020,
+      "model": "SC-CA1031",
+      "detail": "Camara Wifi Doble lente para exterior"
     },
     {
       "brand": "Delux",
-      "qty": 2,
-      "unitPrice": 256,
-      "total": 512,
-      "id": "buy_1797893441468",
-      "registeredAt": "21/12/2026, 6:50:41 p. m.",
-      "date": "2026-12-21",
-      "detail": "Combo teclado y mouse Cableado",
-      "model": "KA198+M519"
-    },
-    {
-      "date": "2026-12-21",
-      "brand": "Macrovip",
-      "registeredAt": "21/12/2026, 6:48:02 p. m.",
-      "id": "buy_1797893282180",
-      "unitPrice": 1350,
-      "model": "MMV",
-      "qty": 3,
-      "detail": "Disco SSD 512 GB",
-      "total": 4050
-    },
-    {
-      "detail": "Disco duro 1TB mecanico",
-      "qty": 2,
-      "unitPrice": 999,
-      "date": "2026-12-21",
-      "registeredAt": "21/12/2026, 6:45:08 p. m.",
-      "brand": "Western Digital",
-      "id": "buy_1797893108476",
-      "model": "-",
-      "total": 1998
-    },
-    {
-      "qty": 2,
-      "detail": "Impresora Multifuncional",
-      "registeredAt": "21/12/2026, 6:44:18 p. m.",
-      "date": "2026-12-21",
-      "brand": "EPSON",
-      "id": "buy_1797893058644",
-      "model": "L3310",
-      "total": 6556,
-      "unitPrice": 3278
-    },
-    {
-      "date": "2026-12-21",
-      "unitPrice": 70,
-      "detail": "Protector de teclado para laptop 15\"",
-      "id": "buy_1797892907060",
-      "brand": "Generica",
-      "registeredAt": "21/12/2026, 6:41:47 p. m.",
-      "model": "-",
-      "qty": 2,
-      "total": 140
-    },
-    {
-      "id": "buy_1797892856747",
-      "brand": "Sanci",
-      "qty": 3,
-      "total": 1020,
-      "registeredAt": "21/12/2026, 6:40:56 p. m.",
-      "unitPrice": 340,
-      "detail": "Camara Wifi Doble lente para exterior",
-      "model": "SC-CA1031",
+      "registeredAt": "21/12/2026, 6:37:54 p. m.",
+      "model": "M351",
+      "unitPrice": 1,
+      "id": "buy_1797892674588",
+      "qty": 80,
+      "detail": "Mouse Cableado",
+      "total": 80,
       "date": "2026-12-21"
     },
     {
-      "detail": "Mouse Cableado",
-      "unitPrice": 1,
-      "model": "M351",
-      "id": "buy_1797892674588",
-      "total": 80,
-      "qty": 80,
-      "registeredAt": "21/12/2026, 6:37:54 p. m.",
-      "date": "2026-12-21",
-      "brand": "Delux"
-    },
-    {
-      "detail": "Combo Teclado + Mouse Cableado",
-      "qty": 2,
-      "model": "WKM-85SP",
-      "total": 250,
+      "brand": "Warmax",
+      "unitPrice": 125,
       "date": "2026-12-21",
       "registeredAt": "21/12/2026, 6:36:59 p. m.",
       "id": "buy_1797892619596",
-      "brand": "Warmax",
-      "unitPrice": 125
-    },
-    {
-      "brand": "Delux",
-      "qty": 1,
-      "detail": "Combo Teclado + Mouse Inalambrico",
-      "id": "buy_1797892578292",
-      "total": 200,
-      "unitPrice": 200,
-      "date": "2026-12-21",
-      "model": "SK800+M139",
-      "registeredAt": "21/12/2026, 6:36:18 p. m."
-    },
-    {
-      "brand": "Delux",
-      "registeredAt": "21/12/2026, 6:35:44 p. m.",
-      "qty": 1,
+      "total": 250,
       "detail": "Combo Teclado + Mouse Cableado",
-      "total": 180,
-      "id": "buy_1797892544196",
-      "date": "2026-12-21",
-      "model": "KA198+M519",
-      "unitPrice": 180
-    },
-    {
-      "date": "2026-12-21",
-      "brand": "Xiaomi",
-      "registeredAt": "21/12/2026, 6:34:00 p. m.",
-      "detail": "Tarjeta SD 64 GB",
-      "unitPrice": 160,
-      "model": "-",
-      "qty": 2,
-      "id": "buy_1797892440300",
-      "total": 320
-    },
-    {
-      "total": 400,
-      "unitPrice": 200,
-      "qty": 2,
-      "registeredAt": "21/12/2026, 6:33:12 p. m.",
-      "model": "DH-TC31",
-      "id": "buy_1797892392588",
-      "brand": "Dahua",
-      "detail": "Adaptador Tipo C a Ethernet RJ45",
-      "date": "2026-12-21"
-    },
-    {
-      "model": "N5684R",
-      "date": "2026-12-21",
-      "registeredAt": "21/12/2026, 6:30:59 p. m.",
-      "id": "buy_1797892259652",
-      "unitPrice": 90,
-      "total": 180,
-      "detail": "Alicate de red",
-      "brand": "Surlink",
+      "model": "WKM-85SP",
       "qty": 2
     },
     {
+      "registeredAt": "21/12/2026, 6:36:18 p. m.",
+      "model": "SK800+M139",
+      "detail": "Combo Teclado + Mouse Inalambrico",
+      "total": 200,
+      "brand": "Delux",
+      "unitPrice": 200,
       "qty": 1,
-      "brand": "Generico",
-      "registeredAt": "21/12/2026, 12:18:55 p. m.",
-      "detail": "Adaptador Hub de 4 Puertos USB",
+      "id": "buy_1797892578292",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "buy_1797892544196",
+      "unitPrice": 180,
+      "qty": 1,
+      "brand": "Delux",
+      "registeredAt": "21/12/2026, 6:35:44 p. m.",
+      "date": "2026-12-21",
+      "model": "KA198+M519",
+      "total": 180,
+      "detail": "Combo Teclado + Mouse Cableado"
+    },
+    {
+      "registeredAt": "21/12/2026, 6:34:00 p. m.",
+      "detail": "Tarjeta SD 64 GB",
+      "model": "-",
+      "qty": 2,
+      "total": 320,
+      "brand": "Xiaomi",
+      "date": "2026-12-21",
+      "unitPrice": 160,
+      "id": "buy_1797892440300"
+    },
+    {
+      "model": "DH-TC31",
+      "detail": "Adaptador Tipo C a Ethernet RJ45",
+      "total": 400,
+      "brand": "Dahua",
+      "id": "buy_1797892392588",
+      "unitPrice": 200,
+      "registeredAt": "21/12/2026, 6:33:12 p. m.",
+      "date": "2026-12-21",
+      "qty": 2
+    },
+    {
+      "qty": 2,
+      "model": "N5684R",
+      "total": 180,
+      "id": "buy_1797892259652",
+      "registeredAt": "21/12/2026, 6:30:59 p. m.",
+      "date": "2026-12-21",
+      "detail": "Alicate de red",
+      "brand": "Surlink",
+      "unitPrice": 90
+    },
+    {
+      "date": "2026-12-21",
       "total": 170,
       "id": "buy_1797869935259",
-      "date": "2026-12-21",
+      "qty": 1,
+      "registeredAt": "21/12/2026, 12:18:55 p. m.",
       "model": "USB 3.0",
-      "unitPrice": 170
+      "unitPrice": 170,
+      "detail": "Adaptador Hub de 4 Puertos USB",
+      "brand": "Generico"
     }
   ],
   "clientsDB": [
     {
-      "phone": "7777744",
-      "name": "Carlos Alfonso Sandoval Vargas",
+      "id": "c_1797895316956",
       "nit": "4561231",
-      "id": "c_1797895316956"
+      "phone": "7777744",
+      "name": "Carlos Alfonso Sandoval Vargas"
     },
     {
+      "phone": "72818230",
       "name": "Juan Pablo Yabeta Maldonado",
-      "id": "c_1797895057756",
       "nit": "1774585",
-      "phone": "72818230"
+      "id": "c_1797895057756"
     },
     {
-      "phone": "72815294",
-      "name": "Roger Edmundo Rea Vaca",
       "nit": "4197786",
-      "id": "c_1797894641084"
+      "phone": "72815294",
+      "id": "c_1797894641084",
+      "name": "Roger Edmundo Rea Vaca"
     },
     {
       "nit": "76488854",
-      "name": "Pedro Montero Saavedra",
       "phone": "",
-      "id": "c_1797892068260"
+      "id": "c_1797892068260",
+      "name": "Pedro Montero Saavedra"
     },
     {
-      "id": "c_1797868741178",
       "name": "Gobierno Autónomo Departamental del Beni",
-      "phone": "",
-      "nit": "177396029"
+      "id": "c_1797868741178",
+      "nit": "177396029",
+      "phone": ""
     },
     {
-      "nit": "144796029",
       "name": "Vias Bolivia",
-      "phone": "00000000",
-      "id": "c_1797866020946"
+      "id": "c_1797866020946",
+      "nit": "144796029",
+      "phone": "00000000"
     }
   ],
   "usersDB": [
@@ -1106,6 +1138,6 @@
     "servicePrefix": "SRV-",
     "serviceNext": 0,
     "salePrefix": "NV-",
-    "saleNext": 7
+    "saleNext": 8
   }
 }

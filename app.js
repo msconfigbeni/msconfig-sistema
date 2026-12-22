@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMlQwMzo1ODoyMy42Njc5NjRaIn0sImV4cCI6MTc5NzkxNTUwNSwiaWF0IjoxNzk3OTExOTA1LCJhbGciOiJSUzI1NiJ9.L2gc59vV4HP84vpQSi6Sg4lKElMxz_t6EJAOkt7fADa1pvlC9m79K_yeskRCwhWvk4797VKHNGtPgBFrb2lw_BGbfPZ-Q-TDT-CUUf5RjXFp27sdmAbQIA2ALBscEoKCxzoYnOJfk2iDmCVuo5o1jvdiGaAsKEYyl9mW7tI_5onkrOqwEKUru52JQbrDsRbtQFLpesQL5gfVxWi_of3FJaesrYMKTowthiV1Qh4o4iaBCvp7M01WihQLbkDwaOAdCcERCx0oO90O9KpJVioztHK3tfQqdO-0aY110kQsABwDLc9s-72btXJOHbrvwIsfyhO_5CO2BJWFXcma0jWnzw";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-22T03:58:23.667964Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMlQwNDoyODoyMS4zODkxOTZaIn0sImV4cCI6MTc5NzkxNzMwMywiaWF0IjoxNzk3OTEzNzAzLCJhbGciOiJSUzI1NiJ9.QJh3PTQZ21ErnGxqGdF4-K3vCQi2_WSSuuOZdRF2GBFBLAtXVQzFWFYFFIzOmMCWE-M-SIW7WuOC8NndWYruPVgpYSjERhOOlZH9dJ5WUXlZkEUe9iv61bBqz1Wo1KOo3umCzLN_Rczpo8Hta-8L_SjhaIAzRtYXDXcguv_QAwr0eZTKgZGjTwXsOA_kprJJYOty6Tq4sYvD6IfUn3NqMDjKHu1HEJySJs8h-YqZncu7_W96yQP68CTGQgR2-ZWnJa84lR8le1aRYeEOYzC3DY9_p0aGycjGBy9WyuI-c7nF8mQl2l2xHcwjvzwoymQ5kR21-eHV01aCh8ybHKvWAA";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-22T04:28:21.389196Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -1012,6 +1012,12 @@
         }
 
         function cerrarSesionDemo() {
+            const uEl = document.getElementById('loginUsername');
+            const pEl = document.getElementById('loginPassword');
+            if (uEl) uEl.value = '';
+            if (pEl) pEl.value = '';
+            document.getElementById('loginErrorBox')?.classList.add('hidden');
+            document.getElementById('loginLockBox')?.classList.add('hidden');
             document.getElementById('mainApp')?.classList.add('hidden');
             document.getElementById('loginScreen')?.classList.remove('hidden');
         }
