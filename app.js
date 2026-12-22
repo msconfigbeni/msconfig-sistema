@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMVQxNjoxOTo1OC43Nzc3MjJaIn0sImV4cCI6MTc5Nzg5NTMzNywiaWF0IjoxNzk3ODkxNzM3LCJhbGciOiJSUzI1NiJ9.FhiFYBcm_BSCTYwT0MI38d5A9NqeD6jnBRx6ndYDRlW7ptSmLUB400kQcnblmCmswDlpbbp1eD3Ns8nr7885Ny7HE_DyK0V65KW7Z68kFU5lwxjO2YvYjjKVCmysFF5Tb0gc0lLbnbI1POC3fbJqCQqkTwTV7obnD4JwwArdek8KTo0iPLXlh4Pao2LX2mmOYQEEbO1obEI336gTofuWw2nANvf71YAzeO7s2M-WRo1ZTN5dDvJiOUyZ0EqTZkJ6obbyed9yCxmvBuXzg59uMpGSvQJ695g49FAqw630kWmawf3qrOjwplo9o14ZDjLBnkvr7Lzl6PWxT9yj_C1gIg";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-21T16:19:58.777722Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yMlQwMzo1ODoyMy42Njc5NjRaIn0sImV4cCI6MTc5NzkxNTUwNSwiaWF0IjoxNzk3OTExOTA1LCJhbGciOiJSUzI1NiJ9.L2gc59vV4HP84vpQSi6Sg4lKElMxz_t6EJAOkt7fADa1pvlC9m79K_yeskRCwhWvk4797VKHNGtPgBFrb2lw_BGbfPZ-Q-TDT-CUUf5RjXFp27sdmAbQIA2ALBscEoKCxzoYnOJfk2iDmCVuo5o1jvdiGaAsKEYyl9mW7tI_5onkrOqwEKUru52JQbrDsRbtQFLpesQL5gfVxWi_of3FJaesrYMKTowthiV1Qh4o4iaBCvp7M01WihQLbkDwaOAdCcERCx0oO90O9KpJVioztHK3tfQqdO-0aY110kQsABwDLc9s-72btXJOHbrvwIsfyhO_5CO2BJWFXcma0jWnzw";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-22T03:58:23.667964Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -1087,6 +1087,7 @@
                 const subEl = document.getElementById('saleSubtotalDisplay');
                 if (subEl) subEl.textContent = fmt(subtotal);
                 if (totalEl) totalEl.textContent = fmt(Math.max(0, subtotal - disc));
+                if (typeof actualizarCalculoSaldoVenta === 'function') actualizarCalculoSaldoVenta();
             }
         }
         function seleccionarProductoSugerido(rowIdx, prodIdx) {
@@ -1266,6 +1267,7 @@
                 total
             });
             state.biz.quoteNext = (state.biz.quoteNext || 1) + 1;
+
             guardarPersistencia();
             actualizarNumeracion();
             renderHistoriales();
@@ -1310,8 +1312,21 @@
                 price: parseFloat(r.price) || 0
             }));
             renderRows('sale');
+
+            // Limpiar automáticamente el formulario de Cotización de Productos
+            state.quoteRows = [
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null },
+                { detail: '', brand: '', model: '', color: '', unit: 'Unidad', qty: 1, price: 0, stock: 'Manual', maxStock: null }
+            ];
+            const qNameEl = document.getElementById('quoteClientName'); if (qNameEl) qNameEl.value = '';
+            const qNitEl = document.getElementById('quoteClientNit'); if (qNitEl) qNitEl.value = '';
+            const qPhoneEl = document.getElementById('quoteClientPhone'); if (qPhoneEl) qPhoneEl.value = '';
+            renderRows('quote');
+
             switchTab('sale');
-            mostrarToast(`Cotización ${qNum} transferida a Nota de Venta.`);
+            mostrarToast(`Cotización ${qNum} transferida a Nota de Venta y formulario de cotización limpiado.`);
         }
         function convertirServicioAVenta() {
             const validRows = (state.serviceRows || []).filter(r => (r.detail || '').trim() !== '' || (parseFloat(r.price) || 0) > 0);
@@ -1390,10 +1405,22 @@
                 total
             });
             state.biz.quoteNext++;
+
+            // Limpiar automáticamente los campos para registrar un nuevo servicio
+            state.serviceRows = [{ detail: '', qty: 1, price: 0 }];
+            const sName = document.getElementById('serviceClientName'); if (sName) sName.value = '';
+            const sNit = document.getElementById('serviceClientNit'); if (sNit) sNit.value = '';
+            const sPhone = document.getElementById('serviceClientPhone'); if (sPhone) sPhone.value = '';
+            const sDisc = document.getElementById('serviceDiscountInput'); if (sDisc) sDisc.value = '0';
+            const sNotes = document.getElementById('serviceNotes'); if (sNotes) sNotes.value = '';
+            const sVal = document.getElementById('serviceValidity'); if (sVal) sVal.value = '15 días';
+            const sDel = document.getElementById('serviceDelivery'); if (sDel) sDel.value = '3 días';
+
             guardarPersistencia();
             actualizarNumeracion();
+            renderRows('service');
             renderHistoriales();
-            mostrarToast(`Cotización de servicio ${num} guardada. Siguiente: COT-${String(state.biz.quoteNext).padStart(4, '0')}`);
+            mostrarToast(`Cotización de servicio ${num} guardada y formulario limpio. Siguiente: COT-${String(state.biz.quoteNext).padStart(4, '0')}`);
         }
         function imprimirCotizacionDirecto(id) {
             verPdf(id);
@@ -1534,6 +1561,12 @@
             const payMethod = document.getElementById('salePaymentMethod')?.value || 'Efectivo';
             const saleDate = document.getElementById('saleDate')?.value || now.toISOString().slice(0, 10);
             const notes = document.getElementById('saleNotes')?.value.trim() || '';
+            const payType = document.getElementById('salePayType')?.value || 'COMPLETO';
+            let paidAmount = payType === 'PARCIAL' ? Math.max(0, parseFloat(document.getElementById('salePaidAmount')?.value) || 0) : total;
+            if (paidAmount > total) paidAmount = total;
+            const pendingAmount = Math.max(0, total - paidAmount);
+            const dueDate = payType === 'PARCIAL' ? (document.getElementById('saleDueDate')?.value || '') : '';
+            const paymentStatus = pendingAmount > 0.009 ? 'PENDIENTE' : 'PAGADO COMPLETO';
             guardarClienteAuto(cName, cNit, cPhone);
 
             if (editingId) {
@@ -1565,6 +1598,11 @@
                     existing.notes = notes;
                     existing.items = itemsCopia;
                     existing.total = total;
+                    existing.payType = payType;
+                    existing.paidAmount = paidAmount;
+                    existing.pendingAmount = pendingAmount;
+                    existing.dueDate = dueDate;
+                    existing.paymentStatus = paymentStatus;
                     existing.updatedAt = now.toLocaleString('es-BO');
 
                     const numEdit = existing.number;
@@ -1607,15 +1645,29 @@
                 notes,
                 items: itemsCopia,
                 total,
-                status: 'CONFIRMADA',
+                payType,
+                paidAmount,
+                pendingAmount,
+                dueDate,
+                paymentStatus,
                 sourceQuoteId: srcQuote ? srcQuote.id : null,
-                sourceQuoteNumber: srcQuote ? srcQuote.number : null
+                sourceQuoteNumber: srcQuote ? srcQuote.number : null,
+                status: 'CONFIRMADA'
             });
 
             state.biz.saleNext = (state.biz.saleNext || 1) + 1;
+
+            // Limpiar formulario de Nota de Venta para una nueva operación
             state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
-            const discEl = document.getElementById('saleDiscountInput'); if (discEl) discEl.value = '0';
-            const notesEl = document.getElementById('saleNotes'); if (notesEl) notesEl.value = '';
+            const sName = document.getElementById('saleClientName'); if (sName) sName.value = '';
+            const sNit = document.getElementById('saleClientNit'); if (sNit) sNit.value = '';
+            const sPhone = document.getElementById('saleClientPhone'); if (sPhone) sPhone.value = '';
+            const sDisc = document.getElementById('saleDiscountInput'); if (sDisc) sDisc.value = '0';
+            const sNotes = document.getElementById('saleNotes'); if (sNotes) sNotes.value = '';
+            const sPayType = document.getElementById('salePayType'); if (sPayType) sPayType.value = 'COMPLETO';
+            const sPaid = document.getElementById('salePaidAmount'); if (sPaid) sPaid.value = '0';
+            const sDue = document.getElementById('saleDueDate'); if (sDue) sDue.value = '';
+            toggleCamposPagoParcial();
 
             guardarPersistencia();
             actualizarNumeracion();
@@ -1623,7 +1675,151 @@
             renderHistoriales();
             renderInventarioTabla();
             if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
-            mostrarToast(`Nota de venta ${num} confirmada correctamente.`);
+            mostrarToast(`Nota de venta ${num} confirmada y formulario limpiado.`);
+        }
+
+        function calcularFechaMasDias(dateStr, dias) {
+            const base = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
+            if (isNaN(base.getTime())) return '';
+            base.setDate(base.getDate() + (dias || 30));
+            return base.toISOString().slice(0, 10);
+        }
+
+        function actualizarFechaCompromisoAuto() {
+            const type = document.getElementById('salePayType')?.value || 'COMPLETO';
+            if (type !== 'PARCIAL') return;
+            const saleDate = document.getElementById('saleDate')?.value || new Date().toISOString().slice(0, 10);
+            const dueEl = document.getElementById('saleDueDate');
+            if (dueEl) dueEl.value = calcularFechaMasDias(saleDate, 30);
+        }
+
+        function verificarCuentasVencidas() {
+            const hoy = new Date().toISOString().slice(0, 10);
+            const vencidas = (state.salesHistory || []).filter(s => {
+                if (s.status === 'ANULADA') return false;
+                const pending = parseFloat(s.pendingAmount) || 0;
+                return pending > 0.009 && s.dueDate && s.dueDate <= hoy;
+            });
+            if (vencidas.length > 0) {
+                const detalle = vencidas.slice(0, 2).map(s => `${s.number} (${s.clientName})`).join(', ');
+                mostrarToast(`⚠️ Aviso: ${vencidas.length} cuenta(s) por cobrar vencida(s) o vencen hoy: ${detalle}`);
+            }
+        }
+
+        function toggleCamposPagoParcial() {
+            const type = document.getElementById('salePayType')?.value || 'COMPLETO';
+            const wrap = document.getElementById('salePartialFields');
+            if (!wrap) return;
+            if (type === 'PARCIAL') {
+                wrap.classList.remove('hidden');
+                actualizarFechaCompromisoAuto();
+            } else {
+                wrap.classList.add('hidden');
+            }
+            actualizarCalculoSaldoVenta();
+        }
+
+        function actualizarCalculoSaldoVenta() {
+            const subtotal = state.saleRows.reduce((s, r) => s + (parseFloat(r.qty) || 0) * (parseFloat(r.price) || 0), 0);
+            const disc = parseFloat(document.getElementById('saleDiscountInput')?.value) || 0;
+            const total = Math.max(0, subtotal - disc);
+            const paid = Math.max(0, parseFloat(document.getElementById('salePaidAmount')?.value) || 0);
+            const pending = Math.max(0, total - paid);
+            const el = document.getElementById('salePendingDisplay');
+            if (el) el.textContent = fmt(pending);
+        }
+
+        let saleHistFiltro = 'ALL';
+        function setFiltroVentasHistorial(filtro) {
+            saleHistFiltro = filtro || 'ALL';
+            document.querySelectorAll('.sale-hist-filter').forEach(b => {
+                b.className = 'sale-hist-filter px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold';
+            });
+            const active = document.getElementById(`saleFilter-${saleHistFiltro}`);
+            if (active) {
+                active.className = 'sale-hist-filter px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold';
+            }
+            renderHistoriales();
+        }
+
+        function saldarCuentaVenta(id) {
+            const s = (state.salesHistory || []).find(x => x.id === id);
+            if (!s) return;
+            s.paidAmount = parseFloat(s.total) || 0;
+            s.pendingAmount = 0;
+            s.paymentStatus = 'PAGADO COMPLETO';
+            s.settledAt = new Date().toLocaleString('es-BO');
+            guardarPersistencia();
+            renderHistoriales();
+            if (typeof renderizarCajaYReportes === 'function') renderizarCajaYReportes();
+            mostrarToast(`Cuenta ${s.number} saldada. Estado cambiado a PAGADO COMPLETO.`);
+        }
+
+        function editarNotaVenta(id) {
+            const s = (state.salesHistory || []).find(x => x.id === id);
+            if (!s) return;
+            state.editingSaleId = s.id;
+
+            const nEl = document.getElementById('saleNumberDisplay');
+            if (nEl) nEl.textContent = `Editando N° ${s.number || ''}`;
+            const dEl = document.getElementById('saleDate');
+            if (dEl) dEl.value = s.date || new Date().toISOString().slice(0, 10);
+            const pmEl = document.getElementById('salePaymentMethod');
+            if (pmEl) pmEl.value = s.paymentMethod || 'Efectivo';
+            const cName = document.getElementById('saleClientName');
+            if (cName) cName.value = s.clientName || '';
+            const cNit = document.getElementById('saleClientNit');
+            if (cNit) cNit.value = s.clientNit || '';
+            const cPhone = document.getElementById('saleClientPhone');
+            if (cPhone) cPhone.value = s.clientPhone || '';
+            const discEl = document.getElementById('saleDiscountInput');
+            if (discEl) discEl.value = s.discount || 0;
+            const notesEl = document.getElementById('saleNotes');
+            if (notesEl) notesEl.value = s.notes || '';
+
+            const payTypeEl = document.getElementById('salePayType');
+            if (payTypeEl) payTypeEl.value = s.payType || ((parseFloat(s.pendingAmount) || 0) > 0.009 ? 'PARCIAL' : 'COMPLETO');
+            const paidEl = document.getElementById('salePaidAmount');
+            if (paidEl) paidEl.value = s.paidAmount ?? (s.total || 0);
+            const dueEl = document.getElementById('saleDueDate');
+            if (dueEl) dueEl.value = s.dueDate || '';
+            toggleCamposPagoParcial();
+
+            state.saleRows = Array.isArray(s.items) && s.items.length
+                ? JSON.parse(JSON.stringify(s.items))
+                : [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
+            renderRows('sale');
+
+            const btnConfirm = document.getElementById('btnConfirmSale');
+            if (btnConfirm) btnConfirm.textContent = 'Actualizar Venta';
+            document.getElementById('btnCancelSaleEdit')?.classList.remove('hidden');
+
+            switchTab('sale');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            mostrarToast(`Editando Nota de Venta ${s.number}.`);
+        }
+
+        function cancelarEdicionVenta(silent = false) {
+            state.editingSaleId = null;
+            state.saleRows = [{ detail: '', unit: 'Unidad', qty: 1, price: 0 }];
+            const discEl = document.getElementById('saleDiscountInput');
+            if (discEl) discEl.value = '0';
+            const notesEl = document.getElementById('saleNotes');
+            if (notesEl) notesEl.value = '';
+            const payTypeEl = document.getElementById('salePayType');
+            if (payTypeEl) payTypeEl.value = 'COMPLETO';
+            const paidEl = document.getElementById('salePaidAmount');
+            if (paidEl) paidEl.value = '0';
+            const dueEl = document.getElementById('saleDueDate');
+            if (dueEl) dueEl.value = '';
+            toggleCamposPagoParcial();
+
+            const btnConfirm = document.getElementById('btnConfirmSale');
+            if (btnConfirm) btnConfirm.textContent = 'Confirmar Venta';
+            document.getElementById('btnCancelSaleEdit')?.classList.add('hidden');
+            actualizarNumeracion();
+            renderRows('sale');
+            if (!silent) mostrarToast('Edición de venta cancelada.');
         }
 
         function anularVenta(id) {
@@ -1804,6 +2000,9 @@
             }).join('');
             const discount = parseFloat(s.discount) || 0;
             const totalPagado = parseFloat(s.total) || Math.max(0, calcSubtotal - discount);
+            const pendingAmount = Math.max(0, parseFloat(s.pendingAmount) || 0);
+            const isDeuda = pendingAmount > 0.009;
+            const paidAmount = isDeuda ? Math.max(0, parseFloat(s.paidAmount) || (totalPagado - pendingAmount)) : totalPagado;
             const notesText = (s.notes || '').trim() || 'Mercadería entregada a conformidad del cliente. Conserve esta Nota de Venta para respaldo y garantía.';
             document.getElementById('pdfPrintableArea').innerHTML = `
                 <div class="mx-auto w-full max-w-[620px] bg-white text-slate-900 space-y-2.5 p-1">
@@ -1880,10 +2079,26 @@
                                 <span>Descuento:</span>
                                 <strong class="text-slate-900">${fmt(discount)}</strong>
                             </div>
+                            ${isDeuda ? `
+                            <div class="flex justify-between text-slate-600 pt-0.5">
+                                <span>Total Venta:</span>
+                                <strong class="text-slate-900">${fmt(totalPagado)}</strong>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>A Cuenta / Pagado:</span>
+                                <strong class="text-emerald-700">${fmt(paidAmount)}</strong>
+                            </div>
+                            <div class="flex justify-between items-center pt-0.5 border-t border-rose-200">
+                                <span class="font-extrabold text-rose-700 uppercase text-[9px]">Debe Saldo:</span>
+                                <span class="text-xs font-extrabold text-rose-700">${fmt(pendingAmount)}</span>
+                            </div>
+                            ${s.dueDate ? `<div class="text-right text-[8.5px] font-semibold text-rose-600">Vence: ${s.dueDate}</div>` : ''}
+                            ` : `
                             <div class="flex justify-between items-center pt-0.5">
                                 <span class="font-extrabold text-slate-900 uppercase text-[9px]">Total Pagado:</span>
                                 <span class="text-xs font-extrabold text-emerald-700">${fmt(totalPagado)}</span>
                             </div>
+                            `}
                         </div>
                     </div>
 
@@ -1966,25 +2181,42 @@
             if (navBadgeProds) navBadgeProds.textContent = (state.productsDB || []).length;
 
             // Historial de Notas de Venta Emitidas
-            const sHist = state.salesHistory || [];
+            const sHistAll = state.salesHistory || [];
+            const sHist = sHistAll.filter(s => {
+                const pending = parseFloat(s.pendingAmount) || 0;
+                const isPend = s.status !== 'ANULADA' && pending > 0.009;
+                if (saleHistFiltro === 'DEUDA') return isPend;
+                if (saleHistFiltro === 'PAGADO') return s.status !== 'ANULADA' && !isPend;
+                return true;
+            });
             const sBody = document.getElementById('salesHistoryBody');
             const sBadge = document.getElementById('badgeSalesCount');
             if (sBadge) sBadge.textContent = sHist.length;
             if (sBody) {
                 if (!sHist.length) {
-                    sBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay notas de venta emitidas aún.</td></tr>`;
+                    sBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No hay notas de venta para este filtro.</td></tr>`;
                 } else {
                     sBody.innerHTML = sHist.map(s => {
                         const isAnul = s.status === 'ANULADA';
+                        const pending = parseFloat(s.pendingAmount) || 0;
+                        const isPend = !isAnul && pending > 0.009;
+                        const hoyIso = new Date().toISOString().slice(0, 10);
+                        const isVencida = isPend && s.dueDate && s.dueDate <= hoyIso;
+                        const estadoHtml = isAnul
+                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">ANULADA</span>`
+                            : (isPend
+                                ? `<div class="space-y-0.5"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${isVencida ? 'bg-rose-100 text-rose-700 border border-rose-300' : 'bg-amber-100 text-amber-800'}">DEBE: ${fmt(pending)}</span>${s.dueDate ? `<div class="text-[9.5px] ${isVencida ? 'text-rose-700 font-extrabold' : 'text-rose-600 font-semibold'}">${isVencida ? '⚠️ VENCIDA: ' : 'Vence: '}${s.dueDate}</div>` : ''}</div>`
+                                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">PAGADO COMPLETO</span>`);
                         return `<tr class="hover:bg-slate-50">
                             <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
                             <td class="py-2.5 px-3 text-slate-600">${s.date || '-'}</td>
                             <td class="py-2.5 px-3 font-semibold text-slate-800">${s.clientName || 'Cliente General'}</td>
                             <td class="py-2.5 px-3 text-slate-600 text-xs">${s.paymentMethod || 'Efectivo'}</td>
                             <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
-                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${s.status || 'CONFIRMADA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">${estadoHtml}</td>
                             <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1">
+                                <div class="inline-flex flex-wrap justify-center items-center gap-1">
+                                    ${isPend ? `<button type="button" onclick="saldarCuentaVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold">Saldar</button>` : ''}
                                     <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">PDF</button>
                                     <button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">Editar</button>
                                     ${!isAnul ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
@@ -2698,6 +2930,7 @@
             renderizarCajaYReportes();
             cargarConfigFirebase();
             actualizarSlide();
+            verificarCuentasVencidas();
             if (window.lucide) lucide.createIcons();
         };
     
