@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yNVQwNjowMjoxNS43OTk5MzJaIn0sImV4cCI6MTc5ODE4MjEzNywiaWF0IjoxNzk4MTc4NTM3LCJhbGciOiJSUzI1NiJ9.njSpyDZxvy3Cj2-vaOry_uOULSVffN1BOLi27C7SmA2pj0RIDqL8lgf1fGdnxUQpQDP_WnXZvPDvx4B-BqIL8BQ5IqTHOid8GTdulYPXUmB7soNdiyI_WeiIqNMWoIbt9pbATZYqGKlJQ1FXYrJeRTisPeJ1kmHWmHQ8IJlaghENgaCVpZCerklWMvZOjyMyIHjSYKnJSYZecHBxZq9boKcSAai9z9YlQAcJS34qijd7qC-GWJ9vPs8dS02Z6nytE-k-1R4PtCMbWF_rJR_ckiQLym4XG3n79ZE6E3JDdODVeDGADxeVGWeS68fDlOYC9QBFZ2MQPD53j62_ytNVHg";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-25T06:02:15.799932Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yNVQxODo1ODowNC44ODI5ODNaIn0sImV4cCI6MTc5ODIyODY4NywiaWF0IjoxNzk4MjI1MDg3LCJhbGciOiJSUzI1NiJ9.SnqIdBZoApR0LXNek_h6DxOoVOhOq-IA2Odyzvje7WWwjBxJMsc9WbKv3zmyYJelsrttF5ICDeL4llPOG0LWOl1_85UzcvvS2Je1sOnoqCD-a97_NHVl8VgOsokLReinCXkEtQEhMp6vK5kecto0p0_390QYwn89BsJPe7qxEVTnjcjPayH9QtZKPenHir_0jfV_vi8tcs8Bf5j5U95KjTukpliE0dwp-gTAyn8UoQ7I-2K_pnnoVnc_7TLnwtxqGgUv2Np2Yku7W-GH5WhliN9Q2ELV-f_fuMVfXq5CY2j7XN1uOJLOlO8-FuA7EcGiHBXHhOoxq87Sv0PnYLDqKw";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-25T18:58:04.882983Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -2338,128 +2338,21 @@
                 };
                 img.src = src;
             });
-        }
-
-        function renderHistoriales() {
-            // Badge contadores en la barra de navegación
-            const navBadgeSales = document.getElementById('navBadgeSales');
-            if (navBadgeSales) navBadgeSales.textContent = (state.salesHistory || []).length;
-            const navBadgeProds = document.getElementById('navBadgeProds');
-            if (navBadgeProds) navBadgeProds.textContent = (state.productsDB || []).length;
-
-            // Historial de Notas de Venta Emitidas
-            const sHistAll = state.salesHistory || [];
-            const sHist = sHistAll.filter(s => {
-                const pending = parseFloat(s.pendingAmount) || 0;
-                const isPend = s.status !== 'ANULADA' && pending > 0.009;
-                if (saleHistFiltro === 'DEUDA') return isPend;
-                if (saleHistFiltro === 'PAGADO') return s.status !== 'ANULADA' && !isPend;
-                return true;
-            });
-            const sBody = document.getElementById('salesHistoryBody');
-            const sBadge = document.getElementById('badgeSalesCount');
-            if (sBadge) sBadge.textContent = sHist.length;
-            if (sBody) {
-                if (!sHist.length) {
-                    sBody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-400">No hay notas de venta para este filtro.</td></tr>`;
-                } else {
-                    sBody.innerHTML = sHist.map(s => {
-                        const isAnul = s.status === 'ANULADA';
-                        const pending = parseFloat(s.pendingAmount) || 0;
-                        const isPend = !isAnul && pending > 0.009;
-                        const hoyIso = new Date().toISOString().slice(0, 10);
-                        const isVencida = isPend && s.dueDate && s.dueDate <= hoyIso;
-                        const isSrvSale = s.saleType === 'SERVICIO'
-                            || (s.sourceQuoteNumber && String(s.sourceQuoteNumber).startsWith(state.biz.servicePrefix || 'SRV-'))
-                            || (s.sourceQuoteId && String(s.sourceQuoteId).startsWith('qs_'))
-                            || (s.items || []).some(r => String(r.unit || '').toLowerCase() === 'servicio');
-                        const tipoHtml = isSrvSale
-                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">Servicio</span>`
-                            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">Producto</span>`;
-                        const estadoHtml = isAnul
-                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">ANULADA</span>`
-                            : (isPend
-                                ? `<div class="space-y-0.5"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${isVencida ? 'bg-rose-100 text-rose-700 border border-rose-300' : 'bg-amber-100 text-amber-800'}">DEBE: ${fmt(pending)}</span>${s.dueDate ? `<div class="text-[9.5px] ${isVencida ? 'text-rose-700 font-extrabold' : 'text-rose-600 font-semibold'}">${isVencida ? '⚠️ VENCIDA: ' : 'Vence: '}${s.dueDate}</div>` : ''}</div>`
-                                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">PAGADO COMPLETO</span>`);
-                        return `<tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
-                            <td class="py-2.5 px-3 text-slate-600">${s.date || '-'}</td>
-                            <td class="py-2.5 px-3">${tipoHtml}</td>
-                            <td class="py-2.5 px-3 font-semibold text-slate-800">${s.clientName || 'Cliente General'}</td>
-                            <td class="py-2.5 px-3 text-slate-600 text-xs">${s.paymentMethod || 'Efectivo'}</td>
-                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
-                            <td class="py-2.5 px-3 text-center">${estadoHtml}</td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex flex-wrap justify-center items-center gap-1">
-                                    ${isPend ? `<button type="button" onclick="saldarCuentaVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold">Saldar</button>` : ''}
-                                    <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">PDF</button>
-                                    <button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">Editar</button>
-                                    ${!isAnul ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-                }
-            }
-
-            // Historial de Cotizaciones de Productos
-            const qHist = (state.quotesHistory || []).filter(q => q.type !== 'SERVICIO' && !String(q.id || '').startsWith('qs_'));
-            const qBody = document.getElementById('quotesHistoryBody');
-            const qBadge = document.getElementById('badgeQuotesCount');
-            if (qBadge) qBadge.textContent = qHist.length;
-            if (qBody) {
-                if (!qHist.length) {
-                    qBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de productos registradas aún.</td></tr>`;
-                } else {
-                    qBody.innerHTML = qHist.map(q => {
-                        const isAnul = q.status === 'ANULADA';
-                        return `<tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
-                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
-                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
-                            <td class="py-2.5 px-3 text-right font-extrabold text-blue-700">${fmt(q.total)}</td>
-                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1">
-                                    <button type="button" onclick="verPdf('${q.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold">PDF</button>
-                                    <button type="button" onclick="editarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>
-                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
-                                    <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-                }
-            }
-
-            // Historial de Cotizaciones de Servicios
-            const srvHist = (state.quotesHistory || []).filter(q => q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_'));
-            const srvBody = document.getElementById('serviceQuotesHistoryBody');
-            const srvBadge = document.getElementById('badgeServiceQuotesCount');
-            if (srvBadge) srvBadge.textContent = srvHist.length;
-            if (srvBody) {
-                if (!srvHist.length) {
-                    srvBody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de servicios registradas aún.</td></tr>`;
-                } else {
-                    srvBody.innerHTML = srvHist.map(q => {
-                        const isAnul = q.status === 'ANULADA';
-                        return `<tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
-                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
-                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
-                            <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700">${fmt(q.total)}</td>
-                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAnul ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${q.status || 'EMITIDA'}</span></td>
-                            <td class="py-2.5 px-3 text-center">
-                                <div class="inline-flex items-center gap-1">
-                                    <button type="button" onclick="verPdf('${q.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">PDF</button>
-                                    <button type="button" onclick="editarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>
-                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
-                                    <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    }).join('');
-                }
+            // Configurar ícono y manifiesto PWA para iOS / Android
+            const iosIcon = document.getElementById('iosTouchIcon');
+            if (iosIcon) iosIcon.href = src;
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink && !manifestLink.href) {
+                const manifest = {
+                    name: state.biz.name || 'MSCONFIG',
+                    short_name: 'MSCONFIG',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#0f172a',
+                    icons: [{ src: src, sizes: '192x192 512x512', type: 'image/png' }]
+                };
+                manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
             }
         }
 
@@ -2945,6 +2838,240 @@
             } catch (e) {
                 console.warn('Error cargando configuración de Firebase:', e);
             }
+        }
+
+        function eliminarCotizacion(id) {
+            const idx = (state.quotesHistory || []).findIndex(q => String(q.id) === String(id));
+            if (idx === -1) return;
+            const num = state.quotesHistory[idx].number || '';
+            state.quotesHistory.splice(idx, 1);
+            guardarPersistencia();
+            renderHistoriales();
+            mostrarToast(`Cotización ${num} eliminada.`);
+        }
+
+        function renderHistoriales() {
+            const quotes = state.quotesHistory || [];
+            const srvPref = state.biz.servicePrefix || 'SRV-';
+            const isSrv = q => q.type === 'SERVICIO' || String(q.id || '').startsWith('qs_') || String(q.number || '').startsWith(srvPref);
+
+            const prodQuotes = quotes.filter(q => !isSrv(q));
+            const srvQuotes = quotes.filter(q => isSrv(q));
+
+            const badgeQ = document.getElementById('badgeQuotesCount');
+            if (badgeQ) badgeQ.textContent = prodQuotes.length;
+            const badgeSrv = document.getElementById('badgeServiceQuotesCount');
+            if (badgeSrv) badgeSrv.textContent = srvQuotes.length;
+            const navBadgeProds = document.getElementById('navBadgeProds');
+            if (navBadgeProds) navBadgeProds.textContent = (state.productsDB || []).length;
+
+            // 1. Historial de Cotizaciones de Productos
+            const qBody = document.getElementById('quotesHistoryBody');
+            if (qBody) {
+                qBody.innerHTML = prodQuotes.length
+                    ? prodQuotes.map(q => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-blue-700">${fmt(q.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">${q.status || 'EMITIDA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex flex-wrap items-center justify-center gap-1">
+                                    <button type="button" onclick="editarCotizacion('${q.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>
+                                    <button type="button" onclick="verPdf('${q.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PDF</button>
+                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
+                                    <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de productos registradas.</td></tr>`;
+            }
+
+            // 2. Historial de Cotizaciones de Servicios
+            const srvBody = document.getElementById('serviceQuotesHistoryBody');
+            if (srvBody) {
+                srvBody.innerHTML = srvQuotes.length
+                    ? srvQuotes.map(q => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${q.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${q.date || '-'}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${q.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-indigo-700">${fmt(q.total)}</td>
+                            <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold uppercase">${q.status || 'EMITIDA'}</span></td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex flex-wrap items-center justify-center gap-1">
+                                    <button type="button" onclick="editarCotizacion('${q.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>
+                                    <button type="button" onclick="verPdf('${q.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PDF</button>
+                                    <button type="button" onclick="convertirHistorialCotizacionAVenta('${q.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Convertir a Nota de Venta</button>
+                                    <button type="button" onclick="eliminarCotizacion('${q.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('')
+                    : `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No hay cotizaciones de servicios registradas.</td></tr>`;
+            }
+
+            // 3. Historial de Notas de Venta Emitidas
+            const allSales = state.salesHistory || [];
+            const hoy = new Date().toISOString().slice(0, 10);
+            const navBadgeSales = document.getElementById('navBadgeSales');
+            if (navBadgeSales) navBadgeSales.textContent = allSales.length;
+            const badgeSales = document.getElementById('badgeSalesCount');
+            if (badgeSales) badgeSales.textContent = allSales.length;
+
+            const filteredSales = allSales.filter(s => {
+                const pending = parseFloat(s.pendingAmount) || 0;
+                if (saleHistFiltro === 'DEUDA') return s.status !== 'ANULADA' && pending > 0.009;
+                if (saleHistFiltro === 'PAGADO') return s.status !== 'ANULADA' && pending <= 0.009;
+                return true;
+            });
+
+            const sBody = document.getElementById('salesHistoryBody');
+            if (sBody) {
+                sBody.innerHTML = filteredSales.length
+                    ? filteredSales.map(s => {
+                        const isAnulada = s.status === 'ANULADA';
+                        const pending = Math.max(0, parseFloat(s.pendingAmount) || 0);
+                        const hasDebt = !isAnulada && pending > 0.009;
+                        const isOverdue = hasDebt && s.dueDate && s.dueDate <= hoy;
+
+                        const typeVal = s.saleType
+                            || (s.sourceQuoteNumber && String(s.sourceQuoteNumber).startsWith(srvPref) ? 'SERVICIO' : null)
+                            || ((s.items || []).some(r => String(r.unit || '').toLowerCase() === 'servicio') ? 'SERVICIO' : 'PRODUCTO');
+                        const typeBadge = typeVal === 'SERVICIO'
+                            ? `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Servicio</span>`
+                            : `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold">Producto</span>`;
+
+                        let statusBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Pagado</span>`;
+                        if (isAnulada) {
+                            statusBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">ANULADA</span>`;
+                        } else if (hasDebt) {
+                            statusBadge = `<div class="inline-flex flex-col items-center gap-0.5">
+                                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Debe ${fmt(pending)}</span>
+                                ${isOverdue ? `<span class="text-[9px] font-extrabold text-rose-600">⚠️ VENCIDA (${s.dueDate})</span>` : (s.dueDate ? `<span class="text-[9px] text-slate-500">Vence: ${s.dueDate}</span>` : '')}
+                            </div>`;
+                        }
+
+                        return `<tr class="hover:bg-slate-50 ${isAnulada ? 'opacity-60' : ''}">
+                            <td class="py-2.5 px-3 font-extrabold text-slate-900">${s.number || '-'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${s.date || '-'}</td>
+                            <td class="py-2.5 px-3">${typeBadge}</td>
+                            <td class="py-2.5 px-3 font-semibold text-slate-800">${s.clientName || 'Cliente General'}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${s.paymentMethod || 'Efectivo'}</td>
+                            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-700">${fmt(s.total)}</td>
+                            <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+                            <td class="py-2.5 px-3 text-center">
+                                <div class="inline-flex flex-wrap items-center justify-center gap-1">
+                                    <button type="button" onclick="verPdfVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">PDF</button>
+                                    ${!isAnulada ? `<button type="button" onclick="editarNotaVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Editar</button>` : ''}
+                                    ${hasDebt ? `<button type="button" onclick="saldarCuentaVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Saldar</button>` : ''}
+                                    ${!isAnulada ? `<button type="button" onclick="anularVenta('${s.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Anular</button>` : ''}
+                                </div>
+                            </td>
+                        </tr>`;
+                    }).join('')
+                    : `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-400">No hay notas de venta para este filtro.</td></tr>`;
+            }
+        }
+
+        function guardarMiNegocio(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            state.biz = {
+                ...state.biz,
+                name: document.getElementById('bizName')?.value.trim() || 'MSCONFIG',
+                nit: document.getElementById('bizNit')?.value.trim() || '',
+                slogan: document.getElementById('bizSlogan')?.value.trim() || 'Equipos y Servicios Tecnológicos',
+                phone: document.getElementById('bizPhone')?.value.trim() || '',
+                email: document.getElementById('bizEmail')?.value.trim() || '',
+                currency: document.getElementById('bizCurrency')?.value || 'Bs.',
+                address: document.getElementById('bizAddress')?.value.trim() || '',
+                facebook: document.getElementById('bizFb')?.value.trim() || '',
+                instagram: document.getElementById('bizIg')?.value.trim() || '',
+                quotePrefix: document.getElementById('bizQuotePrefix')?.value.trim() || 'COT-',
+                quoteNext: Math.max(1, parseInt(document.getElementById('bizQuoteNext')?.value, 10) || 1),
+                servicePrefix: document.getElementById('bizServicePrefix')?.value.trim() || 'SRV-',
+                serviceNext: Math.max(1, parseInt(document.getElementById('bizServiceNext')?.value, 10) || 1),
+                salePrefix: document.getElementById('bizSalePrefix')?.value.trim() || 'NV-',
+                saleNext: Math.max(1, parseInt(document.getElementById('bizSaleNext')?.value, 10) || 1)
+            };
+            guardarPersistencia();
+            actualizarNumeracion();
+            mostrarToast('Configuración de Mi Negocio guardada.');
+        }
+
+        function cambiarLogoNegocio(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    localStorage.setItem(LOGO_KEY, ev.target.result);
+                } catch (err) {}
+                aplicarLogos();
+                mostrarToast('Logotipo actualizado.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function restaurarLogoNegocio() {
+            localStorage.removeItem(LOGO_KEY);
+            aplicarLogos();
+            mostrarToast('Logo MSCONFIG restaurado.');
+        }
+
+        function quitarLogoNegocio() {
+            localStorage.setItem(LOGO_KEY, '');
+            aplicarLogos();
+            mostrarToast('Logo quitado.');
+        }
+
+        function reiniciarHistorialesYContadores() {
+            state.quotesHistory = [];
+            state.salesHistory = [];
+            state.biz.quoteNext = 1;
+            state.biz.serviceNext = 1;
+            state.biz.saleNext = 1;
+            guardarPersistencia();
+            actualizarNumeracion();
+            renderHistoriales();
+            renderizarCajaYReportes();
+            mostrarToast('Historiales vaciados y contadores reiniciados a 1.');
+        }
+
+        function agregarUsuarioDB(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const user = document.getElementById('newUserName')?.value.trim();
+            const pass = document.getElementById('newUserPass')?.value;
+            const role = document.getElementById('newUserRole')?.value || 'admin';
+            if (!user || !pass) return;
+            if ((state.usersDB || []).some(u => u.user.toLowerCase() === user.toLowerCase())) {
+                mostrarToast(`El usuario "${user}" ya existe.`);
+                return;
+            }
+            state.usersDB.push({ user, pass, role });
+            const uEl = document.getElementById('newUserName'); if (uEl) uEl.value = '';
+            const pEl = document.getElementById('newUserPass'); if (pEl) pEl.value = '';
+            guardarPersistencia();
+            renderUsuariosDB();
+            mostrarToast(`Usuario "${user}" agregado.`);
+        }
+
+        function cambiarMiContrasenaDB(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const oldPass = document.getElementById('chgOldPass')?.value;
+            const newPass = document.getElementById('chgNewPass')?.value;
+            const adminUser = (state.usersDB || []).find(u => u.user === 'admin');
+            if (!adminUser || adminUser.pass !== oldPass) {
+                mostrarToast('La contraseña actual es incorrecta.');
+                return;
+            }
+            adminUser.pass = newPass;
+            const oEl = document.getElementById('chgOldPass'); if (oEl) oEl.value = '';
+            const nEl = document.getElementById('chgNewPass'); if (nEl) nEl.value = '';
+            guardarPersistencia();
+            mostrarToast('Contraseña actualizada correctamente.');
         }
 
         window.onload = function() {
