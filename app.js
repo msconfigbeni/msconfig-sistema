@@ -1,7 +1,7 @@
 (function() {
   window.__firebase_config = "{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}";
-  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yM1QxMjo0MzoxOC45MTAyMTJaIn0sImV4cCI6MTc5ODAzMzQ4MSwiaWF0IjoxNzk4MDI5ODgxLCJhbGciOiJSUzI1NiJ9.b9SVOZt026s3Owoye5DSJrFaaxsIbajfyvuK8zo0siGVVOTEiM2sahUhZ_cYxDt1Rrcr8khL9EG62EXQj9-rmxR8cofgI7UrieLo57MS6-wbUZyFMH1LQwxXrqVSY3TDagH0xVpNYYGQXHJwTBbRXMJT54ymrYslLfXMF0uUiUKT6k9pL6GDylQswiTAPmQJS50ST2T7emZHl_Xei5M0okGJD0BjktBj0WIct3IBX-yVQIrmDgCUoQ2LTUkdCS0LLZ7oUWCDfgLfA7tEwob-8sK4Ld_LP6VHfH1TgZ8XuRn5hEpxF0rK1AB8KCfBLRPv5ZyNICEwZs12Zg3p3gdv6w";
-  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-23T12:43:18.910212Z";
+  window.__initial_auth_token = "eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzg1MjYyNDc5MjcxMDYyOTEzNyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2Y4NzEwOGVhZjI2MzZjZWNfbXNjb25maWdfdmlzdGFfdmlzdWFsLmh0bWwtMjAyNi0xMi0yNVQwNjowMjoxNS43OTk5MzJaIn0sImV4cCI6MTc5ODE4MjEzNywiaWF0IjoxNzk4MTc4NTM3LCJhbGciOiJSUzI1NiJ9.njSpyDZxvy3Cj2-vaOry_uOULSVffN1BOLi27C7SmA2pj0RIDqL8lgf1fGdnxUQpQDP_WnXZvPDvx4B-BqIL8BQ5IqTHOid8GTdulYPXUmB7soNdiyI_WeiIqNMWoIbt9pbATZYqGKlJQ1FXYrJeRTisPeJ1kmHWmHQ8IJlaghENgaCVpZCerklWMvZOjyMyIHjSYKnJSYZecHBxZq9boKcSAai9z9YlQAcJS34qijd7qC-GWJ9vPs8dS02Z6nytE-k-1R4PtCMbWF_rJR_ckiQLym4XG3n79ZE6E3JDdODVeDGADxeVGWeS68fDlOYC9QBFZ2MQPD53j62_ytNVHg";
+  window.__app_id = "c_f87108eaf2636cec_msconfig_vista_visual.html-2026-12-25T06:02:15.799932Z";
   if (window.firebaseAuthBridgeScriptLoaded) {
     return;
   }
@@ -2276,7 +2276,35 @@
 
         function descargarArchivoLocal(filename) {
             let content = '';
-            if (filename === 'index.html') content = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            if (filename === 'index.html') {
+                // Clonar el documento para exportar siempre con el Login visible y la app oculta
+                const docClone = document.documentElement.cloneNode(true);
+                const loginEl = docClone.querySelector('#loginScreen');
+                const mainEl = docClone.querySelector('#mainApp');
+                if (loginEl) loginEl.classList.remove('hidden');
+                if (mainEl) mainEl.classList.add('hidden');
+
+                // Dejar campos de login vacíos en el archivo exportado
+                const uEl = docClone.querySelector('#loginUsername');
+                const pEl = docClone.querySelector('#loginPassword');
+                if (uEl) uEl.setAttribute('value', '');
+                if (pEl) pEl.setAttribute('value', '');
+
+                // Dejar activa la pestaña inicial (Cotización Productos) y ocultar las demás
+                docClone.querySelectorAll('.tab-panel').forEach(p => {
+                    if (p.id === 'tab-quote') p.classList.remove('hidden');
+                    else p.classList.add('hidden');
+                });
+                docClone.querySelectorAll('.tab-btn').forEach(b => {
+                    if (b.id === 'tabBtn-quote') {
+                        b.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 flex items-center gap-1.5';
+                    } else {
+                        b.className = 'tab-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/10 shrink-0 flex items-center gap-1.5';
+                    }
+                });
+
+                content = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            }
             else if (filename === 'styles.css') content = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
             else if (filename === 'app.js') content = Array.from(document.querySelectorAll('script')).filter(s => !s.src).map(s => s.textContent).join('\n');
             else if (filename === 'database_seed.json') content = JSON.stringify(state, null, 2);
@@ -2920,6 +2948,14 @@
         }
 
         window.onload = function() {
+            // Forzar pantalla de inicio de sesión siempre al abrir o recargar
+            document.getElementById('mainApp')?.classList.add('hidden');
+            document.getElementById('loginScreen')?.classList.remove('hidden');
+            const loginU = document.getElementById('loginUsername');
+            const loginP = document.getElementById('loginPassword');
+            if (loginU) loginU.value = '';
+            if (loginP) loginP.value = '';
+
             cargarPersistencia();
             const todayIso = new Date().toISOString().slice(0, 10);
             ['quoteDate', 'serviceDate', 'saleDate'].forEach(id => {
